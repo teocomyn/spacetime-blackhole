@@ -25,7 +25,7 @@ const TEXT = {
     axisX: "Âge de l'Univers (millions d'années)",
     axisY: "Masse (en soleils)",
     light: "Germe de 100 soleils",
-    heavy: "Germe de 100 000 soleils",
+    heavy: ["Germe de", "100 000 soleils"],
     mass: "masse",
     age: "vu à",
     unit: "millions d'années",
@@ -39,8 +39,8 @@ const TEXT = {
     title: "Giants too soon",
     axisX: "Age of the Universe (million years)",
     axisY: "Mass (in Suns)",
-    light: "100-Sun seed",
-    heavy: "100,000-Sun seed",
+    light: "Seed of 100 Suns",
+    heavy: ["Seed of", "100,000 Suns"],
     mass: "mass",
     age: "seen at",
     unit: "million years",
@@ -104,8 +104,11 @@ function Plot({ width, height, font }: { width: number; height: number; font: nu
         <text x={x(300) + 10} y={y(logAt(2, 300)) + font * 1.1} fontSize={font} fill="#c8e0f4">
           {t.light}
         </text>
-        <text x={x(200) + 8} y={y(7.02)} fontSize={font} fill="#c8e0f4">
-          {t.heavy}
+        <text x={x(200) + 8} y={y(7.02) - font * 1.25} fontSize={font} fill="#c8e0f4">
+          {t.heavy[0]}
+          <tspan x={x(200) + 8} dy={font * 1.25}>
+            {t.heavy[1]}
+          </tspan>
         </text>
 
         {OBJECTS.map((o, i) => (
