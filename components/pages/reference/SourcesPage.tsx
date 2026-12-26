@@ -59,8 +59,8 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
         </p>
         <p>
           {fr
-            ? "Le rendu de la lentille gravitationnelle suit la trajectoire réelle des rayons lumineux autour d'un trou noir de Schwarzschild ; seules les couleurs et la texture du disque sont stylisées. La simulation de réseau de qubits est une métaphore pédagogique, pas un calcul physique."
-            : "The gravitational lensing render follows the real paths of light rays around a Schwarzschild black hole; only the disk's colours and texture are stylised. The qubit network simulation is a teaching metaphor, not a physics calculation."}
+            ? "Les trous noirs en 3D suivent la trajectoire réelle des rayons lumineux, autour d'un trou noir sans rotation (Schwarzschild) ou en rotation (Kerr) ; les couleurs, le contraste et la texture du disque sont stylisés, et les jets sont une illustration. Pour deux trous noirs qui fusionnent, les déviations sont simplement additionnées, une approximation. Le trou de ver est celui d'Ellis, une solution mathématique. La simulation de réseau de qubits est une métaphore pédagogique, pas un calcul physique."
+            : "The 3D black holes follow the real paths of light rays, around a non-spinning (Schwarzschild) or spinning (Kerr) black hole; the disk's colours, contrast and texture are stylised, and the jets are an illustration. For two merging black holes, the deflections are simply added up, an approximation. The wormhole is the Ellis one, a mathematical solution. The qubit network simulation is a teaching metaphor, not a physics calculation."}
         </p>
       </div>
 

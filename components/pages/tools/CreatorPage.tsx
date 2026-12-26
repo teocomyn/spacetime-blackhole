@@ -72,7 +72,7 @@ export default function CreatorPage({ locale }: { locale: Locale }) {
           url: "https://doi.org/10.1086/152991",
         },
       ]}
-      related={["blackHoles", "calculator", "fallingIn", "teachers"]}
+      related={["interstellar", "calculator", "fallingIn", "teachers"]}
       wide
     >
       <BlackHoleCreator />

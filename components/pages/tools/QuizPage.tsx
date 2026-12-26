@@ -11,10 +11,10 @@ export default function QuizPage({ locale }: { locale: Locale }) {
       kicker={fr ? "[ jeu ]" : "[ game ]"}
       intro={
         fr
-          ? "Dix questions, de l'horizon aux ondes gravitationnelles. Chaque réponse est expliquée : même en vous trompant, vous apprenez quelque chose."
-          : "Ten questions, from the horizon to gravitational waves. Every answer is explained: even when you are wrong, you learn something."
+          ? "Trois niveaux de huit questions, de l'horizon aux trous de ver. Chaque réponse est expliquée : même en vous trompant, vous apprenez quelque chose."
+          : "Three levels of eight questions, from the horizon to wormholes. Every answer is explained: even when you are wrong, you learn something."
       }
-      related={["blackHoles", "fallingIn", "hawking", "teachers"]}
+      related={["blackHoles", "interstellar", "webb", "creator"]}
     >
       <Quiz />
     </TopicLayout>

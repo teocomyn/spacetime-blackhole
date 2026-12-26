@@ -28,6 +28,9 @@ const BANNERS: Partial<Record<PageKey, string>> = {
   hawking: "hawking",
   paradox: "paradox",
   waves: "waves",
+  interstellar: "interstellar",
+  whiteHoles: "whiteHoles",
+  webb: "webb",
   calculator: "calculator",
   quiz: "singularite",
 };

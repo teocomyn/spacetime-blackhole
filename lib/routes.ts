@@ -87,6 +87,45 @@ export const PAGES = {
     },
     kind: "topic",
   },
+  interstellar: {
+    path: { fr: "/interstellar-vrai-ou-faux", en: "/en/interstellar-science" },
+    title: {
+      fr: "Interstellar : le trou noir du film est-il réaliste ?",
+      en: "Interstellar: is the film's black hole realistic?",
+    },
+    navLabel: { fr: "Interstellar, vrai ou faux", en: "Interstellar, fact or fiction" },
+    description: {
+      fr: "Gargantua, l'heure qui vaut sept ans, le trou de ver : ce qui est exact dans Interstellar, ce qui a été arrangé, avec une comparaison d'images calculées.",
+      en: "Gargantua, the hour worth seven years, the wormhole: what Interstellar gets right, what was adjusted, with a comparison of computed images.",
+    },
+    kind: "topic",
+  },
+  whiteHoles: {
+    path: { fr: "/trous-blancs-et-trous-de-ver", en: "/en/white-holes-and-wormholes" },
+    title: {
+      fr: "Trous blancs et trous de ver : que dit vraiment la physique ?",
+      en: "White holes and wormholes: what does physics really say?",
+    },
+    navLabel: { fr: "Trous blancs et trous de ver", en: "White holes and wormholes" },
+    description: {
+      fr: "Traversez un trou de ver calculé en 3D et découvrez ce que la relativité permet, ce qu'elle interdit et ce qui n'a jamais été observé.",
+      en: "Cross a wormhole computed in 3D and see what relativity allows, what it forbids and what has never been observed.",
+    },
+    kind: "topic",
+  },
+  webb: {
+    path: { fr: "/james-webb-trous-noirs", en: "/en/james-webb-black-holes" },
+    title: {
+      fr: "James Webb et les trous noirs : des géants trop précoces",
+      en: "James Webb and black holes: giants that came too soon",
+    },
+    navLabel: { fr: "Découvertes de James Webb", en: "James Webb discoveries" },
+    description: {
+      fr: "Petits points rouges, étoiles à trou noir, géants nés trop tôt : ce que James Webb a découvert sur les premiers trous noirs, et ce qui reste débattu.",
+      en: "Little red dots, black hole stars, giants born too early: what James Webb found about the first black holes, and what is still debated.",
+    },
+    kind: "topic",
+  },
   creator: {
     path: { fr: "/creer-un-trou-noir", en: "/en/build-a-black-hole" },
     title: {
@@ -134,8 +173,8 @@ export const PAGES = {
     },
     navLabel: { fr: "Quiz", en: "Quiz" },
     description: {
-      fr: "Dix questions sur les trous noirs, l'horizon, Hawking et les ondes gravitationnelles, avec une explication à chaque réponse.",
-      en: "Ten questions about black holes, horizons, Hawking and gravitational waves, with an explanation for every answer.",
+      fr: "Vingt-quatre questions en trois niveaux sur les trous noirs, l'horizon, Hawking et les ondes gravitationnelles, avec une explication à chaque réponse.",
+      en: "Twenty-four questions in three levels about black holes, horizons, Hawking and gravitational waves, with an explanation for every answer.",
     },
     kind: "tool",
   },
@@ -182,7 +221,7 @@ export const PAGES = {
 
 export type PageKey = keyof typeof PAGES;
 
-export const TOPIC_KEYS = ["blackHoles", "fallingIn", "hawking", "paradox", "waves"] as const;
+export const TOPIC_KEYS = ["blackHoles", "fallingIn", "hawking", "paradox", "waves", "webb", "whiteHoles", "interstellar"] as const;
 export const TOOL_KEYS = ["creator", "calculator", "scale", "quiz"] as const;
 export const REFERENCE_KEYS = ["glossary", "sources", "teachers"] as const;
 

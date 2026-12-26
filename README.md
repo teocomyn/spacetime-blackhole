@@ -7,9 +7,10 @@ Développé par **Teo Comyn**, [github.com/teocomyn/spacetime-blackhole](https:/
 ## Fonctionnalités
 
 - **Expérience** (`/` et `/en`) : scrollytelling (GSAP + Framer Motion) avec alternative statique, simulation 3D, chapitres, reprise de lecture.
-- **Pages thématiques** : trous noirs, tomber dedans, rayonnement de Hawking, paradoxe de l'information, ondes gravitationnelles. Deux niveaux de lecture (« Découvrir » / « Approfondir ») et FAQ.
-- **Outils** : calculateur (rayon de Schwarzschild, température de Hawking, évaporation, entropie), comparateur de taille, quiz, courbe de Page interactive, synthétiseur du chirp de GW150914.
-- **Lentille gravitationnelle** calculée en GLSL : chaque pixel suit une géodésique lumineuse de Schwarzschild (`components/three/lensing/`).
+- **Pages thématiques** : trous noirs, tomber dedans, rayonnement de Hawking, paradoxe de l'information, ondes gravitationnelles, découvertes de James Webb, trous blancs et trous de ver, Interstellar. Deux niveaux de lecture (« Découvrir » / « Approfondir ») et FAQ.
+- **Créer un trou noir** (`/creer-un-trou-noir`) : trou noir en rotation calculé en direct, lien à partager, export en fond d'écran, code à intégrer (`/embed/fr`, `/embed/en`).
+- **Outils** : calculateur (rayon de Schwarzschild, température de Hawking, évaporation, entropie), comparateur de taille, quiz à trois niveaux, courbe de Page interactive, fusion de GW150914 en 3D et en son, traversée d'un trou de ver.
+- **Moteur de rendu maison** (`lib/render/`, WebGL 2) : chaque pixel suit un rayon lumineux autour d'un trou noir de Schwarzschild ou de Kerr, de deux trous noirs ou d'un trou de ver d'Ellis.
 - **Références** : glossaire, sources et méthode, ressources pour les enseignants.
 - **Bilingue FR/EN** par l'URL (`/…` et `/en/…`), balises hreflang, sitemap bilingue.
 - **SEO** : métadonnées par page, JSON-LD (Article, FAQPage, BreadcrumbList, DefinedTermSet), images de partage `/social/fr` et `/social/en`.
@@ -27,7 +28,7 @@ Développé par **Teo Comyn**, [github.com/teocomyn/spacetime-blackhole](https:/
 ## Stack
 
 - Next.js 14 (App Router)
-- Three.js, @react-three/fiber, @react-three/drei
+- WebGL 2 pour les trous noirs ; Three.js, @react-three/fiber et @react-three/drei pour la simulation d'accueil
 - Framer Motion, GSAP
 - Tailwind CSS, next/font
 

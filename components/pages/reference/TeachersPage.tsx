@@ -152,6 +152,13 @@ function French() {
         <p>Pistes : qu'est-ce qu'une loi réversible ? Qu'est-ce qui permettrait de trancher ? Pourquoi Hawking a-t-il changé d'avis en 2004 ?</p>
       </Activity>
 
+      <h2>Un trou noir 3D dans votre cours en ligne</h2>
+      <p>
+        La page <Link href={pagePath("creator", "fr")}>créer un trou noir</Link> fournit un code à coller dans un ENT, un
+        blog ou un Genially : le trou noir s'y affiche en 3D, avec vos réglages, sans publicité, sans inscription et sans
+        traceur. Elle permet aussi de télécharger une image haute définition pour un diaporama.
+      </p>
+
       <h2>Et la relativité ?</h2>
       <p>
         La relativité restreinte (dilatation des durées, temps propre) ne figure plus au programme de terminale depuis
@@ -279,6 +286,13 @@ function English() {
         </p>
         <p>Prompts: what is a reversible law? What would settle the question? Why did Hawking change his mind in 2004?</p>
       </Activity>
+
+      <h2>A 3D black hole in your online course</h2>
+      <p>
+        The <Link href={pagePath("creator", "en")}>build a black hole</Link> page gives you a code to paste into a learning
+        platform or a blog: the black hole shows in 3D, with your settings, with no ads, no sign-up and no trackers. You can
+        also download a high-definition image for your slides.
+      </p>
     </>
   );
 }
@@ -296,7 +310,7 @@ export default function TeachersPage({ locale }: { locale: Locale }) {
           : "Five ready-to-use activities, from secondary school to university, with answer keys: weigh Sgr A* with Kepler, read the M87* image, listen to a black hole merger."
       }
       externalSources={[OBSERVATION_SOURCES.gravity2022, OBSERVATION_SOURCES.eht2019, OBSERVATION_SOURCES.gw150914]}
-      related={["calculator", "quiz", "waves", "sources"]}
+      related={["creator", "calculator", "quiz", "waves"]}
     >
       {fr ? <French /> : <English />}
     </TopicLayout>

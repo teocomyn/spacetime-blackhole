@@ -311,6 +311,22 @@ export const OBSERVATION_SOURCES = {
     label: "LIGO Scientific & Virgo Collaborations (2016), Observation of gravitational waves from a binary black hole merger, PRL 116, 061102",
     url: "https://arxiv.org/abs/1602.03837",
   },
+  gw250114: {
+    label: "LIGO, Virgo & KAGRA Collaborations (2025), GW250114: testing Hawking's area law and the Kerr nature of black holes, PRL 135, 111403",
+    url: "https://doi.org/10.1103/kw5g-d732",
+  },
+  gw231123: {
+    label: "LIGO, Virgo & KAGRA Collaborations (2025), GW231123: a binary black hole merger with total mass 190-265 M☉, ApJL 993, L25",
+    url: "https://doi.org/10.3847/2041-8213/ae0c9c",
+  },
+  gwtc6: {
+    label: "LIGO (December 2026), GWTC-6.0 catalogue: 490 gravitational wave events since 2015",
+    url: "https://www.ligo.caltech.edu/LA/news/ligo20261216",
+  },
+  interstellarPaper: {
+    label: "James, von Tunzelmann, Franklin & Thorne (2015), Gravitational lensing by spinning black holes in astrophysics, and in the movie Interstellar, Classical and Quantum Gravity 32, 065001",
+    url: "https://arxiv.org/abs/1502.03808",
+  },
   gw190521: {
     label: "LIGO Scientific & Virgo Collaborations (2020), GW190521: a binary black hole merger with a total mass of 150 M☉, PRL 125, 101102",
     url: "https://arxiv.org/abs/2009.01075",

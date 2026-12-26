@@ -1,24 +1,22 @@
 # AI Handoff
 
-Updated: 2026-10-11
+Updated: 2026-12-27
 Agent/tool: Claude Code
-Branch: main (feat/live-black-hole fusionnée en avance rapide et poussée le 2026-10-11, avec l'accord de Teo)
+Branch: main (feat/create-and-share poussée en avance rapide, avec l'accord de Teo)
 
 ## Completed
 
-- Production sur https://blackhole.the42laws.fr (CNAME Hostinger vers Vercel, certificat Let's Encrypt), URL canonique basculée (commit 8f6f4d1 sur main).
-- Branche `feat/live-black-hole` (commit 7c7eaa0) : l'accueil devient une plongée dans un trou noir calculé en temps réel.
-  - Fond fixe `SpacetimeBackdrop` : caméra pilotée par le défilement (images clés par section), parallaxe souris, dérive lente, qualité adaptative (résolution et nombre de pas).
-  - Le curseur ou le doigt agit comme une lentille gravitationnelle ponctuelle (anneau d'Einstein) dans le shader.
-  - Hero : titre attiré par le curseur, bascule 3D au défilement ; vidéo Mux et canvas de qubits retirés au profit du rendu en direct.
-  - Singularité : la caméra s'approche, le disque l'enveloppe, puis elle se retourne vers l'Univers réduit à un disque lumineux. Vidéo MP4 tierce retirée.
-  - Apparitions 3D au défilement en CSS (`animation-timeline: view()`), inclinaison des cartes à la souris (`hooks/useTilt.ts`).
+- Lot 1 (commit bcebd9a) : moteur WebGL 2 maison à la place de la lentille three.js, images fixes calculées pour le premier affichage et le repli, 404 bilingues avec le bon statut, favicon, opacités Tailwind réparées, Next 14.2.35.
+- Lot 2 (commit fba30da) : page « créer un trou noir » (réglages dans le lien, export d'image jusqu'à 2560 × 1440), fusion 3D synchronisée avec le son, module `/embed/fr` et `/embed/en`.
+- Lot 3 : pages Interstellar, trous blancs et trous de ver (traversée en 3D), James Webb (graphique des masses) ; ondes gravitationnelles à jour (GW250114, GW231123, 490 détections) ; quiz de 24 questions en trois niveaux ; `/llms.txt`.
 
 ## Validation
 
-- `npx tsc --noEmit` OK, `npx next lint` sans avertissement, `npm run build` OK.
-- Captures en Chrome headless (rendu logiciel SwiftShader) : hero desktop et mobile, lentille du curseur, frise, Singularité à 30 % et 95 %. Pas de débordement horizontal sur mobile.
-- Mise en production validée par Teo le 2026-10-11. Fluidité sur appareils réels non mesurée par l'agent : à surveiller (qualité adaptative en place).
+- `next build` (types et lint compris) OK, 42 pages statiques.
+- 32 adresses du sitemap et 36 liens internes répondent 200, un seul `h1` par page.
+- Chrome sans interface sur la carte graphique d'un M3 Pro : 60 images/s sur l'accueil et le créateur ; export 2560 × 1440 en 0,6 s ; repli vérifié en rendu logiciel. Pas de débordement à 390 px.
+- PageSpeed mobile en production après le lot 1 : LCP 1,4 s (5,3 s avant), blocage 0 ms.
+- Non mesuré : téléphones réels d'entrée de gamme, inclinaison du téléphone sur iOS et Android.
 
 ## Uncommitted or sensitive areas
 
@@ -26,8 +24,10 @@ Branch: main (feat/live-black-hole fusionnée en avance rapide et poussée le 20
 
 ## Blockers and decisions needed
 
-- Search Console, diffusion, relecture scientifique, montée vers Next 16 : inchangés (voir `docs/diffusion.md`).
+- Search Console : à faire par Teo (seule l'accueil était indexé le 2026-12-26).
+- Mesure d'audience Vercel : l'équipe est en offre Pro, où les événements sont facturés (0,03 USD les 1 000 au 2026-12-26). Pas activée sans accord.
+- Diffusion, relecture scientifique, montée vers Next 16 (alertes `npm audit` restantes).
 
 ## Next concrete action
 
-- Recueillir les retours de Teo sur le rendu réel (fluidité, lisibilité) et ajuster les images clés de caméra dans `components/three/lensing/BackdropCanvas.tsx` si besoin.
+- Valider le site dans Search Console et y envoyer le sitemap, puis publier les textes de `docs/diffusion.md`.

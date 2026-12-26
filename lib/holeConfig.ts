@@ -109,8 +109,8 @@ export const HOLE_PRESETS: HolePreset[] = [
     id: "m87",
     name: { fr: "M87*", en: "M87*" },
     note: {
-      fr: "6,5 milliards de masses solaires, et un jet observé, incliné d'environ 17° par rapport à nous. La rotation est une valeur plausible, pas une mesure.",
-      en: "6.5 billion solar masses, and an observed jet, tilted about 17° from our line of sight. The spin is a plausible value, not a measurement.",
+      fr: "6,5 milliards de masses solaires, et un jet observé, incliné de 17 à 18° par rapport à nous. La rotation est une valeur plausible, pas une mesure.",
+      en: "6.5 billion solar masses, and an observed jet, tilted 17 to 18° from our line of sight. The spin is a plausible value, not a measurement.",
     },
     config: { mass: 6.5e9, spin: 0.9, view: 73, kelvin: 5000, jets: true, distance: 66 },
   },

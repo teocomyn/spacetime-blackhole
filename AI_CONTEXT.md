@@ -1,6 +1,6 @@
 # emergent-spacetime — AI Context
 
-Updated: 2026-10-08
+Updated: 2026-12-27
 
 ## Purpose
 
@@ -16,10 +16,15 @@ content-only (prototype conservé). Aucune base de données, aucun compte utilis
 - `lib/routes.ts` est la source unique des pages (chemins FR/EN, titres, descriptions, type). Les fichiers `page.tsx` des deux langues ne font qu'appeler un composant de `components/pages/` avec `locale`.
 - Pages thématiques via `components/topic/TopicLayout.tsx` (en-tête, fil d'Ariane, FAQ, sources, pages liées, JSON-LD).
 - Outils dans `components/tools/` ; calculs dans `lib/physics.ts` ; données de trous noirs dans `lib/blackHoles.ts` ; bibliographie, sources d'observation et glossaire dans `lib/content.ts`.
-- Lentille gravitationnelle : `components/three/lensing/` (shader de lancer de rayons de Schwarzschild, avec correction d'aberration pour un observateur immobile, et lentille ponctuelle qui suit le curseur). Utilisée par la page « tomber dedans », le mode trou noir de la simulation et le fond 3D de l'accueil.
-- Accueil : `components/effects/SpacetimeBackdrop.tsx` affiche en fond fixe le trou noir calculé en temps réel ; la caméra suit des images clés par section (`BackdropCanvas.tsx`) jusqu'à franchir l'horizon dans la section Singularité, avec parallaxe souris et qualité adaptative. Les sections hero, frise, inconnus, sources, glossaire et singularité ont un fond transparent ; les autres le recouvrent (rendu suspendu). Le pointeur est partagé via `lib/pointer.ts`.
-- Images de partage et icônes servies par des routes fixes (`/social/fr`, `/social/en`, `/brand/icon`, `/brand/apple-icon`) depuis `lib/brandImages.tsx` : les fichiers `opengraph-image`/`icon` à la racine d'`app/` ne s'appliquent pas avec deux mises en page racines.
-- Vidéos : flux HLS Mux (miniatures Mux en poster) et un MP4 sur un CloudFront tiers, via `components/media/BackgroundVideo.tsx` et `lib/attachVideoSource.ts` (hls.js importé à la demande).
+- Moteur de rendu `lib/render/` (WebGL 2 sans three.js) : lancer de rayons par pixel, tampon HDR, halo, courbe filmique, qualité adaptative (`quality.ts`, médiane du temps d'image), compilation des shaders en arrière-plan. Shaders : `schwarzschild.ts`, `kerr.ts` (rotation, disque, jets, `uDoppler`), `binary.ts` (déviations additionnées, approximation signalée à l'écran), `wormhole.ts` (Ellis). `RayEngine.still()` produit les images fixes et les exports.
+- Scènes dans `components/blackhole/` via `RayCanvas.tsx`. `hooks/useRayTracing.ts` dit si l'appareil peut calculer en direct ; sinon `Still.tsx` affiche une image de `public/renders/` (rendus du même moteur, version `-960` pour mobile) et le badge devient « image calculée ».
+- three.js, r3f et drei ne servent plus qu'aux trois modes de la simulation d'accueil (réseau de qubits, etc.).
+- Accueil : `components/effects/SpacetimeBackdrop.tsx` et `BackdropScene.tsx` affichent en fond fixe le trou noir en direct ; caméra pilotée par le défilement, parallaxe souris, inclinaison du téléphone (`lib/tilt.ts`).
+- Créateur (`/creer-un-trou-noir`) : réglages dans `lib/holeConfig.ts`, écrits dans l'adresse (`?m&a&i&t&z&d&j&v`). Le module à intégrer `/embed/fr` et `/embed/en` lit les mêmes paramètres ; il a sa propre mise en page racine `app/(embed)` et n'est pas indexé.
+- Fusion de GW150914 : `lib/chirp.ts` est l'horloge commune du son (`ChirpPlayer.tsx`) et de la scène 3D (`MergerScene.tsx`).
+- Images de partage servies par `/social/fr` et `/social/en` (`lib/brandImages.tsx`, fond `lib/brand/social.jpg`). Icônes fixes : `public/favicon.ico` et `public/brand/`. Les fichiers `opengraph-image`/`icon` à la racine d'`app/` ne s'appliquent pas avec plusieurs mises en page racines.
+- `/llms.txt` et le sitemap sont générés depuis `lib/routes.ts`.
+- Vidéos : flux HLS Mux (miniatures Mux en poster) via `components/media/BackgroundVideo.tsx` et `lib/attachVideoSource.ts` (hls.js importé à la demande).
 
 ## Infrastructure
 
@@ -41,23 +46,24 @@ content-only (prototype conservé). Aucune base de données, aucun compte utilis
 
 ## Stable decisions
 
+- Les couleurs du thème sont déclarées en hexadécimal dans `PALETTE` (`tailwind.config.ts`), qui publie aussi les variables CSS. Avec des `var(--…)`, Tailwind ne génère pas les classes d'opacité (`bg-…/50`).
+- Ce qui est simplifié est dit à l'écran : jets illustrés, contraste du disque adouci, onde exagérée, ciel imaginaire derrière le trou de ver.
 - Chaque page existe en FR et en EN avec hreflang ; `x-default` pointe vers le FR.
 - Le paramètre `?mode=` de la simulation n'est écrit qu'après une action du visiteur.
 - Canvas 3D et vidéos ne tournent que proches de l'écran (IntersectionObserver + `frameloop`). Le rendu par lancer de rayons a une résolution plafonnée.
 - Pas de zoom molette ni de contrôles tactiles sur la simulation, pour que la page reste défilable.
-- Toute affirmation scientifique débattue est au conditionnel ; chaque chiffre d'observation a une source liée ; les médias portent un badge « image réelle », « illustration artistique » ou « son synthétisé ».
+- Toute affirmation scientifique débattue est au conditionnel ; chaque chiffre d'observation a une source liée ; les médias portent un badge « image réelle », « rendu en temps réel », « image calculée », « illustration artistique » ou « son synthétisé ».
 - Images EHT affichées sans recadrage ni modification, avec le crédit « EHT Collaboration » et la licence CC BY 4.0 à côté.
 - L'ordre Glossaire puis Singularité sur l'accueil est volontaire : le glossaire est « aspiré » vers le trou noir.
 - Pas d'outil d'audience tant que le prix et l'impact RGPD ne sont pas validés.
 
 ## Known risks and constraints
 
-- Le MP4 de la section Singularité est servi depuis un CloudFront tiers (export Higgsfield) hors de notre contrôle.
 - Les images EHT sont chargées depuis cdn.eso.org (lien direct) ; si l'URL change, elles disparaissent.
 - Next 14 signalé « critique » par `npm audit` ; correction proposée uniquement en Next 16 (montée majeure, React 19, r3f 9). Le site est entièrement statique.
-- Avec deux mises en page racines, Next 14 n'accepte pas de page 404 globale personnalisée : la 404 par défaut est utilisée.
+- Pages 404 : routes `[...slug]` par langue qui appellent `notFound()`. Ne pas ajouter de `loading.tsx` aux mises en page racines : les 404 répondraient alors 200.
 - Pas encore de relecture par un physicien professionnel (appel affiché sur `/sources`).
 
 ## Current delivery milestone
 
-Feuille de route « meilleur site sur les trous noirs » livrée le 2026-10-08 : pages thématiques, outils, bilingue, SEO. Prochaine étape : Search Console, diffusion (`docs/diffusion.md`), relecture scientifique.
+Livré le 2026-12-27 : nouveau moteur de rendu, créateur de trou noir à partager, fusion 3D sonore, trou de ver, pages Interstellar, trous blancs et trous de ver, James Webb, quiz à trois niveaux. Prochaine étape : Search Console et diffusion (`docs/diffusion.md`), relecture scientifique, puis montée vers Next 16.

@@ -15,7 +15,7 @@ const FAQS = {
     },
     {
       q: "Combien de fusions de trous noirs a-t-on détectées ?",
-      a: "Des centaines de signaux ont été enregistrés depuis 2015 par LIGO, Virgo et KAGRA, la grande majorité venant de fusions de trous noirs.",
+      a: "490 signaux ont été répertoriés depuis 2015 par LIGO, Virgo et KAGRA, selon le catalogue publié en décembre 2026. La grande majorité vient de fusions de trous noirs.",
     },
     {
       q: "Les ondes gravitationnelles sont-elles dangereuses ?",
@@ -29,7 +29,7 @@ const FAQS = {
     },
     {
       q: "How many black hole mergers have been detected?",
-      a: "Hundreds of signals have been recorded since 2015 by LIGO, Virgo and KAGRA, the vast majority from black hole mergers.",
+      a: "490 signals have been catalogued since 2015 by LIGO, Virgo and KAGRA, according to the catalogue released in December 2026. The vast majority come from black hole mergers.",
     },
     {
       q: "Are gravitational waves dangerous?",
@@ -80,6 +80,26 @@ function French() {
         </p>
       </DeepDive>
 
+      <h2>Dix ans plus tard : 490 détections</h2>
+      <p>
+        Les détecteurs captent désormais une fusion tous les trois jours environ quand ils sont en service. La dernière campagne
+        d'observation, achevée le 18 novembre 2025, porte le total à 490 signaux. Deux d'entre eux se détachent.
+      </p>
+      <h3>GW250114, le signal le plus net</h3>
+      <p>
+        Le 14 janvier 2025, les détecteurs captent presque le jumeau de GW150914 : deux trous noirs de 34 et 32 masses
+        solaires. Mais les instruments ont tant progressé que le signal ressort trois fois mieux. Assez pour vérifier une
+        idée formulée par Stephen Hawking en 1971 : l'aire totale des horizons ne peut pas diminuer. Avant la fusion, elle
+        valait environ 240 000 km² ; après, environ 400 000 km². On y a aussi entendu le trou noir final vibrer comme une
+        cloche, avec les notes que prévoit la relativité pour un objet défini par sa seule masse et sa seule rotation.
+      </p>
+      <h3>GW231123, le plus massif</h3>
+      <p>
+        Le 23 novembre 2023, deux trous noirs d'environ 137 et 103 masses solaires fusionnent en un géant d'environ 225.
+        Une étoile ne devrait pas pouvoir laisser derrière elle des trous noirs de cette taille, qui de plus tournaient
+        très vite. L'une des pistes : ils seraient eux-mêmes nés de fusions précédentes.
+      </p>
+
       <h2>Ce que ces ondes nous ont appris</h2>
       <ul>
         <li>Les couples de trous noirs existent, et fusionnent fréquemment dans l'Univers.</li>
@@ -98,7 +118,7 @@ function French() {
       </ul>
       <p>
         Pour l'avenir, l'Agence spatiale européenne prépare LISA, un détecteur spatial prévu pour les années 2030, qui
-        captera les fusions de trous noirs supermassifs. En attendant, explorez les trous noirs{" "}
+        captera les fusions de trous noirs supermassifs, y compris ceux que <Link href={pagePath("webb", "fr")}>James Webb</Link> découvre dans l'Univers jeune. En attendant, explorez les trous noirs{" "}
         <Link href={pagePath("blackHoles", "fr")}>déjà connus</Link>.
       </p>
     </>
@@ -145,6 +165,26 @@ function English() {
         </p>
       </DeepDive>
 
+      <h2>Ten years on: 490 detections</h2>
+      <p>
+        When running, the detectors now catch a merger about every three days. The last observing run, which ended on 18
+        November 2025, brings the total to 490 signals. Two of them stand out.
+      </p>
+      <h3>GW250114, the clearest signal</h3>
+      <p>
+        On 14 January 2025, the detectors caught almost a twin of GW150914: two black holes of 34 and 32 solar masses. But
+        the instruments had improved so much that the signal stood out three times better. Enough to test an idea stated by
+        Stephen Hawking in 1971: the total area of the horizons cannot decrease. Before the merger it was about 240,000
+        km²; afterwards, about 400,000 km². The final black hole was also heard ringing like a bell, with the notes
+        relativity predicts for an object defined by its mass and spin alone.
+      </p>
+      <h3>GW231123, the most massive</h3>
+      <p>
+        On 23 November 2023, two black holes of about 137 and 103 solar masses merged into a giant of about 225. A star
+        should not be able to leave behind black holes of that size, and these were also spinning very fast. One lead: they
+        were themselves born from earlier mergers.
+      </p>
+
       <h2>What these waves taught us</h2>
       <ul>
         <li>Black hole pairs exist and merge frequently across the Universe.</li>
@@ -159,7 +199,8 @@ function English() {
       </ul>
       <p>
         Looking ahead, the European Space Agency is preparing LISA, a space-based detector planned for the 2030s that
-        will catch mergers of supermassive black holes. Meanwhile, explore the black holes{" "}
+        will catch mergers of supermassive black holes, including those{" "}
+        <Link href={pagePath("webb", "en")}>James Webb</Link> is finding in the young Universe. Meanwhile, explore the black holes{" "}
         <Link href={pagePath("blackHoles", "en")}>we already know</Link>.
       </p>
     </>
@@ -175,13 +216,20 @@ export default function WavesPage({ locale }: { locale: Locale }) {
       kicker={fr ? "[ observer ]" : "[ observe ]"}
       intro={
         fr
-          ? "Le 14 septembre 2015, deux détecteurs ont capté pour la première fois le frémissement de l'espace-temps causé par deux trous noirs qui fusionnent. Écoutez à quoi ressemble ce signal."
-          : "On 14 September 2015, two detectors caught for the first time the shiver of spacetime caused by two merging black holes. Listen to what that signal sounds like."
+          ? "Le 14 septembre 2015, deux détecteurs ont capté pour la première fois le frémissement de l'espace-temps causé par deux trous noirs qui fusionnent. Regardez et écoutez cette rencontre, puis découvrez ce que 490 détections ont changé."
+          : "On 14 September 2015, two detectors caught for the first time the shiver of spacetime caused by two merging black holes. Watch and hear that encounter, then see what 490 detections have changed."
       }
-      readingMinutes={6}
+      readingMinutes={7}
       faqs={FAQS[locale]}
-      externalSources={[OBSERVATION_SOURCES.gw150914, OBSERVATION_SOURCES.gw190521, OBSERVATION_SOURCES.gwosc]}
-      related={["blackHoles", "fallingIn", "quiz", "teachers"]}
+      externalSources={[
+        OBSERVATION_SOURCES.gw150914,
+        OBSERVATION_SOURCES.gwtc6,
+        OBSERVATION_SOURCES.gw250114,
+        OBSERVATION_SOURCES.gw231123,
+        OBSERVATION_SOURCES.gw190521,
+        OBSERVATION_SOURCES.gwosc,
+      ]}
+      related={["blackHoles", "webb", "creator", "teachers"]}
     >
       {fr ? <French /> : <English />}
     </TopicLayout>

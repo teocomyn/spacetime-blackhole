@@ -1,0 +1,8 @@
+import InterstellarPage from "@/components/pages/topics/InterstellarPage";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata("interstellar", "fr");
+
+export default function Page() {
+  return <InterstellarPage locale="fr" />;
+}
