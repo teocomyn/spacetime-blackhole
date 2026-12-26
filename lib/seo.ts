@@ -64,7 +64,7 @@ export function articleJsonLd(key: PageKey, locale: Locale) {
   const page = PAGES[key];
   return {
     "@context": "https://schema.org",
-    "@type": key === "calculator" || key === "scale" || key === "quiz" ? "WebApplication" : "Article",
+    "@type": page.kind === "tool" ? "WebApplication" : "Article",
     headline: page.title[locale],
     name: page.title[locale],
     description: page.description[locale],
@@ -75,7 +75,7 @@ export function articleJsonLd(key: PageKey, locale: Locale) {
     author: AUTHOR,
     publisher: AUTHOR,
     image: absoluteUrl(socialImagePath(locale)),
-    ...(key === "calculator" || key === "scale" || key === "quiz"
+    ...(page.kind === "tool"
       ? { applicationCategory: "EducationalApplication", operatingSystem: "Web", isAccessibleForFree: true }
       : { isAccessibleForFree: true }),
   };

@@ -52,6 +52,34 @@ export function meanDensity(mass: number): number {
   return mass / ((4 / 3) * Math.PI * rs ** 3);
 }
 
+// Trou noir en rotation (métrique de Kerr). Rayons en unités GM/c², a = rotation entre 0 et 1.
+export function kerrHorizon(a: number): number {
+  return 1 + Math.sqrt(1 - a * a);
+}
+
+/** Dernière orbite circulaire stable, dans le sens de la rotation (Bardeen, Press et Teukolsky, 1972). */
+export function kerrIsco(a: number): number {
+  const z1 = 1 + Math.cbrt(1 - a * a) * (Math.cbrt(1 + a) + Math.cbrt(1 - a));
+  const z2 = Math.sqrt(3 * a * a + z1 * z1);
+  return 3 + z2 - Math.sqrt((3 - z1) * (3 + z1 + 2 * z2));
+}
+
+/** Durée d'une orbite circulaire de rayon r vue de très loin, en secondes. */
+export function kerrOrbitalPeriod(mass: number, a: number, r: number): number {
+  return (2 * Math.PI * (r ** 1.5 + a) * G * mass) / C ** 3;
+}
+
+/** Temps écoulé au loin pour une unité de temps vécue sur l'orbite circulaire de rayon r. */
+export function kerrTimeFactor(a: number, r: number): number {
+  const k = a / r ** 1.5;
+  return (1 + k) / Math.sqrt(1 - 3 / r + 2 * k);
+}
+
+export function kerrHawkingTemperature(mass: number, a: number): number {
+  const root = Math.sqrt(1 - a * a);
+  return (hawkingTemperature(mass) * 2 * root) / (1 + root);
+}
+
 const SUPERSCRIPT: Record<string, string> = {
   "-": "⁻",
   "0": "⁰",

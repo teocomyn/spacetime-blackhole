@@ -82,10 +82,23 @@ export const PAGES = {
     },
     navLabel: { fr: "Ondes gravitationnelles", en: "Gravitational waves" },
     description: {
-      fr: "GW150914, le premier signal d'ondes gravitationnelles, expliqué et rendu audible avec un synthétiseur de « chirp ».",
-      en: "GW150914, the first gravitational wave signal, explained and made audible with a chirp synthesizer.",
+      fr: "Écoutez et regardez en 3D la fusion de deux trous noirs, GW150914, et découvrez ce que 490 détections ont appris depuis 2015.",
+      en: "Hear and watch in 3D the merger of two black holes, GW150914, and see what 490 detections have taught us since 2015.",
     },
     kind: "topic",
+  },
+  creator: {
+    path: { fr: "/creer-un-trou-noir", en: "/en/build-a-black-hole" },
+    title: {
+      fr: "Créez votre trou noir : simulateur 3D en temps réel",
+      en: "Build your own black hole: a real-time 3D simulator",
+    },
+    navLabel: { fr: "Créer un trou noir", en: "Build a black hole" },
+    description: {
+      fr: "Réglez la masse, la rotation et le disque d'un trou noir calculé en direct selon la relativité générale, puis partagez-le ou téléchargez-le en fond d'écran.",
+      en: "Set the mass, spin and disk of a black hole computed live with general relativity, then share it or download it as a wallpaper.",
+    },
+    kind: "tool",
   },
   calculator: {
     path: { fr: "/calculateur", en: "/en/calculator" },
@@ -170,7 +183,7 @@ export const PAGES = {
 export type PageKey = keyof typeof PAGES;
 
 export const TOPIC_KEYS = ["blackHoles", "fallingIn", "hawking", "paradox", "waves"] as const;
-export const TOOL_KEYS = ["calculator", "scale", "quiz"] as const;
+export const TOOL_KEYS = ["creator", "calculator", "scale", "quiz"] as const;
 export const REFERENCE_KEYS = ["glossary", "sources", "teachers"] as const;
 
 export function pagePath(key: PageKey, locale: Locale): string {

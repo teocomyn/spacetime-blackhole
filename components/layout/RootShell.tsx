@@ -9,7 +9,7 @@ import { AppProvider, type Locale } from "@/context/AppContext";
 import { SITE_URL } from "@/lib/constants";
 import { SITE_NAME } from "@/lib/seo";
 
-const inter = Inter({
+export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
