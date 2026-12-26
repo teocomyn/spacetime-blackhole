@@ -24,8 +24,11 @@ export function rootMetadata(locale: Locale): Metadata {
     robots: { index: true, follow: true },
     manifest: "/site.webmanifest",
     icons: {
-      icon: [{ url: "/brand/icon", sizes: "48x48", type: "image/png" }],
-      apple: [{ url: "/brand/apple-icon", sizes: "180x180", type: "image/png" }],
+      icon: [
+        { url: "/favicon.ico", sizes: "48x48" },
+        { url: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/brand/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
     ...(verification ? { verification: { google: verification } } : {}),
     other: { "content-language": locale },

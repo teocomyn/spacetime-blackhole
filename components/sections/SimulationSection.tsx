@@ -3,11 +3,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import SimControlPanel from "../ui/SimControlPanel";
+import WebGLBoundary from "../WebGLBoundary";
+import StillNotice from "../blackhole/StillNotice";
 import { SIM_MODES } from "@/lib/constants";
 import type { SimMode } from "@/lib/types";
 import { useApp } from "@/context/AppContext";
 import { useTranslation } from "@/lib/i18n";
 import { useHasEntered, useIntersectionActive } from "@/hooks/useIntersectionActive";
+import { useRayTracing } from "@/hooks/useRayTracing";
 
 export type { SimMode };
 
@@ -23,6 +26,8 @@ const SimulationOrchestrator = dynamic(
     loading: () => <SimulationLoader />,
   }
 );
+
+const MassScene = dynamic(() => import("../blackhole/MassScene"), { ssr: false, loading: () => <SimulationLoader /> });
 
 function SimulationLoader() {
   const { locale } = useApp();
@@ -53,6 +58,10 @@ export default function SimulationSection() {
   const [rebuildTrigger, setRebuildTrigger] = useState(0);
   const [stats, setStats] = useState<SimStats>({ qubits: 60, links: 0, fps: 60 });
 
+  const { locale, reducedMotion } = useApp();
+  const t = useTranslation(locale);
+  const able = useRayTracing();
+  const [failed, setFailed] = useState(false);
   const isNear = useIntersectionActive(sectionRef, 0, "400px 0px");
   const shouldMount = useHasEntered(isNear);
 
@@ -80,22 +89,39 @@ export default function SimulationSection() {
     );
   }, []);
 
+  const handleFps = useCallback((fps: number) => handleStats({ qubits: 0, links: 0, fps }), [handleStats]);
+  const handleFail = useCallback(() => setFailed(true), []);
+
   return (
     <section ref={sectionRef} className="relative h-[150vh] w-full bg-bg-primary" id="simulation">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <div className="absolute inset-0 z-0">
-          {shouldMount ? (
-            <SimulationOrchestrator
-              mode={mode}
-              active={isNear}
-              entanglementStrength={entanglementStrength}
-              mass={mass}
-              eprStrength={eprStrength}
-              rebuildTrigger={rebuildTrigger}
-              onStatsUpdate={handleStats}
-            />
-          ) : (
+          {!shouldMount || (mode === "blackhole" && able === null) ? (
             <SimulationLoader />
+          ) : mode === "blackhole" ? (
+            able && !failed ? (
+              <MassScene
+                mass={mass}
+                active={isNear}
+                animate={!reducedMotion}
+                label={t.simulation.modes.blackhole.aria}
+                onFps={handleFps}
+                onFail={handleFail}
+              />
+            ) : (
+              <StillNotice />
+            )
+          ) : (
+            <WebGLBoundary fallback={<StillNotice />}>
+              <SimulationOrchestrator
+                mode={mode}
+                active={isNear}
+                entanglementStrength={entanglementStrength}
+                eprStrength={eprStrength}
+                rebuildTrigger={rebuildTrigger}
+                onStatsUpdate={handleStats}
+              />
+            </WebGLBoundary>
           )}
         </div>
 

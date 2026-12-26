@@ -1,13 +1,15 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useApp } from "@/context/AppContext";
 import { useIntersectionActive } from "@/hooks/useIntersectionActive";
+import { useRayTracing } from "@/hooks/useRayTracing";
+import Still from "@/components/blackhole/Still";
 import { SOLAR_MASS, formatDuration, formatLength, formatNumber, maxProperTimeToSingularity, schwarzschildRadius, tidalAccelerationAtHorizon, tidalRadius } from "@/lib/physics";
 
-const LensingCanvas = dynamic(() => import("@/components/three/lensing/LensingCanvas"), { ssr: false });
+const FallScene = dynamic(() => import("@/components/blackhole/FallScene"), { ssr: false });
 
 type Kind = "stellar" | "supermassive";
 const MASSES: Record<Kind, number> = { stellar: 10 * SOLAR_MASS, supermassive: 4.3e6 * SOLAR_MASS };
@@ -125,17 +127,14 @@ export default function FallSequence() {
   const { locale, reducedMotion, reducedEffects } = useApp();
   const t = TEXT[locale];
   const [kind, setKind] = useState<Kind>("supermassive");
-  const [maxSteps, setMaxSteps] = useState(180);
+  const able = useRayTracing();
+  const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const inView = useIntersectionActive(ref, 0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const distance = useTransform(scrollYProgress, distanceAt);
   const blackout = useTransform(scrollYProgress, [0.89, 0.94], [0, 1]);
   const beats = t.beats(numbers(kind, locale));
-
-  useEffect(() => {
-    if (window.matchMedia("(max-width: 768px), (pointer: coarse)").matches) setMaxSteps(120);
-  }, []);
 
   const toggle = (
     <div role="radiogroup" aria-label={t.toggle} className="flex flex-wrap gap-2">
@@ -177,7 +176,11 @@ export default function FallSequence() {
     <div ref={ref} className="not-prose relative left-1/2 my-12 h-[520vh] w-screen -translate-x-1/2">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <div className="absolute inset-0">
-          <LensingCanvas distance={distance} active={inView} animate={!reducedMotion} maxSteps={maxSteps} />
+          {able && !failed ? (
+            <FallScene distance={distance} active={inView} animate={!reducedMotion} onFail={() => setFailed(true)} />
+          ) : (
+            <Still name="chute" />
+          )}
         </div>
         <motion.div style={{ opacity: blackout }} className="pointer-events-none absolute inset-0 bg-black" />
         <div className="absolute left-4 right-4 top-20 flex justify-center">{toggle}</div>
@@ -186,7 +189,7 @@ export default function FallSequence() {
             <Beat key={beat.title} progress={scrollYProgress} range={BEAT_RANGES[i]} title={beat.title} body={beat.body} />
           ))}
         </div>
-        <p className="absolute bottom-3 left-4 right-4 text-center text-[10px] leading-snug text-white/40">{t.note}</p>
+        <p className="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-2 text-center text-[11px] leading-snug text-white/75">{t.note}</p>
       </div>
       <ol className="sr-only">
         {beats.map((beat) => (

@@ -6,13 +6,13 @@ import { useApp } from "@/context/AppContext";
 export function AmbientToggle({
   enabled,
   onToggle,
-  labelOn,
-  labelOff,
+  labelStart,
+  labelStop,
 }: {
   enabled: boolean;
   onToggle: () => void;
-  labelOn: string;
-  labelOff: string;
+  labelStart: string;
+  labelStop: string;
 }) {
   const { reducedMotion, reducedEffects } = useApp();
   if (reducedMotion || reducedEffects) return null;
@@ -21,11 +21,10 @@ export function AmbientToggle({
     <button
       type="button"
       onClick={onToggle}
-      aria-pressed={enabled}
       className="mt-6 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
     >
       <span className={`h-2 w-2 rounded-full ${enabled ? "animate-pulse bg-accent-deep" : "bg-white/30"}`} />
-      {enabled ? labelOff : labelOn}
+      {enabled ? labelStop : labelStart}
     </button>
   );
 }

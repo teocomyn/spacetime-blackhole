@@ -5,7 +5,7 @@ import { PAGES, pagePath, type PageKey } from "@/lib/routes";
 
 export const SITE_NAME = "Emergent Spacetime";
 export const DATE_PUBLISHED = "2026-03-15";
-export const DATE_MODIFIED = "2026-10-08";
+export const DATE_MODIFIED = "2026-12-27";
 
 export function socialImagePath(locale: Locale): string {
   return `/social/${locale}`;

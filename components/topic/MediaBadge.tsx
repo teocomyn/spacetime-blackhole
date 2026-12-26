@@ -1,7 +1,7 @@
 import type { Locale } from "@/context/AppContext";
 import { ui } from "@/lib/ui";
 
-export type MediaKind = "real" | "artistic" | "synthesized" | "computed";
+export type MediaKind = "real" | "artistic" | "synthesized" | "computed" | "rendered";
 
 export default function MediaBadge({
   kind,
@@ -13,8 +13,13 @@ export default function MediaBadge({
   className?: string;
 }) {
   const t = ui(locale);
-  const label =
-    kind === "real" ? t.realImage : kind === "artistic" ? t.artistic : kind === "computed" ? t.computed : t.synthesized;
+  const label = {
+    real: t.realImage,
+    artistic: t.artistic,
+    synthesized: t.synthesized,
+    computed: t.computed,
+    rendered: t.rendered,
+  }[kind];
 
   return (
     <span
@@ -22,7 +27,7 @@ export default function MediaBadge({
     >
       <span
         aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${kind === "real" || kind === "computed" ? "bg-accent-cyan" : "bg-white/40"}`}
+        className={`h-1.5 w-1.5 rounded-full ${kind === "real" || kind === "computed" || kind === "rendered" ? "bg-accent-cyan" : "bg-white/40"}`}
       />
       {label}
     </span>

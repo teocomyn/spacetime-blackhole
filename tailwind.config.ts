@@ -1,4 +1,22 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
+
+// Couleurs du site, source unique : déclarées en hexadécimal pour que Tailwind puisse générer les variantes
+// avec opacité (bg-bg-secondary/50…), et publiées en variables CSS pour globals.css.
+const PALETTE = {
+  "bg-primary": "#050610",
+  "bg-secondary": "#0a0d1a",
+  "accent-blue": "#3ca0ff",
+  "accent-cyan": "#00e5ff",
+  "accent-deep": "#3a5f8f",
+  "accent-deep-text": "#6d93c4",
+  "accent-red": "#ff3c3c",
+  "accent-purple": "#b480ff",
+  "text-primary": "#e0f0ff",
+  "text-secondary": "#8ab8d8",
+  "text-muted": "#6a8aa6",
+  "text-dim": "#5a8aaa",
+};
 
 const config: Config = {
   content: [
@@ -10,21 +28,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--bg-primary)",
-        foreground: "var(--text-primary)",
-        "bg-primary": "var(--bg-primary)",
-        "bg-secondary": "var(--bg-secondary)",
+        ...PALETTE,
+        background: PALETTE["bg-primary"],
+        foreground: PALETTE["text-primary"],
         "bg-panel": "var(--bg-panel)",
-        "accent-blue": "var(--accent-blue)",
-        "accent-cyan": "var(--accent-cyan)",
-        "accent-deep": "var(--accent-deep)",
-        "accent-deep-text": "var(--accent-deep-text)",
-        "accent-red": "var(--accent-red)",
-        "accent-purple": "var(--accent-purple)",
-        "text-primary": "var(--text-primary)",
-        "text-secondary": "var(--text-secondary)",
-        "text-muted": "var(--text-muted)",
-        "text-dim": "var(--text-dim)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
@@ -50,6 +57,10 @@ const config: Config = {
       }
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addBase }) => {
+      addBase({ ":root": Object.fromEntries(Object.entries(PALETTE).map(([name, value]) => [`--${name}`, value])) });
+    }),
+  ],
 };
 export default config;

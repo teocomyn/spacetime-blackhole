@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
+import Still from "@/components/blackhole/Still";
 import Faq from "@/components/topic/Faq";
+import MediaBadge from "@/components/topic/MediaBadge";
 import TopicHeader from "@/components/topic/TopicHeader";
 import type { Locale } from "@/context/AppContext";
 import { BIBLIOGRAPHY } from "@/lib/content";
@@ -18,6 +20,17 @@ import { ISSUES_URL, formatDate, ui } from "@/lib/ui";
 type BibliographyId = (typeof BIBLIOGRAPHY)[number]["id"];
 
 export type ExternalSource = { label: string; url: string };
+
+/** Bandeau de chaque page : un rendu du moteur du site, à cadrer autour du trou noir. */
+const BANNERS: Partial<Record<PageKey, string>> = {
+  blackHoles: "blackHoles",
+  fallingIn: "chute",
+  hawking: "hawking",
+  paradox: "paradox",
+  waves: "waves",
+  calculator: "calculator",
+  quiz: "singularite",
+};
 
 interface Props {
   pageKey: PageKey;
@@ -48,6 +61,7 @@ export default function TopicLayout({
 }: Props) {
   const t = ui(locale);
   const page = PAGES[pageKey];
+  const banner = BANNERS[pageKey];
   const bibliography = sources ? BIBLIOGRAPHY.filter((item) => sources.includes(item.id)) : [];
   const jsonLd: object[] = [articleJsonLd(pageKey, locale), breadcrumbJsonLd(pageKey, locale)];
   if (faqs?.length) jsonLd.push(faqJsonLd(faqs));
@@ -74,7 +88,18 @@ export default function TopicLayout({
     <>
       <JsonLd data={jsonLd} />
       <TopicHeader />
-      <main id="main-content" className="relative z-[2] px-4 pb-24 pt-10 sm:px-6">
+      <main id="main-content" className={`relative z-[2] px-4 pb-24 sm:px-6 ${banner ? "" : "pt-10"}`}>
+        {banner && (
+          <div className="relative -mx-4 h-[clamp(190px,34vw,430px)] sm:-mx-6">
+            <Still
+              name={banner}
+              format="banner"
+              eager
+              className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_58%,transparent)]"
+            />
+            <MediaBadge kind="rendered" locale={locale} className="absolute bottom-[18%] right-4 sm:right-6" />
+          </div>
+        )}
         <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
           <nav aria-label="Breadcrumb" className="mb-8 text-xs text-text-muted">
             <ol className="flex flex-wrap items-center gap-2">

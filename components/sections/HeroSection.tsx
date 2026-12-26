@@ -7,6 +7,8 @@ import { ui } from "@/lib/ui";
 import { useApp } from "@/context/AppContext";
 import { useTranslation } from "@/lib/i18n";
 import { pointer, startPointerTracking } from "@/lib/pointer";
+import { useRayTracing } from "@/hooks/useRayTracing";
+import { requestTilt, tiltNeedsPermission } from "@/lib/tilt";
 
 const PULL_RADIUS = 170;
 const MAX_PULL = 22;
@@ -67,11 +69,15 @@ export default function HeroSection() {
     words.slice(0, w).reduce((sum, word) => sum + word.length + 1, 0)
   );
   const animate = !reducedMotion && !reducedEffects;
+  // Sans carte graphique ou en effets réduits, le fond est une image fixe : ni badge « temps réel », ni curseur à bouger.
+  const live = useRayTracing() !== false && !reducedEffects;
   const [finePointer, setFinePointer] = useState(true);
+  const [tiltState, setTiltState] = useState<"none" | "ask" | "on">("none");
   const { anchors, movers } = useGravityLetters(animate);
 
   useEffect(() => {
     setFinePointer(window.matchMedia("(pointer: fine)").matches);
+    if (tiltNeedsPermission()) setTiltState("ask");
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -93,11 +99,9 @@ export default function HeroSection() {
         aria-hidden="true"
       />
 
-      {!reducedEffects && (
-        <MediaBadge kind="computed" locale={locale} className="absolute bottom-24 left-4 z-20 hidden sm:inline-flex" />
-      )}
+      <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="absolute bottom-24 left-4 z-20 hidden sm:inline-flex" />
 
-      <div className="absolute top-6 right-6 z-20 font-sans text-[10px] tracking-[0.2em] text-accent-blue/60 uppercase">
+      <div className="absolute top-6 right-6 z-20 font-sans text-[10px] tracking-[0.2em] text-text-primary/70 uppercase">
         {t.hero.credit}
       </div>
 
@@ -130,22 +134,10 @@ export default function HeroSection() {
                           }}
                           className="inline-block will-change-transform"
                         >
-                          {animate ? (
-                            <motion.span
-                              className="inline-block"
-                              initial={{ opacity: 0, y: 50, filter: "blur(10px)" }}
-                              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                              transition={{
-                                duration: 1.2,
-                                ease: [0.2, 0.65, 0.3, 0.9],
-                                delay: index * 0.04,
-                              }}
-                            >
-                              {letter}
-                            </motion.span>
-                          ) : (
-                            letter
-                          )}
+                          {/* Entrée en CSS seul : le titre est lisible avant l'arrivée du JavaScript. */}
+                          <span className="hero-letter" style={{ animationDelay: `${index * 35}ms` }}>
+                            {letter}
+                          </span>
                         </span>
                       </span>
                     );
@@ -155,36 +147,33 @@ export default function HeroSection() {
             ))}
           </h1>
 
-          {animate ? (
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.5, delay: 1.2, ease: "easeOut" }}
-              className="mt-8 max-w-2xl font-sans text-[clamp(0.75rem,2vw,1rem)] leading-relaxed tracking-widest text-text-primary/85 drop-shadow-[0_0_12px_rgba(0,0,0,0.9)]"
-            >
-              {t.hero.subtitle1}
-              <br />
-              {t.hero.subtitle2}
-            </motion.p>
-          ) : (
-            <p className="mt-8 max-w-2xl font-sans text-[clamp(0.75rem,2vw,1rem)] leading-relaxed tracking-widest text-text-primary/85">
-              {t.hero.subtitle1}
-              <br />
-              {t.hero.subtitle2}
-            </p>
-          )}
-          <p className="mt-6 font-sans text-[11px] uppercase tracking-[0.24em] text-accent-blue/80">
+          <p className="mt-8 max-w-2xl font-sans text-[clamp(0.75rem,2vw,1rem)] leading-relaxed tracking-widest text-text-primary/90 drop-shadow-[0_0_12px_rgba(0,0,0,0.9)]">
+            {t.hero.subtitle1}
+            <br />
+            {t.hero.subtitle2}
+          </p>
+          <p className="mt-6 font-sans text-[11px] uppercase tracking-[0.24em] text-text-primary/85">
             {ui(locale).experienceLength}
           </p>
-          {animate && (
+          {animate && live && (
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 2.6 }}
-              className="mt-3 font-sans text-[11px] text-white/50"
+              className="mt-3 font-sans text-[11px] text-white/65"
             >
               {finePointer ? ui(locale).cursorHintFine : ui(locale).cursorHintTouch}
             </motion.p>
+          )}
+          {animate && live && tiltState !== "none" && (
+            <button
+              type="button"
+              disabled={tiltState === "on"}
+              onClick={async () => setTiltState((await requestTilt()) ? "on" : "none")}
+              className="pointer-events-auto mt-4 min-h-[44px] rounded-full border border-white/20 bg-black/40 px-5 font-sans text-xs text-white/85 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            >
+              {tiltState === "on" ? ui(locale).tiltOn : ui(locale).tiltEnable}
+            </button>
           )}
         </motion.div>
       </div>
@@ -196,7 +185,7 @@ export default function HeroSection() {
           transition={{ duration: 1, delay: 2.2 }}
           className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 drop-shadow-md"
         >
-          <span className="whitespace-nowrap font-sans text-[0.65rem] uppercase tracking-[0.2em] text-accent-blue/80">
+          <span className="whitespace-nowrap font-sans text-[0.65rem] uppercase tracking-[0.2em] text-text-primary/85">
             {t.hero.scroll}
           </span>
           <motion.div

@@ -15,7 +15,7 @@ export const SECTIONS = [
   { id: "problem", labelFr: "Conflit", labelEn: "Conflict" },
   { id: "intuition", labelFr: "Intuition", labelEn: "Intuition" },
   { id: "simulation", labelFr: "Simulation", labelEn: "Simulation" },
-  { id: "timeline", labelFr: "Timeline", labelEn: "Timeline" },
+  { id: "timeline", labelFr: "Frise", labelEn: "Timeline" },
   { id: "unknowns", labelFr: "Inconnus", labelEn: "Unknowns" },
   { id: "bibliography", labelFr: "Sources", labelEn: "Sources" },
   { id: "glossary", labelFr: "Glossaire", labelEn: "Glossary" },
