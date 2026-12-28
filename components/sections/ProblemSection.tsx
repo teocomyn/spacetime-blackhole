@@ -1,428 +1,381 @@
 "use client";
 
-import { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Still from "@/components/blackhole/Still";
+import MediaBadge from "@/components/topic/MediaBadge";
+import Equation from "@/components/visuals/Equation";
 import { useApp } from "@/context/AppContext";
-import { useTranslation } from "@/lib/i18n";
 import { useIntersectionActive } from "@/hooks/useIntersectionActive";
+import { useRayTracing } from "@/hooks/useRayTracing";
+import { ACTS, TALL, track } from "@/lib/conflictTimeline";
+import { useTranslation } from "@/lib/i18n";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
+const ConflictScene = dynamic(() => import("@/components/blackhole/ConflictScene"), { ssr: false });
 
-interface GridLine {
-  type: "v" | "h";
-  pos: number;
-  vx: number;
-  vy: number;
-  rot: number;
-}
+/** Apparition et disparition de chaque texte : [début, plein, plein, fin], en avancement du défilement. */
+const CUES = {
+  /** Raccords avec les sections voisines, sous les textes. */
+  entrance: [-9, -8, 0, 0.07],
+  exit: [0.965, 1, 9, 10],
+  intro: [-0.16, -0.05, 0.075, 0.105],
+  relativity: [0.115, 0.15, 0.275, 0.305],
+  quantum: [0.37, 0.405, 0.53, 0.56],
+  labels: [0.6, 0.635, 0.695, 0.72],
+  question: [0.605, 0.635, 0.695, 0.715],
+  answer: [0.725, 0.745, 0.815, 0.835],
+  scale: [0.71, 0.73, 0.838, 0.847],
+  explosion: [0.878, 0.898, 2, 3],
+  infinity: [0.945, 0.968, 2, 3],
+} as const;
+type Cue = keyof typeof CUES;
 
-interface Particle {
-  x: number;
-  y: number;
-  phase: number;
-  speed: number;
-  size: number;
-  scatterX: number;
-  scatterY: number;
-}
+/** Plongée du mètre à la longueur de Planck, en puissances de dix. */
+const DIVE = [0.715, 0.842] as const;
+const SMALLEST = 35;
+
+const smooth = (x: number) => x * x * (3 - 2 * x);
+const clamp = (x: number) => Math.min(Math.max(x, 0), 1);
+const spread = (i: number, salt: number) => {
+  const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
 
 export default function ProblemSection() {
   const { locale, reducedMotion, reducedEffects } = useApp();
-  const t = useTranslation(locale);
+  const t = useTranslation(locale).problem;
   const sectionRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const isActive = useIntersectionActive(sectionRef);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const exponentRef = useRef<HTMLSpanElement>(null);
+  const markerRef = useRef<HTMLSpanElement>(null);
+  const landmarkRef = useRef<HTMLParagraphElement>(null);
+  const progress = useRef(-0.2);
 
-  const text1Ref = useRef<HTMLDivElement>(null);
-  const text2Ref = useRef<HTMLDivElement>(null);
-  const text3Ref = useRef<HTMLDivElement>(null);
-  const text4Ref = useRef<HTMLDivElement>(null);
-  const explosionTextRef = useRef<HTMLParagraphElement>(null);
-  const splitLeftRef = useRef<HTMLDivElement>(null);
-  const splitRightRef = useRef<HTMLDivElement>(null);
-  const state = useRef({ progress: 0 });
+  const able = useRayTracing();
+  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [measures, setMeasures] = useState(0);
+  const near = useIntersectionActive(sectionRef, 0, "120% 0px");
+  const visible = useIntersectionActive(sectionRef, 0);
 
-  const animateScroll = !reducedMotion && !reducedEffects;
+  const cinematic = !reducedMotion && !reducedEffects && able !== false;
+  const live = cinematic && able === true && near && !failed;
+  const onReady = useCallback(() => setReady(true), []);
+  const onFail = useCallback(() => setFailed(true), []);
+  useEffect(() => {
+    if (!live) setReady(false);
+  }, [live]);
 
-  useGSAP(
-    () => {
-      if (!animateScroll) return;
+  const measure = useCallback(() => {
+    const p = progress.current;
+    if (p > CUES.quantum[0] && p < CUES.quantum[3]) setMeasures((n) => n + 1);
+  }, []);
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 1,
-          onUpdate: (self) => {
-            state.current.progress = self.progress;
-          },
-        },
+  // Textes et équations : positions écrites directement, sans rendu React à chaque image.
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!cinematic || !near || !section || !stage) return;
+
+    const cues = Array.from(stage.querySelectorAll<HTMLElement>("[data-cue]"));
+    const equations = Array.from(stage.querySelectorAll<HTMLElement>("[data-equation]"));
+    const glyphs = equations.map((el) => Array.from(el.querySelectorAll<HTMLElement>("[data-glyph]")));
+    const landmarks: [number, string][] = [
+      [8, ""],
+      [11, t.scales.atom],
+      [13, ""],
+      [16, t.scales.proton],
+      [17, ""],
+      [20, t.scales.limit],
+      [34, t.scales.unknown],
+      [99, t.scales.planck],
+    ];
+    let raf = 0;
+    let last = 0;
+    let settled = false;
+
+    const read = () => {
+      const rect = section.getBoundingClientRect();
+      return -rect.top / Math.max(rect.height - window.innerHeight, 1);
+    };
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const delta = last ? Math.min((now - last) / 1000, 0.1) : 0;
+      last = now;
+      const goal = read();
+      // Première image, ou saut par une ancre : pas de rattrapage visible à travers toute la séquence.
+      if (!settled || Math.abs(goal - progress.current) > 0.5) progress.current = goal;
+      else progress.current += (goal - progress.current) * (1 - Math.exp(-delta * 8));
+      settled = true;
+      const p = progress.current;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const tall = w / h < TALL;
+
+      for (const el of cues) {
+        const [a, b, c, d] = CUES[el.dataset.cue as Cue];
+        const shown = p < b ? smooth(clamp((p - a) / (b - a))) : 1 - smooth(clamp((p - c) / (d - c)));
+        el.style.opacity = shown.toFixed(3);
+        el.style.visibility = shown < 0.01 ? "hidden" : "visible";
+        el.style.transform = `translate3d(0, ${((1 - shown) * (p < b ? 34 : -34)).toFixed(1)}px, 0)`;
+      }
+
+      // Chaque équation part de son monde, elles se percutent au centre, puis leurs signes volent en éclats.
+      const enter = track(p, [[0.6, 0], [0.635, 1]]);
+      const meet = track(p, [[0.7, 0], [0.842, 1]]);
+      const rise = track(p, [[0.695, 0], [0.75, 1]]);
+      const burst = clamp((p - ACTS.blast) / 0.06);
+      const gone = burst >= 1 || enter <= 0;
+      equations.forEach((el, side) => {
+        const sign = side === 0 ? -1 : 1;
+        el.style.visibility = gone ? "hidden" : "visible";
+        if (gone) return;
+        const from = tall ? [0, side === 0 ? -0.27 * h : 0.31 * h] : [sign * 0.25 * w, 0.265 * h];
+        const to = [0, sign * Math.min(w * 0.06, h * 0.09, 46) - (h < 480 ? h * 0.11 : 0)];
+        const x = from[0] + (to[0] - from[0]) * meet;
+        const y = from[1] + (to[1] - from[1]) * rise;
+        el.style.opacity = enter.toFixed(3);
+        el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1 + meet * 0.35).toFixed(3)})`;
+        const strain = meet * meet * 7;
+        glyphs[side].forEach((glyph, i) => {
+          const n = i + side * 20;
+          const wobble = now * 0.001 * (3 + 4 * spread(n, 1)) + n * 2.4;
+          let gx = Math.sin(wobble) * strain;
+          let gy = Math.cos(wobble * 1.3) * strain;
+          let turn = Math.sin(wobble * 0.7) * strain * 1.2;
+          let size = 1;
+          if (burst > 0) {
+            const angle = spread(n, 2) * Math.PI * 2;
+            const far = (1 - (1 - burst) ** 2.4) * (0.35 + 0.65 * spread(n, 3)) * Math.max(w, h);
+            gx += Math.cos(angle) * far;
+            gy += Math.sin(angle) * far;
+            turn += (spread(n, 4) - 0.5) * 900 * burst;
+            size = 1 + burst * 2.6 * spread(n, 5);
+          }
+          glyph.style.transform = `translate3d(${gx.toFixed(1)}px, ${gy.toFixed(1)}px, 0) rotate(${turn.toFixed(1)}deg) scale(${size.toFixed(2)})`;
+          glyph.style.opacity = (1 - smooth(burst)).toFixed(3);
+        });
       });
 
-      tl.to(state.current, { progress: 1, duration: 1, ease: "none" }, 0);
-      tl.fromTo(text1Ref.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1 }, 0.05);
-      tl.to(text1Ref.current, { opacity: 0, y: -30, duration: 0.1 }, 0.25);
+      const depth = clamp((p - DIVE[0]) / (DIVE[1] - DIVE[0])) * SMALLEST;
+      if (exponentRef.current) exponentRef.current.textContent = depth < 0.5 ? "0" : `−${Math.round(depth)}`;
+      if (markerRef.current) markerRef.current.style.transform = `scaleX(${(depth / SMALLEST).toFixed(4)})`;
+      const landmark = landmarks.find(([end]) => Math.round(depth) <= end);
+      if (landmarkRef.current) landmarkRef.current.textContent = landmark?.[1] ?? "";
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [cinematic, near, t]);
 
-      // Beat split : labels GR/MQ seuls (pas de carte au centre)
-      tl.fromTo(splitLeftRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.08 }, 0.28);
-      tl.fromTo(splitRightRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.08 }, 0.28);
-      tl.to(splitLeftRef.current, { opacity: 0, y: -12, duration: 0.08 }, 0.38);
-      tl.to(splitRightRef.current, { opacity: 0, y: -12, duration: 0.08 }, 0.38);
-
-      // Beat scène / acteur : carte centrée une fois les labels partis
-      tl.fromTo(text2Ref.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.1 }, 0.42);
-      tl.to(text2Ref.current, { opacity: 0, y: -24, duration: 0.1 }, 0.58);
-
-      tl.fromTo(text3Ref.current, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.05 }, 0.65);
-      tl.to(text3Ref.current, { opacity: 0, scale: 1.05, duration: 0.05 }, 0.78);
-      tl.fromTo(
-        explosionTextRef.current,
-        { opacity: 0, scale: 0.8, filter: "blur(10px)" },
-        { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.05 },
-        0.85
-      );
-      tl.fromTo(text4Ref.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.05 }, 0.9);
-    },
-    { scope: sectionRef, dependencies: [animateScroll] }
+  const spoken = (
+    <div className="sr-only">
+      <h2>{t.staticTitle}</h2>
+      <p>{t.text1}</p>
+      <h3>{t.sceneTitle}</h3>
+      <p>{t.sceneDesc}</p>
+      <h3>{t.actorTitle}</h3>
+      <p>{t.actorDesc}</p>
+      <p>
+        {t.text3Title} {t.text3Desc}
+      </p>
+      <p>
+        {t.explosion} {t.text4}
+      </p>
+    </div>
   );
 
-  useEffect(() => {
-    if (!animateScroll || !isActive) return;
+  if (!cinematic) {
+    return (
+      <section ref={sectionRef} id="problem" className="relative w-full overflow-hidden bg-bg-primary">
+        {spoken}
+        <div aria-hidden="true" className="relative">
+          <div className="relative h-[62vh] min-h-[22rem]">
+            <Still name="conflit" className="absolute inset-0" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-bg-primary" />
+            <p className="absolute inset-x-6 top-14 mx-auto max-w-3xl text-center font-sans text-[clamp(1.5rem,3.4vw,2.8rem)] font-light leading-tight text-white">
+              {t.text1}
+            </p>
+            <MediaBadge kind="rendered" locale={locale} className="absolute bottom-6 left-4" />
+          </div>
+          <div className="mx-auto max-w-5xl px-6 pb-24 pt-10">
+            <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+              <Static label={`${t.grLabel} · ${t.grYear}`} title={t.sceneTitle} body={t.sceneDesc} equation="einstein" tone="text-accent-blue" />
+              <Static label={`${t.qmLabel} · ${t.qmYear}`} title={t.actorTitle} body={t.actorDesc} equation="schrodinger" tone="text-accent-purple" />
+            </div>
+            <div className="mx-auto mt-16 max-w-2xl text-center">
+              <p className="font-sans text-2xl font-light text-white md:text-3xl">{t.text3Title}</p>
+              <p className="mt-3 text-text-secondary">{t.text3Desc}</p>
+              <p className="mt-10 font-sans text-3xl font-semibold text-white md:text-4xl">{t.explosion}</p>
+              <p className="mt-2 text-text-secondary">{t.text4}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animFrame: number;
-    let w = window.innerWidth;
-    let h = window.innerHeight;
-
-    const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w;
-      canvas.height = h;
-    };
-    window.addEventListener("resize", resize);
-    resize();
-
-    // Halo pré-rendu : shadowBlur sur chaque particule coûtait trop cher à chaque image.
-    const glow = document.createElement("canvas");
-    glow.width = 64;
-    glow.height = 64;
-    const glowCtx = glow.getContext("2d");
-    if (glowCtx) {
-      const gradient = glowCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gradient.addColorStop(0, "rgba(0, 229, 255, 0.55)");
-      gradient.addColorStop(1, "rgba(0, 229, 255, 0)");
-      glowCtx.fillStyle = gradient;
-      glowCtx.fillRect(0, 0, 64, 64);
-    }
-
-    const particles: Particle[] = Array.from({ length: 150 }).map(() => ({
-      x: Math.random(),
-      y: Math.random(),
-      phase: Math.random() * Math.PI * 2,
-      speed: 0.5 + Math.random() * 2,
-      size: 1 + Math.random() * 2,
-      scatterX: (Math.random() - 0.5) * 200,
-      scatterY: (Math.random() - 0.5) * 200,
-    }));
-
-    const gridSize = 40;
-    const gridLines: GridLine[] = [];
-    for (let x = 0; x <= w / 2; x += gridSize) {
-      gridLines.push({
-        type: "v",
-        pos: x / (w / 2),
-        vx: (Math.random() - 0.5) * 5,
-        vy: (Math.random() - 0.5) * 5,
-        rot: (Math.random() - 0.5) * 0.1,
-      });
-    }
-    for (let y = 0; y <= h; y += gridSize) {
-      gridLines.push({
-        type: "h",
-        pos: y / h,
-        vx: (Math.random() - 0.5) * 5,
-        vy: (Math.random() - 0.5) * 5,
-        rot: (Math.random() - 0.5) * 0.1,
-      });
-    }
-
-    const drawGridSide = (splitLimit: number, time: number, intensity: number) => {
-      const massX = splitLimit * 0.55;
-      const massY = h * 0.52;
-      const massR = Math.min(splitLimit, h) * 0.12;
-
-      const gridGlow = ctx.createRadialGradient(massX, massY, 0, massX, massY, massR * 3.5);
-      gridGlow.addColorStop(0, "rgba(60, 160, 255, 0.14)");
-      gridGlow.addColorStop(1, "transparent");
-      ctx.fillStyle = gridGlow;
-      ctx.fillRect(0, 0, splitLimit, h);
-
-      ctx.fillStyle = "rgba(5, 8, 18, 0.92)";
-      ctx.beginPath();
-      ctx.arc(massX, massY, massR, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = `rgba(60, 160, 255, ${0.35 + intensity * 0.35})`;
-      ctx.lineWidth = 1;
-      ctx.shadowColor = "rgba(60, 160, 255, 0.45)";
-      ctx.shadowBlur = 6;
-
-      for (let x = 0; x <= splitLimit; x += gridSize) {
-        ctx.beginPath();
-        for (let y = 0; y <= h; y += 8) {
-          const dx = x - massX;
-          const dy = y - massY;
-          const dist = Math.hypot(dx, dy) || 1;
-          const pull = (massR * massR) / (dist * dist + 120);
-          const px = x + (dx / dist) * pull * 28 + Math.sin(y * 0.012 + time) * 4;
-          const py = y + (dy / dist) * pull * 28;
-          if (y === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-      }
-      for (let y = 0; y <= h; y += gridSize) {
-        ctx.beginPath();
-        for (let x = 0; x <= splitLimit; x += 8) {
-          const dx = x - massX;
-          const dy = y - massY;
-          const dist = Math.hypot(dx, dy) || 1;
-          const pull = (massR * massR) / (dist * dist + 120);
-          const px = x + (dx / dist) * pull * 28;
-          const py = y + (dy / dist) * pull * 28 + Math.sin(x * 0.012 + time) * 4;
-          if (x === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.stroke();
-      }
-      ctx.shadowBlur = 0;
-    };
-
-    const draw = () => {
-      if (!isActive) return;
-
-      const p = state.current.progress;
-      const time = performance.now() / 1000;
-
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#050610";
-      ctx.fillRect(0, 0, w, h);
-
-      const splitX = w / 2;
-      const isExplosion = p > 0.8;
-      const collisionIntensity = Math.max(0, (p - 0.5) / 0.3);
-      const glitchOffset = collisionIntensity * Math.sin(time * 50) * 20;
-
-      ctx.save();
-      if (!isExplosion) {
-        ctx.beginPath();
-        ctx.rect(0, 0, splitX + (p > 0.5 ? glitchOffset : 0), h);
-        ctx.clip();
-      }
-
-      ctx.strokeStyle = `rgba(60, 160, 255, ${isExplosion ? 1 - (p - 0.8) * 5 : 0.3 + collisionIntensity * 0.5})`;
-      ctx.lineWidth = 1;
-
-      if (!isExplosion) {
-        drawGridSide(splitX + (p > 0.5 ? glitchOffset : 0), time, collisionIntensity);
-      } else {
-        const scatterP = (p - 0.8) * 5;
-        gridLines.forEach((line) => {
-          ctx.beginPath();
-          if (line.type === "v") {
-            const lx = line.pos * (w / 2) + line.vx * scatterP * 50;
-            ctx.moveTo(lx, 0);
-            ctx.lineTo(lx + Math.sin(line.rot * scatterP * 10) * h, h);
-          } else {
-            const ly = line.pos * h + line.vy * scatterP * 50;
-            ctx.moveTo(0, ly);
-            ctx.lineTo(splitX + Math.cos(line.rot * scatterP * 10) * splitX, ly);
-          }
-          ctx.stroke();
-        });
-      }
-      ctx.restore();
-
-      ctx.save();
-      if (!isExplosion) {
-        ctx.beginPath();
-        ctx.rect(splitX + (p > 0.5 ? glitchOffset : 0), 0, w / 2, h);
-        ctx.clip();
-      }
-
-      particles.forEach((part, i) => {
-        let px = splitX + part.x * (w / 2);
-        let py = part.y * h;
-
-        if (isExplosion) {
-          const scatterP = (p - 0.8) * 5;
-          px += part.scatterX * scatterP;
-          py += part.scatterY * scatterP;
-        } else {
-          px += Math.sin(time * part.speed + part.phase) * 3;
-          py += Math.cos(time * part.speed * 0.8 + part.phase) * 3;
-        }
-
-        const alpha = Math.max(0, 0.45 + 0.55 * Math.sin(time * part.speed * 5 + part.phase));
-
-        if (alpha > 0.1) {
-          const radius = part.size + (Math.sin(time * 10 + i) > 0.8 ? 1.5 : 0);
-          const glowRadius = radius + (part.size > 2 ? 8 : 4);
-          ctx.globalAlpha = Math.max(0, isExplosion ? alpha * (1 - (p - 0.8) * 5) : alpha);
-          ctx.drawImage(glow, px - glowRadius, py - glowRadius, glowRadius * 2, glowRadius * 2);
-          ctx.fillStyle = "rgb(0, 229, 255)";
-          ctx.beginPath();
-          ctx.arc(px, py, radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-      });
-      ctx.restore();
-
-      if (p < 0.8) {
-        const dividerX = splitX + glitchOffset;
-        const grad = ctx.createLinearGradient(dividerX - 40, 0, dividerX + 40, 0);
-        grad.addColorStop(0, "transparent");
-        grad.addColorStop(0.5, `rgba(180, 210, 255, ${0.15 + collisionIntensity * 0.45})`);
-        grad.addColorStop(1, "transparent");
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = 1 + collisionIntensity * 3;
-        ctx.beginPath();
-        ctx.moveTo(dividerX, 0);
-        ctx.lineTo(dividerX - glitchOffset * 0.5, h);
-        ctx.stroke();
-      }
-
-      animFrame = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    return () => {
-      cancelAnimationFrame(animFrame);
-      window.removeEventListener("resize", resize);
-    };
-  }, [animateScroll, isActive]);
+  const result = measures === 0 ? t.measureHint : measures === 1 ? t.measureOne : t.measureMany.replace("{n}", String(measures));
 
   return (
-    <section ref={sectionRef} id="problem" className="relative h-[250vh] w-full bg-bg-primary">
-      <div className="sr-only">
-        <h2>{t.problem.staticTitle}</h2>
-        <p>{t.problem.text1}</p>
-        <h3>{t.problem.sceneTitle}</h3>
-        <p>{t.problem.sceneDesc}</p>
-        <h3>{t.problem.actorTitle}</h3>
-        <p>{t.problem.actorDesc}</p>
-        <p>{t.problem.text3Title} {t.problem.text3Desc}</p>
-        <p>
-          {t.problem.explosion} {t.problem.text4}
-        </p>
-      </div>
-
-      {!animateScroll && (
-        <div className="mx-auto max-w-3xl px-6 py-24 space-y-8" aria-hidden="true">
-          <p className="font-sans text-2xl text-white">{t.problem.text1}</p>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-white/10 p-6">
-              <h3 className="text-accent-blue font-sans text-sm mb-2">{t.problem.sceneTitle}</h3>
-              <p className="text-text-secondary">{t.problem.sceneDesc}</p>
-            </div>
-            <div className="rounded-xl border border-white/10 p-6">
-              <h3 className="text-accent-cyan font-sans text-sm mb-2">{t.problem.actorTitle}</h3>
-              <p className="text-text-secondary">{t.problem.actorDesc}</p>
-            </div>
+    <section ref={sectionRef} id="problem" className="relative h-[560vh] w-full bg-black">
+      {spoken}
+      <div ref={stageRef} onClick={measure} className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+        {failed && <Still name="conflit" className="absolute inset-0" />}
+        {live && (
+          <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+            <ConflictScene progress={progress} measures={measures} active={visible} onReady={onReady} onFail={onFail} />
           </div>
-          <p className="font-sans text-xl text-accent-red">{t.problem.explosion}</p>
-          <p className="font-sans text-sm text-text-muted">{t.problem.text4}</p>
-        </div>
-      )}
+        )}
 
-      {animateScroll && (
-        <div className="sticky top-0 h-screen w-full overflow-hidden" aria-hidden="true">
-          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+        <div data-cue="entrance" aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-10 h-[50vh] bg-gradient-to-b from-black via-black/70 to-transparent" />
+        <div data-cue="exit" aria-hidden="true" className="invisible pointer-events-none absolute inset-x-0 -bottom-10 h-[38vh] bg-gradient-to-t from-bg-primary to-transparent" />
 
-          <div
-            ref={splitLeftRef}
-            className="pointer-events-none absolute bottom-[12vh] left-0 z-[1] flex w-1/2 flex-col items-center px-4 opacity-0 md:bottom-[14vh] md:px-8"
-          >
-            <p className="text-center font-sans text-[clamp(0.65rem,1.3vw,0.8rem)] font-semibold uppercase tracking-[0.22em] text-accent-blue">
-              {t.problem.grLabel}
-            </p>
-            <p className="mt-2 max-w-[16ch] text-center font-sans text-[clamp(0.8rem,1.4vw,0.95rem)] leading-snug text-white/75">
-              {t.problem.grSub}
+        <div className="pointer-events-none absolute inset-0 text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.85)]">
+          <div data-cue="intro" aria-hidden="true" className="invisible absolute inset-x-6 top-[13vh] text-center">
+            <p className="mx-auto max-w-[24ch] font-sans text-[clamp(1.9rem,min(4.6vw,8vh),4.2rem)] font-light leading-[1.06] tracking-[-0.025em]">
+              {t.text1}
             </p>
           </div>
 
-          <div
-            ref={splitRightRef}
-            className="pointer-events-none absolute bottom-[12vh] right-0 z-[1] flex w-1/2 flex-col items-center px-4 opacity-0 md:bottom-[14vh] md:px-8"
-          >
-            <p className="text-center font-sans text-[clamp(0.65rem,1.3vw,0.8rem)] font-semibold uppercase tracking-[0.22em] text-accent-cyan">
-              {t.problem.qmLabel}
-            </p>
-            <p className="mt-2 max-w-[16ch] text-center font-sans text-[clamp(0.8rem,1.4vw,0.95rem)] leading-snug text-white/75">
-              {t.problem.qmSub}
-            </p>
-          </div>
+          <Panel cue="relativity" side="left">
+            <div aria-hidden="true">
+              <Heading label={t.grLabel} year={t.grYear} title={t.sceneTitle} tone="text-accent-blue" />
+              <p className="mt-[min(1.25rem,2vh)] max-w-[42ch] text-[clamp(0.95rem,1.25vw,1.15rem)] leading-relaxed text-white/80">{t.sceneDesc}</p>
+              <Equation name="einstein" className="mt-[min(1.5rem,2.4vh)] text-[clamp(1.25rem,2vw,1.9rem)]" />
+              <p className="mt-[min(1.5rem,2.4vh)] text-sm font-medium text-white">
+                <span className="[@media(pointer:coarse)]:hidden">{t.grHint}</span>
+                <span className="hidden [@media(pointer:coarse)]:inline">{t.grHintTouch}</span>
+              </p>
+              <p className="mt-1.5 max-w-[46ch] text-xs leading-relaxed text-white/75 short:hidden">{t.grNote}</p>
+            </div>
+          </Panel>
 
-          <div className="pointer-events-none absolute inset-0 z-[2] flex flex-col items-center justify-center p-4 text-center md:p-6">
-            <div ref={text1Ref} className="absolute max-w-xl opacity-0">
-              <p className="font-sans text-3xl md:text-5xl text-white mb-6">{t.problem.text1}</p>
+          <Panel cue="quantum" side="right">
+            <div aria-hidden="true">
+              <Heading label={t.qmLabel} year={t.qmYear} title={t.actorTitle} tone="text-accent-purple" />
+              <p className="mt-[min(1.25rem,2vh)] max-w-[42ch] text-[clamp(0.95rem,1.25vw,1.15rem)] leading-relaxed text-white/80">{t.actorDesc}</p>
+              <Equation name="schrodinger" className="mt-[min(1.5rem,2.4vh)] text-[clamp(1.25rem,2vw,1.9rem)]" />
+            </div>
+            <div className="mt-[min(1.5rem,2.4vh)]">
+              <button
+                type="button"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  measure();
+                }}
+                className="pointer-events-auto inline-flex min-h-[48px] items-center gap-3 rounded-full bg-white px-6 text-sm font-semibold text-black transition-transform [text-shadow:none] hover:scale-[1.03] active:scale-95"
+              >
+                <span aria-hidden="true" className="relative h-3 w-3 rounded-full border-2 border-black after:absolute after:inset-[2px] after:rounded-full after:bg-black" />
+                {t.measure}
+              </button>
+              <p aria-live="polite" className="mt-3 min-h-[2.6em] max-w-[44ch] text-sm leading-snug text-white/80">
+                {result}
+              </p>
+              <p aria-hidden="true" className="mt-1 max-w-[46ch] short:hidden text-xs leading-relaxed text-white/75">
+                {t.qmNote}
+              </p>
+            </div>
+          </Panel>
+
+          <div aria-hidden="true">
+            <div data-cue="question" className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/80 via-black/45 to-transparent px-16 pb-20 pt-[calc(6vh+2.5rem)] text-center wide:pt-[calc(9vh+2.5rem)]">
+              <p className="mx-auto max-w-[36ch] text-balance font-sans text-[clamp(1.35rem,min(3.4vw,6vh),3.1rem)] font-light leading-[1.08] tracking-[-0.02em]">
+                {t.text3Title}
+              </p>
+            </div>
+            <div data-cue="answer" className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/85 via-black/60 to-transparent px-6 pb-24 pt-[calc(11vh+2.5rem)] text-center wide:pt-[calc(9vh+2.5rem)]">
+              <p className="mx-auto max-w-[46ch] text-balance font-sans text-[clamp(1.1rem,min(2vw,3.6vh),1.8rem)] font-light leading-snug">{t.text3Desc}</p>
             </div>
 
-            <div
-              ref={text2Ref}
-              className="absolute mx-3 flex max-w-[min(92vw,42rem)] flex-col gap-8 rounded-2xl border border-white/10 bg-bg-panel/95 p-6 text-left opacity-0 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl md:flex-row md:gap-10 md:p-8"
-            >
-              <div className="flex-1 border-accent-blue/20 md:border-r md:pr-8">
-                <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent-blue">
-                  {t.problem.sceneTitle}
-                </h3>
-                <p className="font-sans text-sm leading-relaxed text-text-secondary md:text-base">
-                  {t.problem.sceneDesc}
-                </p>
+            <div data-cue="labels" className="invisible absolute inset-0">
+              <div className="absolute inset-x-0 -bottom-10 h-[46vh] bg-gradient-to-t from-black/90 to-transparent" />
+              <WorldLabel title={t.grLabel} text={t.grSub} className="left-0 top-[16.5vh] w-full wide:top-[81vh] wide:w-1/2" />
+              <WorldLabel title={t.qmLabel} text={t.qmSub} className="right-0 top-[84vh] w-full wide:top-[81vh] wide:w-1/2" />
+            </div>
+
+
+            {(["einstein", "schrodinger"] as const).map((name) => (
+              <div key={name} data-equation className="invisible absolute left-1/2 top-1/2 whitespace-nowrap">
+                <Equation name={name} className="text-[clamp(1.45rem,3.3vw,3.2rem)] [text-shadow:0_0_18px_rgb(0_0_0/0.95),0_0_4px_rgb(0_0_0/0.8)]" />
               </div>
-              <div className="flex-1 md:pl-2">
-                <h3 className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-accent-cyan">
-                  {t.problem.actorTitle}
-                </h3>
-                <p className="font-sans text-sm leading-relaxed text-text-secondary md:text-base">
-                  {t.problem.actorDesc}
-                </p>
-              </div>
-            </div>
+            ))}
 
-            <div
-              ref={text3Ref}
-              className="absolute max-w-2xl opacity-0 bg-bg-secondary/90 p-8 rounded-xl border border-accent-deep/20 backdrop-blur-md shadow-[0_0_50px_rgba(45,90,140,0.12)]"
-            >
-              <p className="font-sans text-2xl md:text-4xl text-white">{t.problem.text3Title}</p>
-              <p className="mt-4 text-text-secondary font-sans text-sm md:text-base">{t.problem.text3Desc}</p>
+            <div data-cue="scale" className="invisible absolute inset-x-0 -bottom-10 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-6 pb-[calc(max(13vh,5.25rem)+2.5rem)] pt-[12vh] text-center">
+              <p className="font-sans text-[clamp(2.4rem,min(6vw,10vh),5.4rem)] font-light leading-none tabular-nums tracking-[-0.03em]">
+                10
+                <sup className="ml-[0.06em] inline-block min-w-[1.5em] text-left align-super text-[0.5em]" ref={exponentRef}>
+                  0
+                </sup>
+                <span className="text-[0.5em]">m</span>
+              </p>
+              <div className="mx-auto mt-4 h-px w-[min(32rem,80vw)] bg-white/25">
+                <span ref={markerRef} className="block h-[3px] -translate-y-px origin-left scale-x-0 bg-white" />
+              </div>
+              <p ref={landmarkRef} className="mt-3 min-h-[1.5em] text-sm font-medium text-white/85" />
             </div>
 
             <p
-              ref={explosionTextRef}
-              className="absolute font-sans text-[clamp(2rem,6vw,5rem)] font-bold text-accent-red leading-none drop-shadow-[0_0_30px_rgba(255,60,60,0.8)] opacity-0 uppercase mix-blend-screen"
+              data-cue="explosion"
+              className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/80 via-black/50 to-transparent px-6 pb-24 pt-[calc(13vh+2.5rem)] text-center font-sans text-[clamp(2.1rem,min(6.4vw,11vh),6rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
             >
-              {t.problem.explosion}
+              {t.explosion}
             </p>
-
-            <div ref={text4Ref} className="absolute mt-32 max-w-xl opacity-0">
-              <p className="font-sans tracking-widest text-sm text-text-muted uppercase">{t.problem.text4}</p>
-            </div>
+            <p data-cue="infinity" className="invisible absolute inset-x-6 bottom-[max(17vh,5rem)] text-center font-sans text-[clamp(1.1rem,min(2.2vw,4vh),1.9rem)]">
+              {t.text4}
+            </p>
           </div>
+
+          {failed && <MediaBadge kind="rendered" locale={locale} className="absolute bottom-24 left-4 hidden wide:inline-flex" />}
         </div>
-      )}
+      </div>
+
+      {/* La fin de l'accueil fond au noir avant la première image. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-40 bg-gradient-to-t from-black to-transparent" />
     </section>
+  );
+}
+
+function Panel({ cue, side, children }: { cue: Cue; side: "left" | "right"; children: React.ReactNode }) {
+  return (
+    <div
+      data-cue={cue}
+      className={`invisible absolute inset-x-0 -bottom-10 flex bg-gradient-to-t from-black via-black/75 to-transparent px-6 pb-[144px] pt-24 wide:-inset-y-10 wide:items-center wide:from-black/90 wide:via-black/60 wide:py-0 wide:pb-16 ${
+        side === "left" ? "wide:right-auto wide:w-[52%] wide:bg-gradient-to-r wide:pl-[max(6vw,5.5rem)] wide:pr-[8vw]" : "wide:left-auto wide:w-[56%] wide:bg-gradient-to-l wide:pl-[10vw] wide:pr-[4vw]"
+      }`}
+    >
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function Heading({ label, year, title, tone }: { label: string; year: string; title: string; tone: string }) {
+  return (
+    <>
+      <p className={`text-sm font-semibold ${tone}`}>
+        {label} <span className="font-normal text-white/60">{year}</span>
+      </p>
+      <p className="mt-1 font-sans text-[clamp(2.8rem,min(7.6vw,14vh),7.4rem)] font-light leading-[0.92] tracking-[-0.045em]">{title}</p>
+    </>
+  );
+}
+
+function WorldLabel({ title, text, className }: { title: string; text: string; className: string }) {
+  return (
+    <div className={`absolute px-4 text-center short:hidden ${className}`}>
+      <p className="text-sm font-semibold">{title}</p>
+      <p className="mt-0.5 hidden text-sm text-white/75 wide:block">{text}</p>
+    </div>
+  );
+}
+
+function Static(props: { label: string; title: string; body: string; equation: "einstein" | "schrodinger"; tone: string }) {
+  return (
+    <div>
+      <p className={`text-sm font-semibold ${props.tone}`}>{props.label}</p>
+      <p className="mt-1 font-sans text-5xl font-light tracking-[-0.03em] text-white">{props.title}</p>
+      <p className="mt-4 leading-relaxed text-text-secondary">{props.body}</p>
+      <Equation name={props.equation} className="mt-5 text-2xl text-white" />
+    </div>
   );
 }

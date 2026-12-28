@@ -250,3 +250,15 @@ a:focus-visible {
     }
   }
 }
+
+/* Équations dont chaque signe peut être animé séparément. */
+.equation {
+  display: inline-flex;
+  align-items: center;
+  font-family: "STIX Two Math", "STIX Two Text", "Cambria Math", "Latin Modern Math", Georgia, serif;
+  font-style: italic;
+  line-height: 1.2;
+}
+.equation [data-glyph] {
+  display: inline-flex;
+}

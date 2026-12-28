@@ -27,9 +27,21 @@ type Dictionary = {
     explosion: string;
     text4: string;
     grLabel: string;
+    grYear: string;
     grSub: string;
+    grHint: string;
+    grHintTouch: string;
+    grNote: string;
     qmLabel: string;
+    qmYear: string;
     qmSub: string;
+    qmNote: string;
+    measure: string;
+    measureHint: string;
+    measureOne: string;
+    measureMany: string;
+    /** Repères d'échelle, du plus grand au plus petit. */
+    scales: { atom: string; proton: string; limit: string; unknown: string; planck: string };
   };
   intuition: {
     staticTitle: string;
@@ -118,26 +130,42 @@ export const translations: Record<Locale, Dictionary> = {
       videoLabel: "Vidéo d'ambiance cosmologique en arrière-plan",
     },
     problem: {
-      staticTitle: "Le conflit GR / MQ",
+      staticTitle: "Le conflit entre relativité générale et mécanique quantique",
       staticSummary:
         "La relativité générale décrit un espace-temps lisse et continu. La mécanique quantique décrit un monde discret et probabiliste. Les combiner au cœur d'un trou noir ou du Big Bang produit des infinis incontrôlables.",
-      text1:
-        "Depuis un siècle, la physique possède deux théories extraordinairement précises.",
-      sceneTitle: "LA SCÈNE",
+      text1: "Depuis un siècle, la physique possède deux théories extraordinairement précises.",
+      sceneTitle: "La scène",
       sceneDesc:
-        "La relativité générale dit que l'espace-temps est un tissu lisse et continu. La masse le courbe. La courbure dicte le mouvement.",
-      actorTitle: "L'ACTEUR",
+        "Pour la relativité générale, l'espace-temps est un tissu lisse et continu. La masse le courbe, et cette courbure guide tout ce qui bouge.",
+      actorTitle: "L'acteur",
       actorDesc:
-        "La mécanique quantique dit que tout est granulaire, discret, probabiliste. Les particules n'existent pas avant d'être mesurées.",
-      text3Title: "Mais quand on essaie de les combiner...",
+        "Pour la mécanique quantique, tout est grain et hasard. Avant la mesure, une particule n'a pas de position précise, seulement des probabilités.",
+      text3Title: "Mais quand on essaie de les combiner…",
       text3Desc:
-        "Ce qui est pourtant indispensable pour décrire le cœur d'un trou noir ou le Big Bang. Comment quantifier l'acteur qui est aussi la scène ?",
+        "C'est pourtant indispensable pour décrire le cœur d'un trou noir ou le Big Bang. Comment quantifier l'acteur qui est aussi la scène ?",
       explosion: "Les équations explosent.",
       text4: "On obtient des infinis. Incontrôlables.",
-      grLabel: "RELATIVITÉ GÉNÉRALE",
+      grLabel: "Relativité générale",
+      grYear: "1915",
       grSub: "Continu, lisse, déformable",
-      qmLabel: "MÉCANIQUE QUANTIQUE",
+      grHint: "Votre curseur a une masse : promenez-la sur le tissu.",
+      grHintTouch: "Glissez le doigt : il a une masse et creuse le tissu.",
+      grNote: "Analogie : la vraie courbure touche l'espace et le temps, pas une nappe.",
+      qmLabel: "Mécanique quantique",
+      qmYear: "1926",
       qmSub: "Discret, probabiliste, granulaire",
+      qmNote: "Nuage calculé : où trouver l'électron d'un atome d'hydrogène (état 4f).",
+      measure: "Mesurer la particule",
+      measureHint: "L'onde se réduira à un seul point, tiré au sort.",
+      measureOne: "1 mesure. Recommencez : le point tombera ailleurs.",
+      measureMany: "{n} mesures. Chaque point est dû au hasard ; ensemble, ils redessinent le nuage.",
+      scales: {
+        atom: "un atome",
+        proton: "un proton",
+        limit: "la limite de nos accélérateurs",
+        unknown: "personne n'a jamais vu si petit",
+        planck: "la longueur de Planck",
+      },
     },
     intuition: {
       staticTitle: "L'émergence de l'espace-temps",
@@ -247,26 +275,42 @@ export const translations: Record<Locale, Dictionary> = {
       videoLabel: "Cosmological ambient background video",
     },
     problem: {
-      staticTitle: "The GR / QM conflict",
+      staticTitle: "The conflict between general relativity and quantum mechanics",
       staticSummary:
         "General relativity describes smooth, continuous spacetime. Quantum mechanics describes a discrete, probabilistic world. Combining them at a black hole core or the Big Bang yields uncontrollable infinities.",
-      text1:
-        "For a century, physics has possessed two extraordinarily precise theories.",
-      sceneTitle: "THE STAGE",
+      text1: "For a century, physics has possessed two extraordinarily precise theories.",
+      sceneTitle: "The stage",
       sceneDesc:
-        "General relativity says spacetime is a smooth, continuous fabric. Mass curves it. Curvature dictates motion.",
-      actorTitle: "THE ACTOR",
+        "For general relativity, spacetime is a smooth, continuous fabric. Mass curves it, and that curvature guides everything that moves.",
+      actorTitle: "The actor",
       actorDesc:
-        "Quantum mechanics says everything is granular, discrete, probabilistic. Particles do not exist before measurement.",
-      text3Title: "But when we try to combine them...",
+        "For quantum mechanics, everything is grain and chance. Before it is measured, a particle has no precise position, only probabilities.",
+      text3Title: "But when we try to combine them…",
       text3Desc:
         "Yet this is essential to describe a black hole's core or the Big Bang. How do you quantize the actor that is also the stage?",
       explosion: "The equations blow up.",
       text4: "We get infinities. Uncontrollable ones.",
-      grLabel: "GENERAL RELATIVITY",
+      grLabel: "General relativity",
+      grYear: "1915",
       grSub: "Continuous, smooth, deformable",
-      qmLabel: "QUANTUM MECHANICS",
+      grHint: "Your cursor has mass: move it across the fabric.",
+      grHintTouch: "Drag your finger: it has mass and dents the fabric.",
+      grNote: "An analogy: real curvature affects space and time, not a sheet.",
+      qmLabel: "Quantum mechanics",
+      qmYear: "1926",
       qmSub: "Discrete, probabilistic, granular",
+      qmNote: "Computed cloud: where to find the electron of a hydrogen atom (4f state).",
+      measure: "Measure the particle",
+      measureHint: "The wave will shrink to a single point, drawn at random.",
+      measureOne: "1 measurement. Try again: the point will land elsewhere.",
+      measureMany: "{n} measurements. Each point is random; together they redraw the cloud.",
+      scales: {
+        atom: "an atom",
+        proton: "a proton",
+        limit: "the limit of our accelerators",
+        unknown: "no one has ever seen this small",
+        planck: "the Planck length",
+      },
     },
     intuition: {
       staticTitle: "Emergent spacetime",

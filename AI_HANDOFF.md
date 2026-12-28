@@ -1,8 +1,8 @@
 # AI Handoff
 
-Updated: 2026-12-27
+Updated: 2026-12-29
 Agent/tool: Claude Code
-Branch: main (feat/create-and-share poussée en avance rapide, avec l'accord de Teo)
+Branch: feat/conflict-cinematic (locale, partie de main à 0e8d578 ; pas encore poussée, en attente de l'accord de Teo)
 
 ## Completed
 
@@ -10,7 +10,11 @@ Branch: main (feat/create-and-share poussée en avance rapide, avec l'accord de 
 - Lot 2 (commit fba30da) : page « créer un trou noir » (réglages dans le lien, export d'image jusqu'à 2560 × 1440), fusion 3D synchronisée avec le son, module `/embed/fr` et `/embed/en`.
 - Lot 3 : pages Interstellar, trous blancs et trous de ver (traversée en 3D), James Webb (graphique des masses) ; ondes gravitationnelles à jour (GW250114, GW231123, 490 détections) ; quiz de 24 questions en trois niveaux ; `/llms.txt`.
 
+- Refonte de la section « Conflit » (branche `feat/conflict-cinematic`) : tissu 3D où le curseur a une masse, orbitale d'hydrogène à mesurer, face-à-face, plongée de 10⁰ à 10⁻³⁵ m, équations qui volent en éclats, débris en ∞. GSAP supprimé. Particules de la section Intuition réparties sur tout l'écran.
+
 ## Validation
+
+- Refonte « Conflit » : 60 images/s en 2652 × 1584 sur toute la séquence, dans les deux sens (M3 Pro) ; vérifiée en 1440 × 860, 2000 × 1180, 820 × 1180, 390 × 844 et 844 × 390, FR et EN, mouvement réduit et rendu logiciel ; 32 pages en 200 ; aucune erreur en console. Non testée sur un vrai téléphone.
 
 - `next build` (types et lint compris) OK, 42 pages statiques.
 - 32 adresses du sitemap et 36 liens internes répondent 200, un seul `h1` par page.
@@ -30,4 +34,5 @@ Branch: main (feat/create-and-share poussée en avance rapide, avec l'accord de 
 
 ## Next concrete action
 
+- Obtenir l'accord de Teo puis pousser `feat/conflict-cinematic` sur `main` (déploie en production).
 - Valider le site dans Search Console et y envoyer le sitemap, puis publier les textes de `docs/diffusion.md`.

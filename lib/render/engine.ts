@@ -6,8 +6,19 @@ export type Uniforms = Record<string, number | readonly number[]>;
 type Program = { program: WebGLProgram; uniforms: Map<string, { location: WebGLUniformLocation; type: number }> };
 type Target = { framebuffer: WebGLFramebuffer; texture: WebGLTexture; width: number; height: number };
 
+/** Nuage de points ajouté par-dessus la scène, en lumière additive, avant le halo. */
+export type PointsLayer = {
+  vertex: string;
+  fragment: string;
+  count: number;
+  /** Données par point, entrelacées ; `layout` donne le nombre de composantes de chaque attribut (location 0, 1, …). */
+  data: Float32Array;
+  layout: readonly number[];
+};
+
 export type EngineOptions = {
   fragment: string;
+  points?: PointsLayer;
   /** Intensité du halo lumineux (0 pour le couper). */
   bloom?: number;
   exposure?: number;
@@ -43,6 +54,10 @@ export class RayEngine {
   private down: Program | null = null;
   private up: Program | null = null;
   private composite: Program | null = null;
+  private dots: Program | null = null;
+  private dotsVao: WebGLVertexArrayObject | null = null;
+  private dotsBuffer: WebGLBuffer | null = null;
+  private dotsCount = 0;
   private pending: { programs: WebGLProgram[]; shaders: WebGLShader[] };
   private parallel: { COMPLETION_STATUS_KHR: number } | null;
   private float: boolean;
@@ -52,7 +67,7 @@ export class RayEngine {
   private bloom: number;
   private exposure: number;
 
-  constructor(private canvas: HTMLCanvasElement, { fragment, bloom = 0.5, exposure = 1 }: EngineOptions) {
+  constructor(private canvas: HTMLCanvasElement, { fragment, points, bloom = 0.5, exposure = 1 }: EngineOptions) {
     const gl = canvas.getContext("webgl2", {
       alpha: false,
       antialias: false,
@@ -85,6 +100,27 @@ export class RayEngine {
       gl.linkProgram(program);
       return program;
     });
+    if (points) {
+      const program = gl.createProgram()!;
+      gl.attachShader(program, compile(gl.VERTEX_SHADER, points.vertex));
+      gl.attachShader(program, compile(gl.FRAGMENT_SHADER, points.fragment));
+      gl.linkProgram(program);
+      programs.push(program);
+      this.dotsCount = points.count;
+      this.dotsVao = gl.createVertexArray();
+      this.dotsBuffer = gl.createBuffer();
+      gl.bindVertexArray(this.dotsVao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.dotsBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, points.data, gl.STATIC_DRAW);
+      const stride = points.layout.reduce((sum, n) => sum + n, 0) * 4;
+      let offset = 0;
+      points.layout.forEach((n, i) => {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride, offset);
+        offset += n * 4;
+      });
+      gl.bindVertexArray(null);
+    }
     this.pending = { programs, shaders };
   }
 
@@ -110,7 +146,8 @@ export class RayEngine {
       }
       return { program, uniforms };
     };
-    [this.scene, this.down, this.up, this.composite] = programs.map(inspect);
+    const [scene, down, up, composite, dots] = programs.map(inspect);
+    Object.assign(this, { scene, down, up, composite, dots: dots ?? null });
     shaders.forEach((s) => gl.deleteShader(s));
     return true;
   }
@@ -181,6 +218,7 @@ export class RayEngine {
         else gl.uniform1f(info.location, value);
       } else if (value.length === 2) gl.uniform2f(info.location, value[0], value[1]);
       else if (value.length === 3) gl.uniform3f(info.location, value[0], value[1], value[2]);
+      else if (value.length === 4) gl.uniform4f(info.location, value[0], value[1], value[2], value[3]);
     }
   }
 
@@ -198,14 +236,25 @@ export class RayEngine {
 
   private drawScene(uniforms: Uniforms, jitter: readonly number[], weight: number) {
     const target = this.target!;
-    this.use(this.scene!, {
+    const all = {
       ...uniforms,
       uAspect: target.width / target.height,
+      uPixels: target.height,
       uJitter: jitter,
       uWeight: weight,
       uEncode: this.float ? 0 : 1,
-    });
+    };
+    this.use(this.scene!, all);
     this.draw(target);
+    if (!this.dots || !this.dotsVao) return;
+    const { gl } = this;
+    const blending = gl.isEnabled(gl.BLEND);
+    this.use(this.dots, all);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.bindVertexArray(this.dotsVao);
+    gl.drawArrays(gl.POINTS, 0, this.dotsCount);
+    if (!blending) gl.disable(gl.BLEND);
   }
 
   private present(sharpen: number, seed: number) {
@@ -284,6 +333,8 @@ export class RayEngine {
     this.freeTargets();
     this.pending.programs.forEach((p) => gl.deleteProgram(p));
     gl.deleteVertexArray(this.vao);
+    if (this.dotsVao) gl.deleteVertexArray(this.dotsVao);
+    if (this.dotsBuffer) gl.deleteBuffer(this.dotsBuffer);
     // Une toile encore affichée garde son contexte (React peut la réutiliser) ; sinon on le rend au navigateur.
     setTimeout(() => {
       if (!canvas.isConnected) gl.getExtension("WEBGL_lose_context")?.loseContext();

@@ -1,6 +1,6 @@
 # emergent-spacetime — AI Context
 
-Updated: 2026-12-27
+Updated: 2026-12-29
 
 ## Purpose
 
@@ -20,6 +20,8 @@ content-only (prototype conservé). Aucune base de données, aucun compte utilis
 - Scènes dans `components/blackhole/` via `RayCanvas.tsx`. `hooks/useRayTracing.ts` dit si l'appareil peut calculer en direct ; sinon `Still.tsx` affiche une image de `public/renders/` (rendus du même moteur, version `-960` pour mobile) et le badge devient « image calculée ».
 - three.js, r3f et drei ne servent plus qu'aux trois modes de la simulation d'accueil (réseau de qubits, etc.).
 - Accueil : `components/effects/SpacetimeBackdrop.tsx` et `BackdropScene.tsx` affichent en fond fixe le trou noir en direct ; caméra pilotée par le défilement, parallaxe souris, inclinaison du téléphone (`lib/tilt.ts`).
+- Section « Conflit » de l'accueil (`#problem`, `ProblemSection.tsx`) : séquence 3D pilotée par le défilement. `lib/conflictTimeline.ts` contient toute la mise en scène en fonction de p (0 à 1), `lib/render/conflict.ts` les shaders (tissu de la relativité, faille, points), `lib/orbitals.ts` le tirage selon |ψ|² de l'hydrogène. Textes et équations sont positionnés en direct via `data-cue`/`CUES`. Le seuil portrait/paysage `TALL` (0,85) doit rester égal à la variante Tailwind `wide`. Nappe = analogie, nuage = calcul : les notes à l'écran le disent. Pas de clignotement : un seul éclair, lié au défilement et concentré au centre.
+- Le moteur accepte un nuage de points (`PointsLayer`, option `points`) dessiné en additif dans le tampon HDR. GSAP a été retiré du projet.
 - Créateur (`/creer-un-trou-noir`) : réglages dans `lib/holeConfig.ts`, écrits dans l'adresse (`?m&a&i&t&z&d&j&v`). Le module à intégrer `/embed/fr` et `/embed/en` lit les mêmes paramètres ; il a sa propre mise en page racine `app/(embed)` et n'est pas indexé.
 - Fusion de GW150914 : `lib/chirp.ts` est l'horloge commune du son (`ChirpPlayer.tsx`) et de la scène 3D (`MergerScene.tsx`).
 - Images de partage servies par `/social/fr` et `/social/en` (`lib/brandImages.tsx`, fond `lib/brand/social.jpg`). Icônes fixes : `public/favicon.ico` et `public/brand/`. Les fichiers `opengraph-image`/`icon` à la racine d'`app/` ne s'appliquent pas avec plusieurs mises en page racines.

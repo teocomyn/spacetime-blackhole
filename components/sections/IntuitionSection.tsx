@@ -48,6 +48,13 @@ export default function IntuitionSection() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Dimensionner avant de placer les particules, sinon elles naissent toutes dans un coin.
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+
     let frame: number;
     const particles = Array.from({ length: particleCount }, (_, i) => ({
       x: seededRandom(i) * canvas.width,
@@ -57,11 +64,6 @@ export default function IntuitionSection() {
       hue: seededRandom(i + 400) > 0.5 ? 210 : 15,
     }));
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
     window.addEventListener("resize", resize);
 
     const draw = () => {

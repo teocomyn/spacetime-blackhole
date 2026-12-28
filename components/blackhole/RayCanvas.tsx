@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { RayEngine, type Uniforms } from "@/lib/render/engine";
+import { RayEngine, type PointsLayer, type Uniforms } from "@/lib/render/engine";
 import { QUALITY_LEVELS, QualityGovernor, defaultQuality } from "@/lib/render/quality";
 
 export type FrameInfo = { delta: number; time: number; width: number; height: number; fps: number };
 
 interface Props {
   fragment: string;
+  /** Nuage de points facultatif ; garder la même référence d'un rendu à l'autre. */
+  points?: PointsLayer;
   /** Faux : le rendu est en pause (section hors écran). */
   active: boolean;
   /** Faux : une image est calculée seulement quand `version` change ou que la taille change. */
@@ -22,7 +24,7 @@ interface Props {
 }
 
 /** Toile WebGL plein cadre : boucle de rendu, qualité adaptative, compilation en arrière-plan. */
-export default function RayCanvas({ fragment, active, animate, frame, bloom = 0.34, exposure, version, onReady, onFail, className }: Props) {
+export default function RayCanvas({ fragment, points, active, animate, frame, bloom = 0.34, exposure, version, onReady, onFail, className }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const state = useRef({ active, animate, frame, onReady, onFail, dirty: true });
   Object.assign(state.current, { active, animate, frame, onReady, onFail });
@@ -36,7 +38,7 @@ export default function RayCanvas({ fragment, active, animate, frame, bloom = 0.
     if (!canvas) return;
     let engine: RayEngine;
     try {
-      engine = new RayEngine(canvas, { fragment, bloom, exposure });
+      engine = new RayEngine(canvas, { fragment, points, bloom, exposure });
     } catch {
       state.current.onFail?.();
       return;
@@ -115,7 +117,7 @@ export default function RayCanvas({ fragment, active, animate, frame, bloom = 0.
       canvas.removeEventListener("webglcontextlost", onLost);
       engine.dispose();
     };
-  }, [fragment, bloom, exposure]);
+  }, [fragment, points, bloom, exposure]);
 
   return <canvas ref={canvasRef} className={className ?? "block h-full w-full"} aria-hidden="true" />;
 }

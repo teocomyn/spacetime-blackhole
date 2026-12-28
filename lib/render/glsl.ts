@@ -15,24 +15,8 @@ void main() {
 }
 `;
 
-/** Caméra, bruit, ciel, couleur d'un corps noir et disque d'accrétion. */
-export const COMMON = /* glsl */ `
-in vec2 vUv;
-out vec4 outColor;
-
-uniform vec3 uCamPos;
-uniform vec3 uCamRight;
-uniform vec3 uCamUp;
-uniform vec3 uCamForward;
-uniform float uTanFov;
-uniform float uAspect;
-uniform float uViewShift;
-uniform float uTime;
-uniform int uMaxSteps;
-uniform vec2 uJitter;
-uniform float uWeight;
-uniform float uEncode;
-
+/** Bruit et couleur de corps noir, utilisables aussi dans un shader de sommets. */
+export const NOISE = /* glsl */ `
 float hash(vec3 p) {
   p = fract(p * 0.3183099 + 0.1);
   p *= 17.0;
@@ -71,7 +55,27 @@ vec3 blackbody(float kelvin) {
   c.b = t >= 66.0 ? 1.0 : (t <= 19.0 ? 0.0 : 0.54320679 * log(t - 10.0) - 1.19625409);
   return pow(clamp(c, 0.0, 1.0), vec3(2.2));
 }
+`;
 
+/** Caméra, bruit, ciel, couleur d'un corps noir et disque d'accrétion. */
+export const COMMON = /* glsl */ `
+in vec2 vUv;
+out vec4 outColor;
+
+uniform vec3 uCamPos;
+uniform vec3 uCamRight;
+uniform vec3 uCamUp;
+uniform vec3 uCamForward;
+uniform float uTanFov;
+uniform float uAspect;
+uniform float uViewShift;
+uniform float uTime;
+uniform int uMaxSteps;
+uniform vec2 uJitter;
+uniform float uWeight;
+uniform float uEncode;
+
+${NOISE}
 // Ciel procédural : une bande galactique et des étoiles. px = taille angulaire du pixel sur le ciel,
 // pour que les étoiles gardent leur flux au lieu de scintiller quand elles sont plus fines qu'un pixel.
 vec3 sky(vec3 d, float px) {

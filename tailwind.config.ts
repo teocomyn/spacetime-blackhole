@@ -58,7 +58,10 @@ const config: Config = {
     },
   },
   plugins: [
-    plugin(({ addBase }) => {
+    plugin(({ addBase, addVariant }) => {
+      // Même seuil que la 3D de la section « Conflit » (TALL dans lib/conflictTimeline.ts).
+      addVariant("wide", "@media (min-aspect-ratio: 17/20)");
+      addVariant("short", "@media (max-height: 480px)");
       addBase({ ":root": Object.fromEntries(Object.entries(PALETTE).map(([name, value]) => [`--${name}`, value])) });
     }),
   ],
