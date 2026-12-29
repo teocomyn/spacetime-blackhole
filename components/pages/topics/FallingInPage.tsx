@@ -3,6 +3,7 @@ import TopicLayout from "@/components/topic/TopicLayout";
 import DeepDive from "@/components/topic/DeepDive";
 import Eq from "@/components/topic/Eq";
 import FallSequence from "@/components/tools/FallSequence";
+import Plain from "@/components/topic/Plain";
 import type { Locale } from "@/context/AppContext";
 import { OBSERVATION_SOURCES } from "@/lib/content";
 import { pagePath } from "@/lib/routes";
@@ -10,19 +11,19 @@ import { pagePath } from "@/lib/routes";
 const FAQS = {
   fr: [
     {
-      q: "Peut-on survivre à la traversée de l'horizon ?",
-      a: "Pour un trou noir supermassif, l'horizon lui-même ne vous ferait rien : les forces de marée y sont faibles. Mais une fois à l'intérieur, la rencontre avec la singularité est inévitable. Pour un trou noir stellaire, vous seriez détruit bien avant l'horizon.",
+      q: "Peut-on survivre à la traversée de l'horizon ?",
+      a: "Pour un trou noir supermassif, l'horizon lui-même ne vous ferait rien : les forces de marée y sont faibles. Mais une fois à l'intérieur, la rencontre avec la singularité est inévitable. Pour un trou noir stellaire, vous seriez détruit bien avant l'horizon.",
     },
     {
-      q: "Combien de temps dure la chute à l'intérieur ?",
-      a: "Pour un trou noir sans rotation, le temps entre l'horizon et la singularité, mesuré par celui qui tombe, est au plus πGM/c³ : environ 66 secondes pour Sgr A*, 0,15 milliseconde pour un trou noir de 10 masses solaires.",
+      q: "Combien de temps dure la chute à l'intérieur ?",
+      a: "Pour un trou noir sans rotation, le temps entre l'horizon et la singularité, mesuré par celui qui tombe, est au plus πGM/c³ : environ 66 secondes pour Sgr A*, 0,15 milliseconde pour un trou noir de 10 masses solaires.",
     },
     {
-      q: "Verrait-on défiler tout le futur de l'Univers ?",
+      q: "Verrait-on défiler tout le futur de l'Univers ?",
       a: "Non, c'est une idée reçue. C'est l'observateur extérieur qui ne vous voit jamais franchir l'horizon. Vous, en tombant, ne voyez qu'une portion limitée de l'histoire extérieure avant d'atteindre la singularité.",
     },
     {
-      q: "Le rendu de cette page est-il réaliste ?",
+      q: "Le rendu de cette page est-il réaliste ?",
       a: "La déformation du ciel et du disque est calculée en suivant la trajectoire réelle des rayons de lumière autour d'un trou noir de Schwarzschild. Les couleurs du disque et la texture du gaz sont, elles, stylisées.",
     },
   ],
@@ -50,24 +51,28 @@ function French() {
   return (
     <>
       <p>
-        Faites défiler : la caméra plonge vers l'horizon. Chaque pixel de l'image suit un rayon de lumière dévié par le
-        trou noir. Le sélecteur en haut compare un trou noir stellaire et Sgr A*, le géant du centre de notre galaxie.
+        Descendez : la caméra plonge vers l'horizon, et chaque pixel suit un rayon de lumière dévié par le trou noir. Le
+        tableau de bord affiche ce que vos instruments mesureraient. Changez de trou noir à tout moment.
       </p>
       <FallSequence />
 
-      <h2>Spaghettification : une question de taille</h2>
+      <h2>Spaghettification : une question de taille</h2>
       <p>
         La gravité diminue avec la distance. Vos pieds, plus proches du trou noir, sont donc tirés plus fort que votre
-        tête : c'est la force de marée. Près d'un petit trou noir, elle devient énorme bien avant l'horizon. Près d'un
+        tête : c'est la force de marée. Près d'un petit trou noir, elle devient énorme bien avant l'horizon. Près d'un
         géant, elle reste douce jusqu'à l'intérieur, parce que l'horizon est très loin du centre.
       </p>
+      <Plain locale="fr">
+        La Lune attire un peu plus fort l'océan qui lui fait face que celui de l'autre côté de la Terre : c'est ce qui
+        fait les marées. Près d'un petit trou noir, l'océan, c'est vous.
+      </Plain>
       <DeepDive title="Le calcul de la marée">
         <Eq caption="Écart d'accélération entre deux points séparés de L, à la distance r d'une masse M.">
           Δa ≈ 2GML / r³
         </Eq>
         <p>
-          À l'horizon, r = 2GM/c², donc Δa ∝ 1/M² : plus le trou noir est massif, plus la marée y est faible. Pour un
-          corps de 2 m, l'écart dépasse 100 g vers 1 700 km du centre d'un trou noir de 10 masses solaires, dont
+          À l'horizon, r = 2GM/c², donc Δa ∝ 1/M² : plus le trou noir est massif, plus la marée y est faible. Pour un
+          corps de 2 m, l'écart dépasse 100 g vers 1 700 km du centre d'un trou noir de 10 masses solaires, dont
           l'horizon ne mesure que 30 km. À l'horizon de Sgr A*, il n'est que de un dix-millième de g environ.
         </p>
       </DeepDive>
@@ -75,8 +80,8 @@ function French() {
       <h2>Le temps, vu de loin et vu de près</h2>
       <p>
         Près d'un trou noir, le temps s'écoule plus lentement que loin de lui. Un observateur resté à distance voit vos
-        signaux arriver de plus en plus espacés et de plus en plus rouges ; à l'horizon, ce ralentissement devient
-        infini et votre image s'efface sans jamais franchir la frontière. Pour vous, rien de tel : votre montre
+        signaux arriver de plus en plus espacés et de plus en plus rouges ; à l'horizon, ce ralentissement devient
+        infini et votre image s'efface sans jamais franchir la frontière. Pour vous, rien de tel : votre montre
         continue de battre normalement.
       </p>
       <DeepDive title="La dilatation gravitationnelle du temps">
@@ -85,7 +90,7 @@ function French() {
         </Eq>
         <p>
           À deux fois le rayon de l'horizon, une horloge immobile bat environ 30 % moins vite qu'une horloge lointaine.
-          L'effet existe aussi sur Terre, en beaucoup plus petit : les horloges des satellites GPS doivent en tenir
+          L'effet existe aussi sur Terre, en beaucoup plus petit : les horloges des satellites GPS doivent en tenir
           compte.
         </p>
       </DeepDive>
@@ -94,13 +99,13 @@ function French() {
       <p>
         La lumière de l'Univers extérieur se concentre dans un disque de plus en plus petit au-dessus de vous, tandis que
         l'ombre du trou noir envahit le reste du ciel. La NASA a publié en 2024 une simulation de cette plongée pour un
-        trou noir de la masse de Sgr A* : la caméra franchit l'horizon puis est détruite par les marées environ 13
+        trou noir de la masse de Sgr A* : la caméra franchit l'horizon puis est détruite par les marées environ 13
         secondes plus tard.
       </p>
 
-      <h2>Et la singularité ?</h2>
+      <h2>Et la singularité ?</h2>
       <p>
-        À l'intérieur de l'horizon, l'espace et le temps échangent en quelque sorte leurs rôles : le centre n'est plus un
+        À l'intérieur de l'horizon, l'espace et le temps échangent en quelque sorte leurs rôles : le centre n'est plus un
         endroit vers lequel on se dirige, mais un instant inscrit dans votre futur. Aucune poussée de fusée ne permet de
         l'éviter, elle ne ferait au contraire que raccourcir le trajet. Ce que devient la matière à cet endroit, seule
         une théorie quantique de la gravité pourra le dire.
@@ -116,8 +121,8 @@ function English() {
   return (
     <>
       <p>
-        Scroll down: the camera dives towards the horizon. Every pixel of the image follows a light ray bent by the black
-        hole. The switch at the top compares a stellar black hole with Sgr A*, the giant at the centre of our galaxy.
+        Scroll down: the camera dives towards the horizon, and every pixel follows a light ray bent by the black hole. The
+        dashboard shows what your instruments would read. Switch black holes at any time.
       </p>
       <FallSequence />
 
@@ -127,6 +132,10 @@ function English() {
         tidal force. Near a small black hole it becomes enormous long before the horizon. Near a giant it stays gentle
         until you are inside, because the horizon is very far from the centre.
       </p>
+      <Plain locale="en">
+        The Moon pulls the ocean facing it a little harder than the one on the far side of Earth: that is what makes the
+        tides. Near a small black hole, the ocean is you.
+      </Plain>
       <DeepDive title="Computing the tide">
         <Eq caption="Difference in acceleration between two points L apart, at distance r from a mass M.">
           Δa ≈ 2GML / r³
@@ -180,10 +189,10 @@ export default function FallingInPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="fallingIn"
       locale={locale}
-      kicker={fr ? "[ expérience de pensée ]" : "[ thought experiment ]"}
+      kicker={fr ? "Expérience de pensée" : "Thought experiment"}
       intro={
         fr
-          ? "Tout dépend de la taille du trou noir. Près d'un petit, vous êtes étiré avant même d'atteindre l'horizon ; dans un géant, vous le traversez sans rien sentir. Puis le temps fait le reste."
+          ? "Tout dépend de la taille du trou noir. Près d'un petit, vous êtes étiré avant même d'atteindre l'horizon ; dans un géant, vous le traversez sans rien sentir. Puis le temps fait le reste."
           : "It all depends on the size of the black hole. Near a small one you are stretched before even reaching the horizon; into a giant one you cross it without feeling a thing. Then time does the rest."
       }
       readingMinutes={7}

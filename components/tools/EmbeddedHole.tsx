@@ -11,7 +11,7 @@ import { pagePath } from "@/lib/routes";
 const KerrScene = dynamic(() => import("@/components/blackhole/KerrScene"), { ssr: false });
 
 const TEXT = {
-  fr: { label: "Trou noir en rotation : glissez pour tourner autour", credit: "Modifier ce trou noir" },
+  fr: { label: "Trou noir en rotation : glissez pour tourner autour", credit: "Modifier ce trou noir" },
   en: { label: "Spinning black hole: drag to orbit around it", credit: "Edit this black hole" },
 } as const;
 

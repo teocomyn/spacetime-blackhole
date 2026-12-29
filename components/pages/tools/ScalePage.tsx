@@ -8,12 +8,12 @@ import { pagePath } from "@/lib/routes";
 const FAQS = {
   fr: [
     {
-      q: "Quel est le plus gros trou noir connu ?",
+      q: "Quel est le plus gros trou noir connu ?",
       a: "Parmi les mesures directes, celui de la galaxie Holm 15A atteint environ 40 milliards de masses solaires. Des estimations indirectes, comme celle du quasar TON 618, donnent entre 40 et 70 milliards, avec une incertitude d'un facteur 2 à 3.",
     },
     {
-      q: "Un trou noir supermassif est-il très dense ?",
-      a: "Non, c'est contre-intuitif : comme le rayon croît avec la masse, la densité moyenne diminue comme 1/M². Celle de M87*, calculée sur le volume de son horizon, est inférieure à celle de l'air.",
+      q: "Un trou noir supermassif est-il très dense ?",
+      a: "Non, c'est contre-intuitif : comme le rayon croît avec la masse, la densité moyenne diminue comme 1/M². Celle de M87*, calculée sur le volume de son horizon, est inférieure à celle de l'air.",
     },
   ],
   en: [
@@ -34,10 +34,10 @@ export default function ScalePage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="scale"
       locale={locale}
-      kicker={fr ? "[ outil ]" : "[ tool ]"}
+      kicker={fr ? "Outil" : "Tool"}
       intro={
         fr
-          ? "Un trou noir de la masse de la Terre tiendrait dans une bille ; celui de TON 618 engloberait tout le Système solaire. Comparez-les à des objets familiers, à la même échelle."
+          ? "Un trou noir de la masse de la Terre tiendrait dans une bille ; celui de TON 618 engloberait tout le Système solaire. Comparez-les à des objets familiers, à la même échelle."
           : "A black hole with Earth's mass would fit in a marble; TON 618's would swallow the whole Solar System. Compare them with familiar objects, at the same scale."
       }
       faqs={FAQS[locale]}
@@ -49,7 +49,7 @@ export default function ScalePage({ locale }: { locale: Locale }) {
       <h2>{fr ? "Une règle simple" : "A simple rule"}</h2>
       <p>
         {fr
-          ? "La taille de l'horizon est proportionnelle à la masse : doublez la masse, l'horizon double. C'est pourquoi les rayons d'horizon couvrent plus de quinze ordres de grandeur, des 9 mm d'un trou noir hypothétique de la masse de la Terre à plus de mille unités astronomiques pour TON 618."
+          ? "La taille de l'horizon est proportionnelle à la masse : doublez la masse, l'horizon double. C'est pourquoi les rayons d'horizon couvrent plus de quinze ordres de grandeur, des 9 mm d'un trou noir hypothétique de la masse de la Terre à plus de mille unités astronomiques pour TON 618."
           : "The horizon size is proportional to the mass: double the mass, and the horizon doubles. That is why horizon radii span more than fifteen orders of magnitude, from 9 mm for a hypothetical Earth-mass black hole to more than a thousand astronomical units for TON 618."}
       </p>
       <p>

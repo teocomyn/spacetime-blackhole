@@ -3,6 +3,9 @@ import TopicLayout from "@/components/topic/TopicLayout";
 import DeepDive from "@/components/topic/DeepDive";
 import Eq from "@/components/topic/Eq";
 import ChirpPlayer from "@/components/tools/ChirpPlayer";
+import Cards from "@/components/topic/Cards";
+import LigoArms from "@/components/topic/LigoArms";
+import Plain from "@/components/topic/Plain";
 import type { Locale } from "@/context/AppContext";
 import { OBSERVATION_SOURCES } from "@/lib/content";
 import { pagePath } from "@/lib/routes";
@@ -10,15 +13,15 @@ import { pagePath } from "@/lib/routes";
 const FAQS = {
   fr: [
     {
-      q: "Peut-on entendre les ondes gravitationnelles ?",
-      a: "Pas avec les oreilles : ce sont des déformations de l'espace, pas des vibrations de l'air. Mais leur fréquence, de quelques dizaines à quelques centaines de hertz pour les trous noirs stellaires, tombe dans la gamme audible. On peut donc convertir le signal en son, comme sur cette page.",
+      q: "Peut-on entendre les ondes gravitationnelles ?",
+      a: "Pas avec les oreilles : ce sont des déformations de l'espace, pas des vibrations de l'air. Mais leur fréquence, de quelques dizaines à quelques centaines de hertz pour les trous noirs stellaires, tombe dans la gamme audible. On peut donc convertir le signal en son, comme sur cette page.",
     },
     {
-      q: "Combien de fusions de trous noirs a-t-on détectées ?",
+      q: "Combien de fusions de trous noirs a-t-on détectées ?",
       a: "490 signaux ont été répertoriés depuis 2015 par LIGO, Virgo et KAGRA, selon le catalogue publié en décembre 2026. La grande majorité vient de fusions de trous noirs.",
     },
     {
-      q: "Les ondes gravitationnelles sont-elles dangereuses ?",
+      q: "Les ondes gravitationnelles sont-elles dangereuses ?",
       a: "Non. Quand elles nous atteignent, elles ont étiré et comprimé la Terre d'une fraction infime de la taille d'un atome. Il faut les instruments les plus précis jamais construits pour les mesurer.",
     },
   ],
@@ -43,21 +46,25 @@ function French() {
     <>
       <h2>Des rides dans l'espace-temps</h2>
       <p>
-        En 1916, Einstein comprend que sa relativité générale prévoit des ondes : quand des masses accélèrent,
+        En 1916, Einstein comprend que sa relativité générale prévoit des ondes : quand des masses accélèrent,
         l'espace-temps se met à vibrer, et cette vibration se propage à la vitesse de la lumière. Il doute qu'on puisse
         un jour les mesurer, tant elles sont faibles. Une preuve indirecte arrive dans les années 1970 avec le pulsar
         binaire de Hulse et Taylor, dont l'orbite rétrécit exactement comme prévu.
       </p>
+      <Plain locale="fr">
+        Secouez un drap par un bout : l'ondulation court jusqu'à l'autre. Deux trous noirs qui se tournent autour secouent
+        l'espace lui-même, et l'ondulation finit par nous traverser, minuscule.
+      </Plain>
 
       <h2>GW150914, le premier signal</h2>
       <p>
         Le 14 septembre 2015, les deux détecteurs LIGO, aux États-Unis, enregistrent à 7 millisecondes d'intervalle un
-        signal bref : en 0,2 seconde, sa fréquence grimpe de 35 à environ 150 hertz pendant que son amplitude augmente.
+        signal bref : en 0,2 seconde, sa fréquence grimpe de 35 à environ 150 hertz pendant que son amplitude augmente.
         C'est la signature de deux trous noirs d'environ 36 et 29 masses solaires qui spiralent l'un vers l'autre puis
         fusionnent, il y a 1,3 milliard d'années.
       </p>
       <p>
-        Le trou noir final pèse environ 62 masses solaires : l'équivalent de trois masses solaires a été converti en
+        Le trou noir final pèse environ 62 masses solaires : l'équivalent de trois masses solaires a été converti en
         ondes gravitationnelles en une fraction de seconde. La découverte a valu le prix Nobel de physique 2017 à
         Rainer Weiss, Barry Barish et Kip Thorne.
       </p>
@@ -69,53 +76,73 @@ function French() {
         recombine. Quand une onde passe, elle allonge un bras et raccourcit l'autre, ce qui décale très légèrement les
         faisceaux. Le changement de longueur à mesurer est d'environ un millième de la taille d'un proton.
       </p>
+      <LigoArms locale="fr" />
+      <Plain locale="fr">
+        C'est comme mesurer la distance jusqu'à l'étoile la plus proche du Soleil à l'épaisseur d'un cheveu près.
+      </Plain>
       <DeepDive title="La déformation relative">
         <Eq caption="h est l'amplitude de l'onde, L la longueur du bras et ΔL sa variation.">
           h = ΔL / L ≈ 10⁻²¹
         </Eq>
         <p>
           Pour GW150914, le pic d'amplitude atteignait environ 10⁻²¹. Sur un bras de 4 km, cela représente une variation
-          de l'ordre de 10⁻¹⁸ m. La fréquence du signal renseigne sur les masses : plus elle monte vite, plus le couple
+          de l'ordre de 10⁻¹⁸ m. La fréquence du signal renseigne sur les masses : plus elle monte vite, plus le couple
           est lourd.
         </p>
       </DeepDive>
 
-      <h2>Dix ans plus tard : 490 détections</h2>
+      <h2>Dix ans plus tard : 490 détections</h2>
       <p>
         Les détecteurs captent désormais une fusion tous les trois jours environ quand ils sont en service. La dernière campagne
         d'observation, achevée le 18 novembre 2025, porte le total à 490 signaux. Deux d'entre eux se détachent.
       </p>
-      <h3>GW250114, le signal le plus net</h3>
-      <p>
-        Le 14 janvier 2025, les détecteurs captent presque le jumeau de GW150914 : deux trous noirs de 34 et 32 masses
-        solaires. Mais les instruments ont tant progressé que le signal ressort trois fois mieux. Assez pour vérifier une
-        idée formulée par Stephen Hawking en 1971 : l'aire totale des horizons ne peut pas diminuer. Avant la fusion, elle
-        valait environ 240 000 km² ; après, environ 400 000 km². On y a aussi entendu le trou noir final vibrer comme une
-        cloche, avec les notes que prévoit la relativité pour un objet défini par sa seule masse et sa seule rotation.
-      </p>
-      <h3>GW231123, le plus massif</h3>
-      <p>
-        Le 23 novembre 2023, deux trous noirs d'environ 137 et 103 masses solaires fusionnent en un géant d'environ 225.
-        Une étoile ne devrait pas pouvoir laisser derrière elle des trous noirs de cette taille, qui de plus tournaient
-        très vite. L'une des pistes : ils seraient eux-mêmes nés de fusions précédentes.
-      </p>
+      <Cards
+        items={[
+          {
+            detail: "14 janvier 2025",
+            title: "GW250114, le signal le plus net",
+            text: (
+              <>
+                <p>
+                  Presque le jumeau de GW150914 : deux trous noirs de 34 et 32 masses solaires. Mais les instruments ont
+                  tant progressé que le signal ressort trois fois mieux. Assez pour vérifier une idée formulée par Stephen
+                  Hawking en 1971 : l'aire totale des horizons ne peut pas diminuer. Avant la fusion, elle valait environ
+                  240 000 km² ; après, environ 400 000 km².
+                </p>
+                <p className="mt-3">
+                  On y a aussi entendu le trou noir final vibrer comme une cloche, avec les notes que prévoit la relativité
+                  pour un objet défini par sa seule masse et sa seule rotation.
+                </p>
+              </>
+            ),
+          },
+          {
+            detail: "23 novembre 2023",
+            title: "GW231123, le plus massif",
+            text: (
+              <>
+                <p>
+                  Deux trous noirs d'environ 137 et 103 masses solaires fusionnent en un géant d'environ 225. Une étoile ne
+                  devrait pas pouvoir laisser derrière elle des trous noirs de cette taille, qui de plus tournaient très
+                  vite.
+                </p>
+                <p className="mt-3">L'une des pistes : ils seraient eux-mêmes nés de fusions précédentes.</p>
+              </>
+            ),
+          },
+        ]}
+      />
 
       <h2>Ce que ces ondes nous ont appris</h2>
-      <ul>
-        <li>Les couples de trous noirs existent, et fusionnent fréquemment dans l'Univers.</li>
-        <li>
-          Il existe des trous noirs de masse intermédiaire : la fusion GW190521 a donné un trou noir d'environ 142 masses
-          solaires.
-        </li>
-        <li>
-          En 2017, la fusion de deux étoiles à neutrons a été vue à la fois en ondes gravitationnelles et en lumière, une
-          première.
-        </li>
-        <li>
-          Les signaux concordent avec la relativité générale, y compris la « vibration » du trou noir final juste après
-          la fusion.
-        </li>
-      </ul>
+      <Cards
+        columns={4}
+        items={[
+          { title: "Ils vont par deux", text: "Les couples de trous noirs existent, et fusionnent fréquemment dans l'Univers." },
+          { title: "Le chaînon manquant", text: "Il existe des trous noirs de masse intermédiaire : la fusion GW190521 en a donné un d'environ 142 masses solaires." },
+          { title: "Son et lumière", text: "En 2017, la fusion de deux étoiles à neutrons a été vue à la fois en ondes gravitationnelles et en lumière, une première." },
+          { title: "Einstein tient bon", text: "Les signaux concordent avec la relativité générale, y compris la « vibration » du trou noir final juste après la fusion." },
+        ]}
+      />
       <p>
         Pour l'avenir, l'Agence spatiale européenne prépare LISA, un détecteur spatial prévu pour les années 2030, qui
         captera les fusions de trous noirs supermassifs, y compris ceux que <Link href={pagePath("webb", "fr")}>James Webb</Link> découvre dans l'Univers jeune. En attendant, explorez les trous noirs{" "}
@@ -135,6 +162,10 @@ function English() {
         they. Indirect proof came in the 1970s with the Hulse-Taylor binary pulsar, whose orbit shrinks exactly as
         predicted.
       </p>
+      <Plain locale="en">
+        Shake one end of a bedsheet and the ripple runs to the other. Two black holes circling each other shake space
+        itself, and the ripple ends up passing through us, tiny.
+      </Plain>
 
       <h2>GW150914, the first signal</h2>
       <p>
@@ -155,6 +186,10 @@ function English() {
         wave passes, it lengthens one arm and shortens the other, slightly shifting the beams. The length change to
         measure is about a thousandth of the size of a proton.
       </p>
+      <LigoArms locale="en" />
+      <Plain locale="en">
+        It is like measuring the distance to the star nearest the Sun to within the width of a hair.
+      </Plain>
       <DeepDive title="The strain">
         <Eq caption="h is the wave amplitude, L the arm length and ΔL its change.">
           h = ΔL / L ≈ 10⁻²¹
@@ -170,33 +205,52 @@ function English() {
         When running, the detectors now catch a merger about every three days. The last observing run, which ended on 18
         November 2025, brings the total to 490 signals. Two of them stand out.
       </p>
-      <h3>GW250114, the clearest signal</h3>
-      <p>
-        On 14 January 2025, the detectors caught almost a twin of GW150914: two black holes of 34 and 32 solar masses. But
-        the instruments had improved so much that the signal stood out three times better. Enough to test an idea stated by
-        Stephen Hawking in 1971: the total area of the horizons cannot decrease. Before the merger it was about 240,000
-        km²; afterwards, about 400,000 km². The final black hole was also heard ringing like a bell, with the notes
-        relativity predicts for an object defined by its mass and spin alone.
-      </p>
-      <h3>GW231123, the most massive</h3>
-      <p>
-        On 23 November 2023, two black holes of about 137 and 103 solar masses merged into a giant of about 225. A star
-        should not be able to leave behind black holes of that size, and these were also spinning very fast. One lead: they
-        were themselves born from earlier mergers.
-      </p>
+      <Cards
+        items={[
+          {
+            detail: "14 January 2025",
+            title: "GW250114, the clearest signal",
+            text: (
+              <>
+                <p>
+                  Almost a twin of GW150914: two black holes of 34 and 32 solar masses. But the instruments had improved so
+                  much that the signal stood out three times better. Enough to test an idea stated by Stephen Hawking in
+                  1971: the total area of the horizons cannot decrease. Before the merger it was about 240,000 km²;
+                  afterwards, about 400,000 km².
+                </p>
+                <p className="mt-3">
+                  The final black hole was also heard ringing like a bell, with the notes relativity predicts for an object
+                  defined by its mass and spin alone.
+                </p>
+              </>
+            ),
+          },
+          {
+            detail: "23 November 2023",
+            title: "GW231123, the most massive",
+            text: (
+              <>
+                <p>
+                  Two black holes of about 137 and 103 solar masses merged into a giant of about 225. A star should not be
+                  able to leave behind black holes of that size, and these were also spinning very fast.
+                </p>
+                <p className="mt-3">One lead: they were themselves born from earlier mergers.</p>
+              </>
+            ),
+          },
+        ]}
+      />
 
       <h2>What these waves taught us</h2>
-      <ul>
-        <li>Black hole pairs exist and merge frequently across the Universe.</li>
-        <li>
-          Intermediate-mass black holes exist: the GW190521 merger produced a black hole of about 142 solar masses.
-        </li>
-        <li>In 2017, a neutron star merger was seen both in gravitational waves and in light, a first.</li>
-        <li>
-          The signals agree with general relativity, including the "ringing" of the final black hole just after the
-          merger.
-        </li>
-      </ul>
+      <Cards
+        columns={4}
+        items={[
+          { title: "They come in pairs", text: "Black hole pairs exist and merge frequently across the Universe." },
+          { title: "The missing link", text: "Intermediate-mass black holes exist: the GW190521 merger produced one of about 142 solar masses." },
+          { title: "Sound and light", text: "In 2017, a neutron star merger was seen both in gravitational waves and in light, a first." },
+          { title: "Einstein holds up", text: "The signals agree with general relativity, including the \"ringing\" of the final black hole just after the merger." },
+        ]}
+      />
       <p>
         Looking ahead, the European Space Agency is preparing LISA, a space-based detector planned for the 2030s that
         will catch mergers of supermassive black holes, including those{" "}
@@ -213,7 +267,7 @@ export default function WavesPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="waves"
       locale={locale}
-      kicker={fr ? "[ observer ]" : "[ observe ]"}
+      kicker={fr ? "Observer" : "Observe"}
       intro={
         fr
           ? "Le 14 septembre 2015, deux détecteurs ont capté pour la première fois le frémissement de l'espace-temps causé par deux trous noirs qui fusionnent. Regardez et écoutez cette rencontre, puis découvrez ce que 490 détections ont changé."

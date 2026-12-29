@@ -23,7 +23,7 @@ export default function MediaBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75 backdrop-blur-md ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-sans text-xs font-medium text-white/80 backdrop-blur-md ${className}`}
     >
       <span
         aria-hidden="true"

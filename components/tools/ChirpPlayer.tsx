@@ -13,7 +13,8 @@ const MergerScene = dynamic(() => import("@/components/blackhole/MergerScene"), 
 
 const TEXT = {
   fr: {
-    title: "La fusion de GW150914, son et image",
+    title: "Écoutez-les fusionner.",
+    subtitle: "GW150914, le premier signal, reconstitué en son et en image.",
     play: "Écouter",
     playing: "Lecture…",
     pitchLabel: "Hauteur",
@@ -23,16 +24,17 @@ const TEXT = {
     speedReal: "Temps réel (0,2 s)",
     speedSlow: "Ralenti ×6",
     speedVerySlow: "Ralenti ×30",
-    scene: "Deux trous noirs qui tournent l'un autour de l'autre ; glissez pour changer d'angle",
+    scene: "Deux trous noirs qui tournent l'un autour de l'autre ; glissez pour changer d'angle",
     sceneNote:
-      "L'image suit la même horloge que le son. L'écart entre les trous noirs vient de la loi de Kepler ; la déviation de la lumière additionne l'effet des deux trous noirs, une approximation. La spirale bleue figure l'onde émise : invisible en réalité, elle est ici très exagérée et resserrée.",
+      "L'image suit la même horloge que le son. L'écart entre les trous noirs vient de la loi de Kepler ; la déviation de la lumière additionne l'effet des deux trous noirs, une approximation. La spirale bleue figure l'onde émise : invisible en réalité, elle est ici très exagérée et resserrée.",
     note:
-      "Son calculé dans votre navigateur à partir d'un modèle simplifié : spirale newtonienne pour une masse de chirp de 30 masses solaires, puis vibration amortie du trou noir final. Ce n'est pas l'enregistrement de LIGO, mais il en reproduit l'allure : une montée en fréquence et en volume de 35 à environ 150 Hz en 0,2 seconde.",
-    speakers: "Les fréquences réelles sont graves : utilisez un casque ou choisissez la version transposée.",
-    waveAria: "Forme d'onde : des oscillations de plus en plus rapides et amples, puis une extinction brutale.",
+      "Son calculé dans votre navigateur à partir d'un modèle simplifié : spirale newtonienne pour une masse de chirp de 30 masses solaires, puis vibration amortie du trou noir final. Ce n'est pas l'enregistrement de LIGO, mais il en reproduit l'allure : une montée en fréquence et en volume de 35 à environ 150 Hz en 0,2 seconde.",
+    speakers: "Les fréquences réelles sont graves : utilisez un casque ou choisissez la version transposée.",
+    waveAria: "Forme d'onde : des oscillations de plus en plus rapides et amples, puis une extinction brutale.",
   },
   en: {
-    title: "The GW150914 merger, sound and picture",
+    title: "Hear them merge.",
+    subtitle: "GW150914, the first signal, rebuilt in sound and picture.",
     play: "Listen",
     playing: "Playing…",
     pitchLabel: "Pitch",
@@ -134,8 +136,8 @@ export default function ChirpPlayer() {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-[40px] rounded-full border px-4 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
-        active ? "border-accent-cyan/50 bg-accent-cyan/10 text-accent-cyan" : "border-white/10 text-text-secondary hover:text-white"
+      className={`min-h-[44px] rounded-full border px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
+        active ? "border-white bg-white text-black" : "border-white/25 text-white/80 hover:text-white"
       }`}
     >
       {label}
@@ -143,53 +145,68 @@ export default function ChirpPlayer() {
   );
 
   return (
-    <figure className="not-prose my-10 rounded-2xl border border-white/10 bg-bg-secondary/50 p-4 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <figcaption className="font-sans text-lg font-light text-white">{t.title}</figcaption>
-        <MediaBadge kind="synthesized" locale={locale} />
-      </div>
-
-      <div ref={stage} className="relative -mx-4 mb-5 aspect-[4/3] overflow-hidden bg-black sm:-mx-6 sm:aspect-[16/9]">
+    <figure className="not-prose relative left-1/2 my-16 w-screen -translate-x-1/2">
+      <div ref={stage} className="relative h-[min(88vh,58rem)] min-h-[36rem] overflow-hidden bg-black">
         {live ? (
           <MergerScene active={inView} animate={!reducedMotion} label={t.scene} clock={clock} onFail={() => setFailed(true)} />
         ) : (
           <Still name="waves" format="banner" />
         )}
-        <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="pointer-events-none absolute bottom-3 left-3" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#050610,transparent_16%),linear-gradient(to_top,#050610_6%,rgb(5_6_16/0.72)_30%,transparent_54%)]"
+        />
+        <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="pointer-events-none absolute left-4 top-4 sm:left-6" />
+        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="font-sans text-[clamp(2.6rem,min(6.6vw,12vh),6rem)] font-light leading-[0.95] tracking-[-0.045em] text-white">{t.title}</p>
+              <p className="mt-3 text-base text-white/80">{t.subtitle}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void play()}
+              disabled={playing}
+              className="pointer-events-auto min-h-[56px] rounded-full bg-white px-8 text-base font-semibold text-black transition-transform hover:scale-[1.03] disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-95"
+            >
+              {playing ? t.playing : `▶ ${t.play}`}
+            </button>
+          </div>
+          <svg viewBox="0 0 600 120" preserveAspectRatio="none" className="mt-4 h-24 w-full sm:h-28" role="img" aria-label={t.waveAria}>
+            <line x1="0" y1="60" x2="600" y2="60" stroke="rgba(255,255,255,0.15)" vectorEffect="non-scaling-stroke" />
+            <path d={wavePath} fill="none" stroke="#8fd0ff" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+            <line ref={head} x1="0" y1="4" x2="0" y2="116" stroke="#ffffff" strokeWidth="2" vectorEffect="non-scaling-stroke" opacity={playing ? 0.95 : 0} />
+          </svg>
+        </figcaption>
       </div>
 
-      <svg viewBox="0 0 600 120" className="h-auto w-full" role="img" aria-label={t.waveAria}>
-        <line x1="0" y1="60" x2="600" y2="60" stroke="rgba(255,255,255,0.1)" />
-        <path d={wavePath} fill="none" stroke="#00e5ff" strokeWidth="1.4" />
-        <line ref={head} x1="0" y1="4" x2="0" y2="116" stroke="#ffffff" strokeWidth="1.5" opacity={playing ? 0.9 : 0} />
-      </svg>
-
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={() => void play()}
-          disabled={playing}
-          className="min-h-[44px] rounded-full bg-white px-6 text-sm font-semibold text-black transition-opacity hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-        >
-          {playing ? t.playing : `▶ ${t.play}`}
-        </button>
-      </div>
-
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <div role="group" aria-label={t.pitchLabel} className="flex flex-wrap gap-2">
-          {option(shifted, t.pitchShifted, () => setShifted(true))}
-          {option(!shifted, t.pitchReal, () => setShifted(false))}
+      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
+        <div className="flex flex-wrap gap-x-10 gap-y-4">
+          <div role="group" aria-label={t.speedLabel} className="flex flex-wrap items-center gap-2">
+            <span aria-hidden="true" className="mr-1 text-sm text-white/60">
+              {t.speedLabel}
+            </span>
+            {option(stretch === 30, t.speedVerySlow, () => setStretch(30))}
+            {option(stretch === 6, t.speedSlow, () => setStretch(6))}
+            {option(stretch === 1, t.speedReal, () => setStretch(1))}
+          </div>
+          <div role="group" aria-label={t.pitchLabel} className="flex flex-wrap items-center gap-2">
+            <span aria-hidden="true" className="mr-1 text-sm text-white/60">
+              {t.pitchLabel}
+            </span>
+            {option(shifted, t.pitchShifted, () => setShifted(true))}
+            {option(!shifted, t.pitchReal, () => setShifted(false))}
+          </div>
         </div>
-        <div role="group" aria-label={t.speedLabel} className="flex flex-wrap gap-2">
-          {option(stretch === 30, t.speedVerySlow, () => setStretch(30))}
-          {option(stretch === 6, t.speedSlow, () => setStretch(6))}
-          {option(stretch === 1, t.speedReal, () => setStretch(1))}
+        <div className="mt-6 grid max-w-5xl gap-x-10 gap-y-3 text-sm leading-relaxed text-text-muted md:grid-cols-2">
+          <div>
+            <MediaBadge kind="synthesized" locale={locale} className="mb-2" />
+            <p>{t.note}</p>
+            {!shifted && <p className="mt-2 text-white">{t.speakers}</p>}
+          </div>
+          <p>{t.sceneNote}</p>
         </div>
       </div>
-
-      <p className="mt-5 text-xs leading-relaxed text-text-muted">{t.note}</p>
-      <p className="mt-2 text-xs leading-relaxed text-text-muted">{t.sceneNote}</p>
-      {!shifted && <p className="mt-2 text-xs text-text-muted">{t.speakers}</p>}
     </figure>
   );
 }

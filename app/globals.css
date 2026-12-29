@@ -99,27 +99,37 @@ a:focus-visible {
 }
 
 .prose-space {
-  color: var(--text-secondary);
-  font-size: 1.0625rem;
-  line-height: 1.75;
+  color: rgb(255 255 255 / 0.78);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+/* Bloc plus large que la colonne de texte, centré sur l'écran. */
+.breakout {
+  position: relative;
+  left: 50%;
+  width: min(calc(100vw - 2rem), 72rem);
+  margin-block: 3rem;
+  transform: translateX(-50%);
 }
 .prose-space > :where(:not(.not-prose)) + * {
   margin-top: 1.1em;
 }
 .prose-space :where(h2):not(:where(.not-prose, .not-prose *)) {
-  margin-top: 3.5rem;
+  margin-top: 6rem;
   color: #fff;
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
   font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   scroll-margin-top: 6rem;
 }
 .prose-space :where(h3):not(:where(.not-prose, .not-prose *)) {
-  margin-top: 2.25rem;
+  margin-top: 3rem;
   color: #fff;
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 .prose-space :where(strong):not(:where(.not-prose, .not-prose *)) {
   color: var(--text-primary);
@@ -163,6 +173,16 @@ a:focus-visible {
     transform: none;
   }
 }
+@keyframes reveal-soft {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes reveal-3d-left {
   from {
     opacity: 0;
@@ -191,11 +211,50 @@ a:focus-visible {
       animation-range: entry 0% cover 32%;
       transform-origin: 50% 100%;
     }
+    .reveal-soft {
+      animation: reveal-soft linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
     .reveal-3d.reveal-left {
       animation-name: reveal-3d-left;
     }
     .reveal-3d.reveal-right {
       animation-name: reveal-3d-right;
+    }
+  }
+}
+
+/* Bras de LIGO : l'un s'allonge quand l'autre raccourcit. */
+@media (prefers-reduced-motion: no-preference) {
+  .ligo-x {
+    animation: ligo-x 1.7s ease-in-out infinite alternate;
+  }
+  .ligo-y {
+    animation: ligo-y 1.7s ease-in-out infinite alternate;
+  }
+  .ligo-light {
+    animation: ligo-light 1.7s ease-in-out infinite alternate;
+  }
+  @keyframes ligo-x {
+    from {
+      transform: scaleX(0.9);
+    }
+    to {
+      transform: scaleX(1.06);
+    }
+  }
+  @keyframes ligo-y {
+    from {
+      transform: scaleY(1.1);
+    }
+    to {
+      transform: scaleY(0.92);
+    }
+  }
+  @keyframes ligo-light {
+    from {
+      opacity: 0.25;
     }
   }
 }

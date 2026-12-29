@@ -151,7 +151,7 @@ export const GLOSSARY = [
     termFr: "Horizon des événements",
     termEn: "Event horizon",
     defFr:
-      "Frontière d'un trou noir au-delà de laquelle rien, pas même la lumière, ne peut ressortir. Ce n'est pas une surface matérielle : un observateur en chute libre la traverse sans rien remarquer localement.",
+      "Frontière d'un trou noir au-delà de laquelle rien, pas même la lumière, ne peut ressortir. Ce n'est pas une surface matérielle : un observateur en chute libre la traverse sans rien remarquer localement.",
     defEn:
       "The boundary of a black hole beyond which nothing, not even light, can escape. It is not a material surface: a freely falling observer crosses it without noticing anything locally.",
   },
@@ -169,7 +169,7 @@ export const GLOSSARY = [
     termFr: "Sphère de photons",
     termEn: "Photon sphere",
     defFr:
-      "Région située à 1,5 fois le rayon de l'horizon (pour un trou noir sans rotation) où la lumière peut tourner en orbite. Elle délimite l'« ombre » du trou noir observée par l'Event Horizon Telescope.",
+      "Région située à 1,5 fois le rayon de l'horizon (pour un trou noir sans rotation) où la lumière peut tourner en orbite. Elle délimite l'« ombre » du trou noir observée par l'Event Horizon Telescope.",
     defEn:
       "A region at 1.5 times the horizon radius (for a non-rotating black hole) where light can orbit. It outlines the black hole \"shadow\" observed by the Event Horizon Telescope.",
   },
@@ -187,7 +187,7 @@ export const GLOSSARY = [
     termFr: "Forces de marée",
     termEn: "Tidal forces",
     defFr:
-      "Différence d'attraction entre deux points d'un même corps. Près d'un trou noir de masse stellaire, elle étire les objets en longueur : c'est la « spaghettification ».",
+      "Différence d'attraction entre deux points d'un même corps. Près d'un trou noir de masse stellaire, elle étire les objets en longueur : c'est la « spaghettification ».",
     defEn:
       "The difference in gravitational pull between two points of the same body. Near a stellar-mass black hole, it stretches objects lengthwise: \"spaghettification\".",
   },
@@ -196,7 +196,7 @@ export const GLOSSARY = [
     termFr: "Rayonnement de Hawking",
     termEn: "Hawking radiation",
     defFr:
-      "Rayonnement thermique émis par un trou noir sous l'effet de la mécanique quantique (Hawking, 1974). Sa température est inversement proportionnelle à la masse : un trou noir stellaire est plus froid que le fond diffus cosmologique.",
+      "Rayonnement thermique émis par un trou noir sous l'effet de la mécanique quantique (Hawking, 1974). Sa température est inversement proportionnelle à la masse : un trou noir stellaire est plus froid que le fond diffus cosmologique.",
     defEn:
       "Thermal radiation emitted by a black hole because of quantum mechanics (Hawking, 1974). Its temperature is inversely proportional to the mass: a stellar black hole is colder than the cosmic microwave background.",
   },
@@ -205,7 +205,7 @@ export const GLOSSARY = [
     termFr: "Entropie de Bekenstein-Hawking",
     termEn: "Bekenstein-Hawking entropy",
     defFr:
-      "S = A/4 en unités de Planck : l'entropie d'un trou noir est proportionnelle à l'aire de son horizon, pas à son volume. C'est le premier indice du principe holographique.",
+      "S = A/4 en unités de Planck : l'entropie d'un trou noir est proportionnelle à l'aire de son horizon, pas à son volume. C'est le premier indice du principe holographique.",
     defEn:
       "S = A/4 in Planck units: a black hole's entropy is proportional to its horizon area, not its volume. It is the first hint of the holographic principle.",
   },
@@ -223,7 +223,7 @@ export const GLOSSARY = [
     termFr: "Courbe de Page",
     termEn: "Page curve",
     defFr:
-      "Évolution attendue de l'entropie du rayonnement de Hawking si l'information est préservée : elle croît, puis redescend après le « temps de Page », quand le trou noir a perdu environ la moitié de son entropie. Des calculs de 2019 utilisant des « îlots » l'ont retrouvée.",
+      "Évolution attendue de l'entropie du rayonnement de Hawking si l'information est préservée : elle croît, puis redescend après le « temps de Page », quand le trou noir a perdu environ la moitié de son entropie. Des calculs de 2019 utilisant des « îlots » l'ont retrouvée.",
     defEn:
       "The expected evolution of the entropy of Hawking radiation if information is preserved: it rises, then falls after the \"Page time\", once the black hole has lost about half its entropy. 2019 calculations using \"islands\" reproduced it.",
   },
@@ -250,7 +250,7 @@ export const GLOSSARY = [
     termFr: "Décohérence",
     termEn: "Decoherence",
     defFr:
-      "Perte de la superposition quantique par interaction avec l'environnement : l'information quantique devient classique.",
+      "Perte de la superposition quantique par interaction avec l'environnement : l'information quantique devient classique.",
     defEn:
       "Loss of quantum superposition through interaction with the environment: quantum information becomes classical.",
   },
@@ -259,7 +259,7 @@ export const GLOSSARY = [
     termFr: "AdS/CFT",
     termEn: "AdS/CFT",
     defFr:
-      "Correspondance holographique : une théorie gravitationnelle dans un espace Anti-de Sitter est équivalente à une théorie quantique sans gravité sur sa frontière.",
+      "Correspondance holographique : une théorie gravitationnelle dans un espace Anti-de Sitter est équivalente à une théorie quantique sans gravité sur sa frontière.",
     defEn:
       "Holographic correspondence: a gravitational theory in Anti-de Sitter space is equivalent to a non-gravitational quantum theory on its boundary.",
   },
@@ -268,7 +268,7 @@ export const GLOSSARY = [
     termFr: "ER = EPR",
     termEn: "ER = EPR",
     defFr:
-      "Conjecture liant les trous de ver d'Einstein-Rosen (ER) aux paires intriquées (EPR) : l'intrication serait un raccourci géométrique.",
+      "Conjecture liant les trous de ver d'Einstein-Rosen (ER) aux paires intriquées (EPR) : l'intrication serait un raccourci géométrique.",
     defEn:
       "Conjecture linking Einstein-Rosen wormholes (ER) to EPR entangled pairs: entanglement would be a geometric shortcut.",
   },
@@ -286,7 +286,7 @@ export const GLOSSARY = [
     termFr: "De Sitter / Anti-de Sitter",
     termEn: "De Sitter / Anti-de Sitter",
     defFr:
-      "Deux types de courbure cosmologique : de Sitter (positive, notre univers en expansion accélérée) et Anti-de Sitter (négative, où l'holographie est la mieux maîtrisée).",
+      "Deux types de courbure cosmologique : de Sitter (positive, notre univers en expansion accélérée) et Anti-de Sitter (négative, où l'holographie est la mieux maîtrisée).",
     defEn:
       "Two cosmological curvatures: de Sitter (positive, our accelerating universe) and Anti-de Sitter (negative, where holography is best understood).",
   },

@@ -8,7 +8,7 @@ export const EHT_IMAGES = {
     height: 2330,
     page: "https://www.eso.org/public/images/eso1907a/",
     alt: {
-      fr: "Image de M87* par l'Event Horizon Telescope : un anneau lumineux orangé, plus brillant en bas, autour d'un disque sombre.",
+      fr: "Image de M87* par l'Event Horizon Telescope : un anneau lumineux orangé, plus brillant en bas, autour d'un disque sombre.",
       en: "Event Horizon Telescope image of M87*: a glowing orange ring, brighter at the bottom, around a dark disk.",
     },
     caption: {
@@ -22,11 +22,11 @@ export const EHT_IMAGES = {
     height: 4000,
     page: "https://www.eso.org/public/images/eso2208-eht-mwa/",
     alt: {
-      fr: "Image de Sgr A* par l'Event Horizon Telescope : un anneau lumineux à trois zones brillantes autour d'un centre sombre.",
+      fr: "Image de Sgr A* par l'Event Horizon Telescope : un anneau lumineux à trois zones brillantes autour d'un centre sombre.",
       en: "Event Horizon Telescope image of Sgr A*: a glowing ring with three bright spots around a dark centre.",
     },
     caption: {
-      fr: "Sgr A*, publiée le 12 mai 2022. Le trou noir du centre de la Voie lactée : environ 4,3 millions de masses solaires, à 27 000 années-lumière.",
+      fr: "Sgr A*, publiée le 12 mai 2022. Le trou noir du centre de la Voie lactée : environ 4,3 millions de masses solaires, à 27 000 années-lumière.",
       en: "Sgr A*, released 12 May 2022. The black hole at the centre of the Milky Way: about 4.3 million solar masses, 27,000 light-years away.",
     },
   },
@@ -61,7 +61,7 @@ export default function EhtImage({
       <figcaption className="space-y-1 border-t border-white/10 p-4 text-xs leading-relaxed text-text-secondary">
         <p>{image.caption[locale]}</p>
         <p className="text-text-muted">
-          {locale === "fr" ? "Crédit : " : "Credit: "}
+          {locale === "fr" ? "Crédit : " : "Credit: "}
           <a href={image.page} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 underline-offset-2 hover:text-white">
             EHT Collaboration
           </a>{" "}

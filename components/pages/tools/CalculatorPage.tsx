@@ -9,15 +9,15 @@ import { pagePath } from "@/lib/routes";
 const FAQS = {
   fr: [
     {
-      q: "Quelle est la masse minimale d'un trou noir ?",
-      a: "La théorie n'impose pas de minimum strict, hormis la masse de Planck (environ 22 microgrammes) en dessous de laquelle elle ne s'applique plus. Les trous noirs formés par des étoiles pèsent au moins environ 3 masses solaires ; des trous noirs plus légers ne pourraient être que primordiaux.",
+      q: "Quelle est la masse minimale d'un trou noir ?",
+      a: "La théorie n'impose pas de minimum strict, hormis la masse de Planck (environ 22 microgrammes) en dessous de laquelle elle ne s'applique plus. Les trous noirs formés par des étoiles pèsent au moins environ 3 masses solaires ; des trous noirs plus légers ne pourraient être que primordiaux.",
     },
     {
-      q: "Pourquoi exprimer l'entropie en bits ?",
-      a: "L'entropie d'un trou noir mesure la quantité maximale d'information qu'il peut contenir. Divisée par ln 2, elle s'exprime en bits, comme une mémoire informatique : environ 10⁷⁷ bits pour une masse solaire.",
+      q: "Pourquoi exprimer l'entropie en bits ?",
+      a: "L'entropie d'un trou noir mesure la quantité maximale d'information qu'il peut contenir. Divisée par ln 2, elle s'exprime en bits, comme une mémoire informatique : environ 10⁷⁷ bits pour une masse solaire.",
     },
     {
-      q: "Les résultats valent-ils pour un trou noir en rotation ?",
+      q: "Les résultats valent-ils pour un trou noir en rotation ?",
       a: "Ce calculateur utilise la solution de Schwarzschild, sans rotation ni charge. Pour un trou noir qui tourne vite, l'horizon est jusqu'à deux fois plus petit et la température plus basse, mais les ordres de grandeur restent les mêmes.",
     },
   ],
@@ -43,7 +43,7 @@ export default function CalculatorPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="calculator"
       locale={locale}
-      kicker={fr ? "[ outil ]" : "[ tool ]"}
+      kicker={fr ? "Outil" : "Tool"}
       intro={
         fr
           ? "Choisissez une masse, de l'astéroïde à TON 618, et découvrez la taille de l'horizon, la température de Hawking, la durée de vie et la quantité d'information du trou noir correspondant."
@@ -58,7 +58,7 @@ export default function CalculatorPage({ locale }: { locale: Locale }) {
       <h2>{fr ? "Les formules utilisées" : "The formulas used"}</h2>
       <p>
         {fr
-          ? "Toutes découlent de trois constantes fondamentales, G, c et ħ, et de la masse M. Aucune autre donnée n'est nécessaire : c'est l'une des propriétés les plus étonnantes des trous noirs."
+          ? "Toutes découlent de trois constantes fondamentales, G, c et ħ, et de la masse M. Aucune autre donnée n'est nécessaire : c'est l'une des propriétés les plus étonnantes des trous noirs."
           : "They all follow from three fundamental constants, G, c and ħ, and the mass M. No other data is needed: one of the most striking properties of black holes."}
       </p>
       <Eq caption={fr ? "Rayon de l'horizon (Schwarzschild, 1916)" : "Horizon radius (Schwarzschild, 1916)"}>

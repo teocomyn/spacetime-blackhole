@@ -3,26 +3,29 @@ import TopicLayout from "@/components/topic/TopicLayout";
 import DeepDive from "@/components/topic/DeepDive";
 import Eq from "@/components/topic/Eq";
 import WormholeTravel from "@/components/tools/WormholeTravel";
+import TimeReversal from "@/components/tools/TimeReversal";
+import Cards from "@/components/topic/Cards";
+import Plain from "@/components/topic/Plain";
 import type { Locale } from "@/context/AppContext";
 import { pagePath } from "@/lib/routes";
 
 const FAQS = {
   fr: [
     {
-      q: "A-t-on déjà observé un trou blanc ?",
+      q: "A-t-on déjà observé un trou blanc ?",
       a: "Non. Aucune observation n'en a révélé, et l'on ne connaît pas de processus capable d'en former un à partir d'une étoile. Les trous blancs restent une solution mathématique et une piste de recherche en gravité quantique.",
     },
     {
-      q: "Un trou noir mène-t-il à un trou blanc ?",
+      q: "Un trou noir mène-t-il à un trou blanc ?",
       a: "Dans la solution mathématique d'un trou noir éternel, oui, mais le passage se referme avant que quoi que ce soit puisse le traverser. Un trou noir né d'une étoile n'a pas cette partie-là. Certains physiciens étudient l'idée qu'un trou noir se change en trou blanc à la fin de sa vie.",
     },
     {
-      q: "Peut-on voyager dans un trou de ver ?",
-      a: "Rien ne le permet aujourd'hui. Pour rester ouvert, il lui faudrait une matière à énergie négative, qu'on ne sait pas produire en quantité utile. Et les modèles les plus sérieux ne donnent aucun raccourci : passer par le trou de ver y prend plus de temps que par l'extérieur.",
+      q: "Peut-on voyager dans un trou de ver ?",
+      a: "Rien ne le permet aujourd'hui. Pour rester ouvert, il lui faudrait une matière à énergie négative, qu'on ne sait pas produire en quantité utile. Et les modèles les plus sérieux ne donnent aucun raccourci : passer par le trou de ver y prend plus de temps que par l'extérieur.",
     },
     {
-      q: "Quelle différence entre un trou noir et un trou de ver ?",
-      a: "Un trou noir a un horizon : on y entre sans pouvoir en ressortir. Un trou de ver traversable n'en a pas : c'est un tunnel entre deux régions de l'espace, praticable dans les deux sens.",
+      q: "Quelle différence entre un trou noir et un trou de ver ?",
+      a: "Un trou noir a un horizon : on y entre sans pouvoir en ressortir. Un trou de ver traversable n'en a pas : c'est un tunnel entre deux régions de l'espace, praticable dans les deux sens.",
     },
   ],
   en: [
@@ -48,19 +51,24 @@ const FAQS = {
 function French() {
   return (
     <>
-      <h2>Le trou blanc : un trou noir à l'envers</h2>
+      <h2>Le trou blanc : un trou noir à l'envers</h2>
       <p>
         Les équations d'Einstein fonctionnent aussi bien si l'on inverse le sens du temps. Retournez le film d'un trou
-        noir : au lieu d'un horizon qu'on ne peut que franchir vers l'intérieur, vous obtenez un horizon qu'on ne peut que
+        noir : au lieu d'un horizon qu'on ne peut que franchir vers l'intérieur, vous obtenez un horizon qu'on ne peut que
         quitter. Rien n'y entre, tout en sort. Le physicien Igor Novikov en propose l'idée en 1964.
       </p>
+      <TimeReversal />
+      <Plain locale="fr">
+        Filmez un verre qui se brise, puis passez le film à l'envers. Aucune loi de la physique n'interdit aux morceaux de
+        se recoller. Pourtant, personne ne l'a jamais vu. Un trou blanc, c'est pareil.
+      </Plain>
       <p>
-        Une solution mathématique n'est pas une prédiction. Un trou noir naît d'une étoile qui s'effondre ; l'inverse
+        Une solution mathématique n'est pas une prédiction. Un trou noir naît d'une étoile qui s'effondre ; l'inverse
         voudrait qu'un objet surgisse sans passé, puis se transforme en étoile, ce que la croissance du désordre rend
-        extraordinairement improbable. Les calculs suggèrent de plus qu'un trou blanc serait instable : la moindre
+        extraordinairement improbable. Les calculs suggèrent de plus qu'un trou blanc serait instable : la moindre
         matière alentour suffirait à le changer en trou noir. Aucun n'a jamais été observé.
       </p>
-      <h3>Une piste : la dernière vie des trous noirs</h3>
+      <h3>Une piste : la dernière vie des trous noirs</h3>
       <p>
         L'idée revient pourtant par la gravité quantique. En 2014, Hal Haggard et Carlo Rovelli proposent que la matière
         tombée au centre d'un trou noir finisse par rebondir et ressortir par un trou blanc. Vu de l'extérieur, le rebond
@@ -68,30 +76,32 @@ function French() {
         offrirait une issue au <Link href={pagePath("paradox", "fr")}>paradoxe de l'information</Link>.
       </p>
 
-      <h2>Le trou de ver : un tunnel dans l'espace-temps</h2>
+      <h2>Le trou de ver : un tunnel dans l'espace-temps</h2>
+      <Cards
+        columns={3}
+        items={[
+          { detail: "1935", title: "Un pont", text: "Albert Einstein et Nathan Rosen remarquent qu'un trou noir éternel relie deux régions de l'espace par un pont." },
+          { detail: "1962", title: "Infranchissable", text: "Robert Fuller et John Wheeler montrent que ce pont se pince si vite que même la lumière n'a pas le temps de le traverser." },
+          { detail: "1988", title: "Un passage, sur le papier", text: "Michael Morris et Kip Thorne décrivent enfin un trou de ver que l'on pourrait emprunter." },
+        ]}
+      />
       <p>
-        En 1935, Albert Einstein et Nathan Rosen remarquent qu'un trou noir éternel relie deux régions de l'espace par un
-        pont. En 1962, Robert Fuller et John Wheeler montrent que ce pont se pince si vite que même la lumière n'a pas le
-        temps de le traverser. Il faut attendre 1988 pour que Michael Morris et Kip Thorne décrivent un trou de ver que
-        l'on pourrait emprunter.
-      </p>
-      <p>
-        À quoi ressemblerait-il ? Pas à un entonnoir, comme sur les dessins, mais à une boule : son entrée se présente de
+        À quoi ressemblerait-il ? Pas à un entonnoir, comme sur les dessins, mais à une boule : son entrée se présente de
         la même façon sous tous les angles. À l'intérieur, on voit le ciel de l'autre côté, tout entier et déformé.
       </p>
       <WormholeTravel />
       <DeepDive title="La métrique derrière l'image">
-        <Eq caption="Trou de ver d'Ellis : l est la distance parcourue le long du tunnel, négative d'un côté et positive de l'autre, et b₀ le rayon de la gorge.">
+        <Eq caption="Trou de ver d'Ellis : l est la distance parcourue le long du tunnel, négative d'un côté et positive de l'autre, et b₀ le rayon de la gorge.">
           ds² = −c²dt² + dl² + (b₀² + l²)(dθ² + sin²θ dφ²)
         </Eq>
         <p>
-          La circonférence passe par un minimum, 2πb₀, à la gorge l = 0, puis augmente de nouveau : on débouche ailleurs.
+          La circonférence passe par un minimum, 2πb₀, à la gorge l = 0, puis augmente de nouveau : on débouche ailleurs.
           Le temps s'y écoule partout au même rythme et il n'y a pas d'horizon. Un rayon lumineux traverse si son
-          paramètre d'impact est inférieur à b₀ ; sinon, il fait demi-tour. C'est ce qui dessine le bord de la boule.
+          paramètre d'impact est inférieur à b₀ ; sinon, il fait demi-tour. C'est ce qui dessine le bord de la boule.
         </p>
       </DeepDive>
 
-      <h2>Le prix à payer : une matière exotique</h2>
+      <h2>Le prix à payer : une matière exotique</h2>
       <p>
         Pour empêcher la gorge de se refermer, Morris et Thorne montrent qu'il faut une matière qui repousse au lieu
         d'attirer, avec une énergie négative. La physique quantique en autorise de toutes petites quantités, dans l'effet
@@ -99,19 +109,19 @@ function French() {
       </p>
       <p>
         Depuis 2016, des théoriciens savent construire sur le papier des trous de ver traversables sans tricher avec les
-        lois connues : celui de Ping Gao, Daniel Jafferis et Aron Wall, puis celui de Juan Maldacena, Alexey Milekhin et
-        Fedor Popov. Ils ont une propriété commune qui plaît à la relativité et déçoit les romanciers : le trajet par le
+        lois connues : celui de Ping Gao, Daniel Jafferis et Aron Wall, puis celui de Juan Maldacena, Alexey Milekhin et
+        Fedor Popov. Ils ont une propriété commune qui plaît à la relativité et déçoit les romanciers : le trajet par le
         tunnel est toujours plus long que par l'extérieur.
       </p>
 
-      <h2>Et le « trou de ver » dans un ordinateur quantique ?</h2>
+      <h2>Et le « trou de ver » dans un ordinateur quantique ?</h2>
       <p>
         En 2022, une expérience sur neuf qubits a été présentée comme la création d'un trou de ver. Il s'agissait de la
         simulation d'un modèle mathématique, pas d'un tunnel dans l'espace, et d'autres chercheurs ont contesté dès 2023
         que le signal observé corresponde bien à ce modèle.
       </p>
       <p>
-        Le lien entre intrication et trous de ver est en revanche une idée centrale de la recherche actuelle : la
+        Le lien entre intrication et trous de ver est en revanche une idée centrale de la recherche actuelle : la
         conjecture ER = EPR suggère que deux particules intriquées sont reliées par une forme de pont. C'est le fil de{" "}
         <Link href={pagePath("home", "fr")}>l'expérience principale de ce site</Link>.
       </p>
@@ -128,6 +138,11 @@ function English() {
         backwards: instead of a horizon you can only cross inwards, you get one you can only leave. Nothing goes in,
         everything comes out. The physicist Igor Novikov proposed the idea in 1964.
       </p>
+      <TimeReversal />
+      <Plain locale="en">
+        Film a glass shattering, then play it backwards. No law of physics forbids the pieces from coming back together.
+        Yet nobody has ever seen it happen. A white hole is just like that.
+      </Plain>
       <p>
         A mathematical solution is not a prediction. A black hole is born from a collapsing star; the reverse would need
         an object to appear with no past, then turn into a star, which the growth of disorder makes extraordinarily
@@ -144,11 +159,14 @@ function English() {
       </p>
 
       <h2>The wormhole: a tunnel through spacetime</h2>
-      <p>
-        In 1935, Albert Einstein and Nathan Rosen noticed that an eternal black hole connects two regions of space by a
-        bridge. In 1962, Robert Fuller and John Wheeler showed that this bridge pinches off so fast that not even light has
-        time to cross. Only in 1988 did Michael Morris and Kip Thorne describe a wormhole one could travel through.
-      </p>
+      <Cards
+        columns={3}
+        items={[
+          { detail: "1935", title: "A bridge", text: "Albert Einstein and Nathan Rosen notice that an eternal black hole connects two regions of space by a bridge." },
+          { detail: "1962", title: "Impassable", text: "Robert Fuller and John Wheeler show that this bridge pinches off so fast that not even light has time to cross." },
+          { detail: "1988", title: "A way through, on paper", text: "Michael Morris and Kip Thorne finally describe a wormhole one could travel through." },
+        ]}
+      />
       <p>
         What would it look like? Not a funnel, as in drawings, but a ball: its entrance looks the same from every angle.
         Inside, you see the sky of the other side, whole and distorted.
@@ -199,7 +217,7 @@ export default function WhiteHolesPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="whiteHoles"
       locale={locale}
-      kicker={fr ? "[ hypothèses ]" : "[ hypotheses ]"}
+      kicker={fr ? "Hypothèses" : "Hypotheses"}
       intro={
         fr
           ? "Les équations qui décrivent les trous noirs en contiennent aussi l'inverse, et des tunnels entre deux régions de l'espace. Personne n'en a jamais vu. Voici ce que la physique en dit, et à quoi ressemblerait la traversée."

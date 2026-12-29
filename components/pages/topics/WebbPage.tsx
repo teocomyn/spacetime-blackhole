@@ -3,25 +3,28 @@ import TopicLayout from "@/components/topic/TopicLayout";
 import DeepDive from "@/components/topic/DeepDive";
 import Eq from "@/components/topic/Eq";
 import EarlyGiants from "@/components/tools/EarlyGiants";
+import Cards from "@/components/topic/Cards";
+import CosmicYear from "@/components/topic/CosmicYear";
+import Plain from "@/components/topic/Plain";
 import type { Locale } from "@/context/AppContext";
 import { pagePath } from "@/lib/routes";
 
 const FAQS = {
   fr: [
     {
-      q: "James Webb a-t-il photographié un trou noir ?",
+      q: "James Webb a-t-il photographié un trou noir ?",
       a: "Non. James Webb voit le gaz chauffé autour des trous noirs, pas leur silhouette. Les seules images d'ombres de trous noirs, M87* et Sgr A*, viennent de l'Event Horizon Telescope, un réseau de radiotélescopes.",
     },
     {
-      q: "Quel est le trou noir le plus lointain connu ?",
+      q: "Quel est le trou noir le plus lointain connu ?",
       a: "Parmi ceux dont la signature est claire dans un spectre, CAPERS-LRD-z9 est vu tel qu'il était environ 520 millions d'années après le Big Bang. Des candidats encore plus lointains existent, comme GN-z11 et UHZ1, avec des indices différents. Ce classement change vite.",
     },
     {
-      q: "Que sont les petits points rouges ?",
+      q: "Que sont les petits points rouges ?",
       a: "Des sources minuscules et très rouges, découvertes en grand nombre par James Webb dans l'Univers jeune. L'hypothèse dominante est celle de trous noirs en pleine croissance, enveloppés de gaz dense, mais leur nature exacte n'est pas tranchée.",
     },
     {
-      q: "Ces découvertes remettent-elles en cause le Big Bang ?",
+      q: "Ces découvertes remettent-elles en cause le Big Bang ?",
       a: "Non. Elles questionnent la façon dont les premières galaxies et les premiers trous noirs ont grandi, pas l'expansion de l'Univers ni son âge.",
     },
   ],
@@ -56,16 +59,22 @@ function French() {
         et déjà lourds.
       </p>
       <p>
-        Il ne les voit pas directement. Il analyse la lumière du gaz qui tourne autour : plus ce gaz va vite, plus ses
+        Il ne les voit pas directement. Il analyse la lumière du gaz qui tourne autour : plus ce gaz va vite, plus ses
         raies sont élargies, et plus le trou noir est massif.
       </p>
 
-      <h2>Le problème : trop lourds, trop tôt</h2>
+      <CosmicYear locale="fr" />
+
+      <h2>Le problème : trop lourds, trop tôt</h2>
       <p>
         Un trou noir né d'une étoile pèse d'abord une centaine de masses solaires au mieux. Il grossit en avalant du gaz,
-        mais pas à n'importe quel rythme : le gaz qui tombe brille, et cette lumière finit par repousser le reste. Même
+        mais pas à n'importe quel rythme : le gaz qui tombe brille, et cette lumière finit par repousser le reste. Même
         en mangeant sans arrêt à cette limite, il n'aurait pas eu le temps d'atteindre les masses observées.
       </p>
+      <Plain locale="fr">
+        C'est comme feuilleter un album de famille et découvrir, sur la photo de maternelle, un enfant de deux mètres.
+        Personne ne doute de la photo. C'est la façon dont il a grandi qui intrigue.
+      </Plain>
       <EarlyGiants />
       <DeepDive title="D'où viennent les courbes">
         <Eq caption="Croissance à la limite d'Eddington. ε est la part de masse convertie en lumière, ici 10 %.">
@@ -73,28 +82,22 @@ function French() {
         </Eq>
         <p>
           On fait partir les deux germes 200 millions d'années après le Big Bang, un choix raisonnable pour les premières
-          étoiles. En partant de 100 masses solaires, on atteint environ 11 000 masses solaires à l'époque de GN-z11, et
-          environ 60 000 à celle de CAPERS-LRD-z9 : de cent à six cents fois trop peu.
+          étoiles. En partant de 100 masses solaires, on atteint environ 11 000 masses solaires à l'époque de GN-z11, et
+          environ 60 000 à celle de CAPERS-LRD-z9 : de cent à six cents fois trop peu.
         </p>
       </DeepDive>
 
       <h2>Trois façons de s'en sortir</h2>
-      <ul>
-        <li>
-          <strong>Des germes lourds.</strong> D'immenses nuages de gaz se seraient effondrés d'un bloc en trous noirs de
-          10 000 à 100 000 masses solaires, sans passer par l'étape étoile. UHZ1 est souvent cité en faveur de cette idée.
-        </li>
-        <li>
-          <strong>Des repas au-dessus de la limite.</strong> Par épisodes, un trou noir peut avaler plus que la limite
-          théorique. GN-z11 semble justement le faire, à environ cinq fois ce seuil.
-        </li>
-        <li>
-          <strong>Des masses surestimées.</strong> La méthode de pesée a été étalonnée sur des galaxies proches. Si le gaz
-          est dense et enveloppant, elle peut se tromper d'un facteur important.
-        </li>
-      </ul>
+      <Cards
+        columns={3}
+        items={[
+          { detail: "Partir de plus haut", title: "Des germes lourds", text: "D'immenses nuages de gaz se seraient effondrés d'un bloc en trous noirs de 10 000 à 100 000 masses solaires, sans passer par l'étape étoile. UHZ1 est souvent cité en faveur de cette idée." },
+          { detail: "Manger plus vite", title: "Des repas au-dessus de la limite", text: "Par épisodes, un trou noir peut avaler plus que la limite théorique. GN-z11 semble justement le faire, à environ cinq fois ce seuil." },
+          { detail: "Revoir la balance", title: "Des masses surestimées", text: "La méthode de pesée a été étalonnée sur des galaxies proches. Si le gaz est dense et enveloppant, elle peut se tromper d'un facteur important." },
+        ]}
+      />
       <p>
-        Un premier recoupement direct est tombé pour Abell2744-QSO1, vu 760 millions d'années après le Big Bang : la
+        Un premier recoupement direct est tombé pour Abell2744-QSO1, vu 760 millions d'années après le Big Bang : la
         rotation du gaz autour de lui donne environ 50 millions de masses solaires, plus du double de toutes les étoiles
         de sa galaxie. Dans les galaxies actuelles, le trou noir central n'en représente qu'une fraction de pour cent. Ici,
         le trou noir a l'air d'être arrivé avant sa galaxie.
@@ -102,13 +105,13 @@ function French() {
 
       <h2>Les petits points rouges</h2>
       <p>
-        James Webb a aussi révélé une population que personne n'attendait : des points compacts et rouges, nombreux à
+        James Webb a aussi révélé une population que personne n'attendait : des points compacts et rouges, nombreux à
         partir de 600 millions d'années après le Big Bang, et presque disparus un milliard d'années plus tard. Leur gaz va
         vite, comme autour d'un trou noir, mais ils n'émettent presque pas de rayons X.
       </p>
       <p>
-        En août 2026, la revue Nature a publié l'étude de l'un d'eux, MoM-BH*-1. L'équipe y voit une « étoile à trou
-        noir » : un trou noir d'environ 100 000 masses solaires au cœur d'une enveloppe de gaz si dense qu'elle brille
+        En août 2026, la revue Nature a publié l'étude de l'un d'eux, MoM-BH*-1. L'équipe y voit une « étoile à trou
+        noir » : un trou noir d'environ 100 000 masses solaires au cœur d'une enveloppe de gaz si dense qu'elle brille
         comme la surface d'une étoile. D'autres équipes défendent des explications différentes, par exemple de véritables
         étoiles supermassives. Le débat est ouvert.
       </p>
@@ -138,12 +141,18 @@ function English() {
         spectral lines, and the more massive the black hole.
       </p>
 
+      <CosmicYear locale="en" />
+
       <h2>The problem: too heavy, too soon</h2>
       <p>
         A black hole born from a star starts at a hundred solar masses at best. It grows by swallowing gas, but not at any
         rate: infalling gas shines, and that light eventually pushes the rest away. Even feeding non-stop at that limit, it
         would not have had time to reach the masses observed.
       </p>
+      <Plain locale="en">
+        It is like leafing through a family album and finding, in the nursery school photo, a child two metres tall.
+        Nobody doubts the photo. How the child grew is the puzzle.
+      </Plain>
       <EarlyGiants />
       <DeepDive title="Where the curves come from">
         <Eq caption="Growth at the Eddington limit. ε is the share of mass turned into light, here 10%.">
@@ -157,20 +166,14 @@ function English() {
       </DeepDive>
 
       <h2>Three ways out</h2>
-      <ul>
-        <li>
-          <strong>Heavy seeds.</strong> Huge gas clouds would have collapsed in one go into black holes of 10,000 to
-          100,000 solar masses, skipping the star stage. UHZ1 is often cited in support of this idea.
-        </li>
-        <li>
-          <strong>Meals above the limit.</strong> In bursts, a black hole can swallow more than the theoretical limit.
-          GN-z11 seems to be doing just that, at about five times the threshold.
-        </li>
-        <li>
-          <strong>Overestimated masses.</strong> The weighing method was calibrated on nearby galaxies. If the gas is dense
-          and all-enclosing, it can be off by a large factor.
-        </li>
-      </ul>
+      <Cards
+        columns={3}
+        items={[
+          { detail: "Start higher", title: "Heavy seeds", text: "Huge gas clouds would have collapsed in one go into black holes of 10,000 to 100,000 solar masses, skipping the star stage. UHZ1 is often cited in support of this idea." },
+          { detail: "Eat faster", title: "Meals above the limit", text: "In bursts, a black hole can swallow more than the theoretical limit. GN-z11 seems to be doing just that, at about five times the threshold." },
+          { detail: "Check the scales", title: "Overestimated masses", text: "The weighing method was calibrated on nearby galaxies. If the gas is dense and all-enclosing, it can be off by a large factor." },
+        ]}
+      />
       <p>
         A first direct cross-check came for Abell2744-QSO1, seen 760 million years after the Big Bang: the rotation of the
         gas around it gives about 50 million solar masses, more than twice all the stars in its galaxy. In today's galaxies,
@@ -206,7 +209,7 @@ export default function WebbPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="webb"
       locale={locale}
-      kicker={fr ? "[ actualité ]" : "[ latest ]"}
+      kicker={fr ? "Actualité" : "Latest"}
       intro={
         fr
           ? "En regardant l'Univers jeune, le télescope James Webb a trouvé des trous noirs là où la théorie n'en attendait pas de si gros. Voici ce qu'il a vu, pourquoi cela dérange et ce qui reste incertain."

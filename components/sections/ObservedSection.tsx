@@ -9,11 +9,11 @@ import { useTilt } from "@/hooks/useTilt";
 
 const TEXT = {
   fr: {
-    kicker: "[ observés ]",
-    title: "Ils ne sont plus seulement des équations : on les a photographiés et entendus.",
+    kicker: "Observés",
+    title: "Ils ne sont plus seulement des équations : on les a photographiés et entendus.",
     subtitle:
       "En 2015, LIGO a capté le frémissement de l'espace-temps produit par deux trous noirs qui fusionnent. En 2019 puis en 2022, l'Event Horizon Telescope a obtenu l'image de leur ombre.",
-    gwTitle: "14 septembre 2015 : deux trous noirs de 36 et 29 masses solaires fusionnent à 1,3 milliard d'années-lumière.",
+    gwTitle: "14 septembre 2015 : deux trous noirs de 36 et 29 masses solaires fusionnent à 1,3 milliard d'années-lumière.",
     gwBody:
       "Trois masses solaires sont converties en ondes gravitationnelles en une fraction de seconde. Le signal, appelé GW150914, a valu le prix Nobel 2017 à Rainer Weiss, Barry Barish et Kip Thorne.",
     facts: [
@@ -26,7 +26,7 @@ const TEXT = {
     cta: "Vers l'épilogue",
   },
   en: {
-    kicker: "[ observed ]",
+    kicker: "Observed",
     title: "They are no longer just equations: we have photographed and heard them.",
     subtitle:
       "In 2015, LIGO caught the shiver of spacetime from two merging black holes. In 2019 and 2022, the Event Horizon Telescope imaged their shadow.",
@@ -55,7 +55,7 @@ export default function ObservedSection() {
       className="relative z-[70] min-h-screen bg-[#050608] px-[clamp(16px,3.8vw,72px)] py-[clamp(48px,6vw,96px)] text-white"
     >
       <div className="mx-auto max-w-6xl">
-        <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-cyan/70">{t.kicker}</p>
+        <p className="mb-5 text-sm font-semibold text-white/75">{t.kicker}</p>
         <h2 className="max-w-4xl font-sans text-[clamp(1.9rem,3.6vw,3.2rem)] font-light leading-[1.08] tracking-[-0.02em]">
           {t.title}
         </h2>

@@ -11,7 +11,7 @@ const TEXT = {
     wrong: "Pas tout à fait.",
     next: "Question suivante",
     finish: "Voir mon score",
-    score: (s: number, n: number) => `Votre score : ${s} sur ${n}`,
+    score: (s: number, n: number) => `Votre score : ${s} sur ${n}`,
     verdict: (s: number, n: number) =>
       s === n
         ? "Parfait. Vous pourriez donner le cours."
@@ -19,11 +19,11 @@ const TEXT = {
           ? "Très bien. Il reste un ou deux pièges à revoir."
           : s >= n * 0.4
             ? "Bon début. Les pages thématiques vous donneront le reste."
-            : "Les trous noirs sont contre-intuitifs : c'est le bon moment pour explorer le site.",
+            : "Les trous noirs sont contre-intuitifs : c'est le bon moment pour explorer le site.",
     restart: "Recommencer",
     share: "Partager mon score",
     copied: "Copié",
-    shareText: (s: number, n: number, level: string) => `J'ai fait ${s} sur ${n} au quiz trous noirs, niveau ${level}. Et vous ?`,
+    shareText: (s: number, n: number, level: string) => `J'ai fait ${s} sur ${n} au quiz trous noirs, niveau ${level}. Et vous ?`,
     choose: "Choisissez votre niveau",
     count: (n: number) => `${n} questions`,
     change: "Changer de niveau",
@@ -103,21 +103,24 @@ export default function Quiz() {
 
   if (!level) {
     return (
-      <section aria-labelledby="quiz-level" className="not-prose my-10">
-        <h2 id="quiz-level" className="font-sans text-xl font-light text-white">
+      <section aria-labelledby="quiz-level" className="breakout not-prose">
+        <h2 id="quiz-level" className="font-sans text-[clamp(1.9rem,4vw,3.1rem)] font-light tracking-[-0.03em] text-white">
           {t.choose}
         </h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {([1, 2, 3] as const).map((value) => (
             <button
               key={value}
               type="button"
               onClick={() => start(value)}
-              className="group rounded-2xl border border-white/10 bg-bg-secondary/60 p-5 text-left transition-colors hover:border-accent-cyan/40 hover:bg-accent-cyan/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+              className="group flex min-h-[15rem] flex-col rounded-2xl border border-white/15 bg-[#0a0c12] p-6 text-left transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-white/60 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
             >
-              <span className="block font-sans text-lg text-white group-hover:text-accent-cyan">{t.levels[value].name}</span>
-              <span className="mt-2 block text-sm leading-relaxed text-text-secondary">{t.levels[value].hint}</span>
-              <span className="mt-4 block text-xs text-text-muted">{t.count(QUIZ.filter((item) => item.level === value).length)}</span>
+              <span aria-hidden="true" className="font-sans text-6xl font-extralight leading-none tracking-[-0.05em] text-[#ffb347]">
+                {value}
+              </span>
+              <span className="mt-auto block pt-8 font-sans text-2xl font-light tracking-[-0.02em] text-white">{t.levels[value].name}</span>
+              <span className="mt-2 block text-base leading-relaxed text-text-secondary">{t.levels[value].hint}</span>
+              <span className="mt-4 block text-sm text-text-muted">{t.count(QUIZ.filter((item) => item.level === value).length)}</span>
             </button>
           ))}
         </div>
@@ -127,30 +130,30 @@ export default function Quiz() {
 
   if (done) {
     return (
-      <div className="not-prose my-10 rounded-2xl border border-white/10 bg-bg-secondary/50 p-6 text-center">
-        <p className="font-sans text-3xl font-light text-white" role="status">
+      <div className="breakout not-prose py-10 text-center">
+        <p className="font-sans text-[clamp(2.8rem,8vw,6.5rem)] font-extralight leading-none tracking-[-0.05em] text-white" role="status">
           {t.score(score, questions.length)}
         </p>
-        <p className="mt-3 text-text-secondary">{t.verdict(score, questions.length)}</p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <p className="mx-auto mt-6 max-w-xl text-lg text-text-secondary">{t.verdict(score, questions.length)}</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
           <button
             type="button"
             onClick={() => start(level)}
-            className="min-h-[44px] rounded-full border border-accent-cyan/40 bg-accent-cyan/10 px-5 text-sm text-accent-cyan hover:bg-accent-cyan/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="min-h-[48px] rounded-full bg-white px-7 text-base font-semibold text-black transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan active:scale-95"
           >
             {t.restart}
           </button>
           <button
             type="button"
             onClick={() => void share()}
-            className="min-h-[44px] rounded-full border border-white/15 px-5 text-sm text-text-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="min-h-[48px] rounded-full border border-white/25 px-6 text-base text-white/80 hover:border-white/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
           >
             {copied ? t.copied : t.share}
           </button>
           <button
             type="button"
             onClick={() => start(null)}
-            className="min-h-[44px] rounded-full border border-white/15 px-5 text-sm text-text-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="min-h-[48px] rounded-full border border-white/25 px-6 text-base text-white/80 hover:border-white/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
           >
             {t.change}
           </button>
@@ -160,29 +163,29 @@ export default function Quiz() {
   }
 
   return (
-    <div className="not-prose my-10 rounded-2xl border border-white/10 bg-bg-secondary/50 p-4 sm:p-6">
-      <p className="flex justify-between gap-4 text-xs text-text-muted">
+    <div className="breakout not-prose">
+      <p className="flex justify-between gap-4 text-sm text-text-muted">
         <span>{t.progress(index + 1, questions.length)}</span>
         <span>{t.levels[level].name}</span>
       </p>
-      <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-        <div className="h-full bg-accent-cyan transition-all" style={{ width: `${(index / questions.length) * 100}%` }} />
+      <div className="mt-3 h-0.5 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+        <div className="h-full bg-white transition-all duration-500" style={{ width: `${(index / questions.length) * 100}%` }} />
       </div>
 
-      <fieldset className="mt-6">
-        <legend className="font-sans text-xl font-light leading-snug text-white">{q.question[locale]}</legend>
-        <div className="mt-5 space-y-3">
+      <fieldset className="mt-10">
+        <legend className="max-w-4xl text-balance font-sans text-[clamp(1.7rem,3.8vw,3.2rem)] font-light leading-[1.08] tracking-[-0.03em] text-white">{q.question[locale]}</legend>
+        <div className="mt-8 grid gap-3 md:grid-cols-2">
           {q.choices.map((choice, i) => {
             const isAnswer = i === q.answer;
             const isPicked = i === picked;
             const state =
               picked === null
-                ? "border-white/10 hover:border-accent-blue/40 hover:bg-accent-blue/[0.05]"
+                ? "border-white/20 hover:border-white/60 hover:bg-white/[0.04]"
                 : isAnswer
                   ? "border-accent-cyan/60 bg-accent-cyan/10"
                   : isPicked
                     ? "border-accent-red/60 bg-accent-red/10"
-                    : "border-white/5 opacity-60";
+                    : "border-white/10 opacity-50";
             return (
               <button
                 key={choice.en}
@@ -193,7 +196,7 @@ export default function Quiz() {
                   setPicked(i);
                   if (isAnswer) setScore((s) => s + 1);
                 }}
-                className={`flex min-h-[52px] w-full items-center gap-3 rounded-xl border px-4 text-left text-sm text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${state}`}
+                className={`flex min-h-[64px] w-full items-center gap-4 rounded-2xl border px-5 py-3 text-left text-base text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${state}`}
               >
                 <span aria-hidden="true" className="font-semibold text-text-muted">
                   {String.fromCharCode(65 + i)}
@@ -206,11 +209,11 @@ export default function Quiz() {
       </fieldset>
 
       {picked !== null && (
-        <div className="mt-6" role="status">
-          <p className={`font-semibold ${picked === q.answer ? "text-accent-cyan" : "text-accent-red"}`}>
+        <div className="mt-8 max-w-3xl" role="status">
+          <p className={`text-xl font-medium ${picked === q.answer ? "text-accent-cyan" : "text-accent-red"}`}>
             {picked === q.answer ? t.correct : t.wrong}
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-text-secondary">{q.explanation[locale]}</p>
+          <p className="mt-3 text-lg leading-relaxed text-text-secondary">{q.explanation[locale]}</p>
           <button
             type="button"
             onClick={() => {
@@ -221,7 +224,7 @@ export default function Quiz() {
               setIndex((i) => i + 1);
               setPicked(null);
             }}
-            className="mt-5 min-h-[44px] rounded-full bg-white px-6 text-sm font-semibold text-black hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="mt-7 min-h-[48px] rounded-full bg-white px-7 text-base font-semibold text-black transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan active:scale-95"
           >
             {index + 1 >= questions.length ? t.finish : t.next} →
           </button>

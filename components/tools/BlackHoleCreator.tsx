@@ -28,7 +28,7 @@ const KerrScene = dynamic(() => import("@/components/blackhole/KerrScene"), { ss
 
 const TEXT = {
   fr: {
-    scene: "Trou noir en rotation : glissez pour tourner autour, ou utilisez les flèches du clavier",
+    scene: "Trou noir en rotation : glissez pour tourner autour, ou utilisez les flèches du clavier",
     drag: "Glissez pour tourner autour",
     presets: "Modèles",
     mass: "Masse",
@@ -61,7 +61,7 @@ const TEXT = {
     formats: { desktop: "Ordinateur (2560 × 1440)", phone: "Téléphone (1290 × 2796)", square: "Carré (1600 × 1600)" },
     formatLabel: "Format de l'image",
     embed: "Intégrer à votre site ou à votre cours",
-    embedHint: "Collez ce code dans une page web : le trou noir s'affiche avec vos réglages, sans publicité ni traceur.",
+    embedHint: "Collez ce code dans une page web : le trou noir s'affiche avec vos réglages, sans publicité ni traceur.",
     embedCopy: "Copier le code",
     file: "trou-noir",
     shareTitle: "Mon trou noir, calculé rayon par rayon",
@@ -113,9 +113,9 @@ const FORMATS = { desktop: [2560, 1440], phone: [1290, 2796], square: [1600, 160
 type Format = keyof typeof FORMATS;
 
 const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan";
-const pill = `min-h-[40px] rounded-full border px-4 text-xs transition-colors ${focus}`;
-const on = "border-accent-cyan/50 bg-accent-cyan/10 text-accent-cyan";
-const off = "border-white/10 text-text-secondary hover:text-white";
+const pill = `min-h-[44px] rounded-full border px-4 text-sm transition-colors ${focus}`;
+const on = "border-white bg-white text-black";
+const off = "border-white/20 text-white/75 hover:border-white/50 hover:text-white";
 
 const [MASS_MIN, MASS_MAX] = HOLE_LIMITS.mass;
 const massToSlider = (m: number) => Math.log(m / MASS_MIN) / Math.log(MASS_MAX / MASS_MIN);
@@ -142,11 +142,11 @@ function Slider({
 }) {
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3 text-sm">
+      <div className="flex items-baseline justify-between gap-3 text-base">
         <label htmlFor={id} className="text-white">
           {label}
         </label>
-        <span className="text-right text-xs tabular-nums text-text-secondary">{text}</span>
+        <span className="text-right text-sm tabular-nums text-text-secondary">{text}</span>
       </div>
       <input
         id={id}
@@ -157,7 +157,7 @@ function Slider({
         value={value}
         aria-valuetext={text}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-1 h-8 w-full cursor-pointer accent-accent-cyan"
+        className="mt-1 h-8 w-full cursor-pointer accent-white"
       />
     </div>
   );
@@ -269,7 +269,7 @@ export default function BlackHoleCreator() {
   );
 
   return (
-    <div className="not-prose relative left-1/2 w-[min(94vw,1240px)] -translate-x-1/2">
+    <div className="not-prose relative left-1/2 w-[min(96vw,1480px)] -translate-x-1/2">
       <div role="group" aria-label={t.presets} className="mb-4 flex flex-wrap gap-2">
         {HOLE_PRESETS.map((p) => (
           <button
@@ -292,7 +292,7 @@ export default function BlackHoleCreator() {
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.75fr)_minmax(300px,1fr)] lg:items-start">
         <div className="sticky top-16 z-10 lg:top-20">
-          <div ref={stage} className="relative h-[44vh] min-h-[260px] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[0_24px_80px_rgba(0,0,0,0.55)] lg:h-[min(72vh,640px)]">
+          <div ref={stage} className="relative h-[44vh] min-h-[260px] overflow-hidden rounded-2xl bg-black lg:h-[min(80vh,820px)]">
             {live ? (
               able && loaded && (
                 <KerrScene config={config} active={inView && progress === null} animate={!reducedMotion} label={t.scene} onView={onView} onAzimuth={onAzimuth} onFail={() => setFailed(true)} />
@@ -306,7 +306,7 @@ export default function BlackHoleCreator() {
           {presetNote && <p className="mt-3 hidden text-sm leading-relaxed text-text-secondary lg:block">{presetNote}</p>}
         </div>
 
-        <div className="space-y-5 rounded-2xl border border-white/10 bg-bg-secondary/60 p-5">
+        <div className="space-y-6 lg:px-3">
           {presetNote && <p className="text-sm leading-relaxed text-text-secondary lg:hidden">{presetNote}</p>}
           <Slider id="hole-mass" label={t.mass} value={massToSlider(config.mass)} text={`${n(config.mass)} ${t.solar}`} min={0} max={1} step={0.001} onChange={(s) => update({ mass: sliderToMass(s) })} />
           <Slider id="hole-spin" label={t.spin} value={config.spin} text={t.spinHint(n(config.spin * 100))} min={0} max={0.998} step={0.002} onChange={(spin) => update({ spin })} />
@@ -321,31 +321,31 @@ export default function BlackHoleCreator() {
         </div>
       </div>
 
-      <h2 className="mt-12 font-sans text-xl font-light text-white">{t.values}</h2>
-      <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <h2 className="mt-20 font-sans text-[clamp(1.9rem,4vw,3.1rem)] font-light tracking-[-0.03em] text-white">{t.values}</h2>
+      <dl className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {values.map((item) => (
-          <div key={item.label} className="rounded-xl border border-white/10 bg-bg-secondary/60 p-4">
-            <dt className="text-xs text-text-secondary">{item.label}</dt>
-            <dd className="mt-2 font-sans text-xl font-light tabular-nums text-white">{item.value}</dd>
-            {item.note && <dd className="mt-1 text-xs text-text-muted">{item.note}</dd>}
+          <div key={item.label} className="border-t border-white/15 pt-4">
+            <dt className="text-sm text-text-muted">{item.label}</dt>
+            <dd className="mt-2 font-sans text-[1.7rem] font-light leading-tight tabular-nums tracking-[-0.03em] text-white">{item.value}</dd>
+            {item.note && <dd className="mt-2 text-sm text-text-muted">{item.note}</dd>}
           </div>
         ))}
       </dl>
 
-      <section aria-labelledby="share-title" className="mt-10 rounded-2xl border border-white/10 bg-bg-secondary/60 p-5 sm:p-6">
-        <h2 id="share-title" className="font-sans text-xl font-light text-white">
+      <section aria-labelledby="share-title" className="mt-20">
+        <h2 id="share-title" className="font-sans text-[clamp(1.9rem,4vw,3.1rem)] font-light tracking-[-0.03em] text-white">
           {t.share}
         </h2>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={() => void shareLink()} className={`min-h-[44px] rounded-full bg-white px-6 text-sm font-semibold text-black transition-opacity hover:opacity-90 ${focus}`}>
+          <button type="button" onClick={() => void shareLink()} className={`min-h-[48px] rounded-full bg-white px-7 text-base font-semibold text-black transition-opacity hover:opacity-90 ${focus}`}>
             {copied === "link" ? t.copied : t.copy}
           </button>
           {live && able && (
             <>
-              <button type="button" disabled={progress !== null} onClick={() => void download()} className={`min-h-[44px] rounded-full border border-accent-cyan/40 bg-accent-cyan/10 px-6 text-sm text-accent-cyan transition-colors hover:bg-accent-cyan/20 disabled:opacity-70 ${focus}`}>
+              <button type="button" disabled={progress !== null} onClick={() => void download()} className={`min-h-[48px] rounded-full border border-white/25 px-6 text-base text-white transition-colors hover:border-white/60 disabled:opacity-70 ${focus}`}>
                 {progress === null ? t.image : t.rendering(progress)}
               </button>
-              <select aria-label={t.formatLabel} value={format} onChange={(e) => setFormat(e.target.value as Format)} className={`min-h-[44px] rounded-full border border-white/15 bg-bg-primary px-4 text-sm text-text-secondary ${focus}`}>
+              <select aria-label={t.formatLabel} value={format} onChange={(e) => setFormat(e.target.value as Format)} className={`min-h-[48px] rounded-full border border-white/25 bg-bg-primary px-4 text-base text-white/80 ${focus}`}>
                 {(Object.keys(FORMATS) as Format[]).map((key) => (
                   <option key={key} value={key}>
                     {t.formats[key]}
@@ -359,7 +359,7 @@ export default function BlackHoleCreator() {
           {exportFailed ? t.exportFailed : ""}
         </p>
         <details className="mt-3">
-          <summary className={`cursor-pointer text-sm text-text-secondary hover:text-white ${focus}`}>{t.embed}</summary>
+          <summary className={`cursor-pointer text-base text-text-secondary hover:text-white ${focus}`}>{t.embed}</summary>
           <p className="mt-3 text-sm leading-relaxed text-text-secondary">{t.embedHint}</p>
           <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-all rounded-xl border border-white/10 bg-black/50 p-4 text-xs leading-relaxed text-text-primary/85">{embedCode}</pre>
           <button type="button" onClick={() => void copy("code", embedCode)} className={`mt-3 ${pill} ${off}`}>

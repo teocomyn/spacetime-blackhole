@@ -16,7 +16,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "horizon",
     level: 1,
     question: {
-      fr: "Qu'est-ce qui définit l'horizon des événements d'un trou noir ?",
+      fr: "Qu'est-ce qui définit l'horizon des événements d'un trou noir ?",
       en: "What defines a black hole's event horizon?",
     },
     choices: [
@@ -26,7 +26,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 1,
     explanation: {
-      fr: "L'horizon n'est pas une surface matérielle : c'est une frontière dans l'espace-temps. Une fois franchie, toutes les trajectoires mènent vers l'intérieur, lumière comprise.",
+      fr: "L'horizon n'est pas une surface matérielle : c'est une frontière dans l'espace-temps. Une fois franchie, toutes les trajectoires mènent vers l'intérieur, lumière comprise.",
       en: "The horizon is not a material surface: it is a boundary in spacetime. Once crossed, every path leads inward, light included.",
     },
   },
@@ -34,7 +34,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "sun-orbit",
     level: 1,
     question: {
-      fr: "Si le Soleil était remplacé par un trou noir de même masse, que deviendrait l'orbite de la Terre ?",
+      fr: "Si le Soleil était remplacé par un trou noir de même masse, que deviendrait l'orbite de la Terre ?",
       en: "If the Sun were replaced by a black hole of the same mass, what would happen to Earth's orbit?",
     },
     choices: [
@@ -44,7 +44,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 2,
     explanation: {
-      fr: "À distance, la gravité ne dépend que de la masse. Un trou noir n'« aspire » pas plus qu'une étoile de même masse : la Terre continuerait de tourner, mais dans le froid et le noir.",
+      fr: "À distance, la gravité ne dépend que de la masse. Un trou noir n'« aspire » pas plus qu'une étoile de même masse : la Terre continuerait de tourner, mais dans le froid et le noir.",
       en: "From a distance, gravity depends only on mass. A black hole does not \"suck\" more than a star of the same mass: Earth would keep orbiting, in cold and darkness.",
     },
   },
@@ -52,7 +52,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "earth-size",
     level: 1,
     question: {
-      fr: "Quelle taille ferait la Terre si on la comprimait en trou noir ?",
+      fr: "Quelle taille ferait la Terre si on la comprimait en trou noir ?",
       en: "How big would Earth be if it were squeezed into a black hole?",
     },
     choices: [
@@ -70,7 +70,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "hawking-who",
     level: 1,
     question: {
-      fr: "Qui a montré, en 1974, que les trous noirs émettent un rayonnement ?",
+      fr: "Qui a montré, en 1974, que les trous noirs émettent un rayonnement ?",
       en: "Who showed, in 1974, that black holes emit radiation?",
     },
     choices: [
@@ -98,7 +98,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 2,
     explanation: {
-      fr: "La température est inversement proportionnelle à la masse. Un trou noir de la masse du Soleil est à environ 60 milliardièmes de kelvin ; seuls de minuscules trous noirs seraient chauds.",
+      fr: "La température est inversement proportionnelle à la masse. Un trou noir de la masse du Soleil est à environ 60 milliardièmes de kelvin ; seuls de minuscules trous noirs seraient chauds.",
       en: "Temperature is inversely proportional to mass. A Sun-mass black hole sits at about 60 billionths of a kelvin; only tiny black holes would be hot.",
     },
   },
@@ -106,7 +106,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "first-image",
     level: 1,
     question: {
-      fr: "Quel est le premier trou noir dont on a obtenu une image ?",
+      fr: "Quel est le premier trou noir dont on a obtenu une image ?",
       en: "Which black hole was the first ever imaged?",
     },
     choices: [
@@ -124,7 +124,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "first-gw",
     level: 1,
     question: {
-      fr: "Qu'a détecté LIGO le 14 septembre 2015 ?",
+      fr: "Qu'a détecté LIGO le 14 septembre 2015 ?",
       en: "What did LIGO detect on 14 September 2015?",
     },
     choices: [
@@ -142,7 +142,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "fall-supermassive",
     level: 2,
     question: {
-      fr: "En tombant dans un trou noir supermassif, que ressentez-vous au moment de franchir l'horizon ?",
+      fr: "En tombant dans un trou noir supermassif, que ressentez-vous au moment de franchir l'horizon ?",
       en: "Falling into a supermassive black hole, what do you feel as you cross the horizon?",
     },
     choices: [
@@ -152,7 +152,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 0,
     explanation: {
-      fr: "Pour un trou noir de plusieurs millions de masses solaires, les forces de marée à l'horizon sont faibles. Vous le traversez sans rien remarquer localement ; la spaghettification vient plus tard, près du centre.",
+      fr: "Pour un trou noir de plusieurs millions de masses solaires, les forces de marée à l'horizon sont faibles. Vous le traversez sans rien remarquer localement ; la spaghettification vient plus tard, près du centre.",
       en: "For a black hole of millions of solar masses, tidal forces at the horizon are weak. You cross it without noticing anything locally; spaghettification comes later, near the centre.",
     },
   },
@@ -178,13 +178,13 @@ export const QUIZ: QuizQuestion[] = [
     id: "nearest",
     level: 1,
     question: {
-      fr: "À quelle distance se trouve le trou noir connu le plus proche de la Terre ?",
+      fr: "À quelle distance se trouve le trou noir connu le plus proche de la Terre ?",
       en: "How far away is the nearest known black hole?",
     },
     choices: [
       { fr: "Environ 4 années-lumière", en: "About 4 light-years" },
-      { fr: "Environ 1 560 années-lumière", en: "About 1,560 light-years" },
-      { fr: "Environ 27 000 années-lumière", en: "About 27,000 light-years" },
+      { fr: "Environ 1 560 années-lumière", en: "About 1,560 light-years" },
+      { fr: "Environ 27 000 années-lumière", en: "About 27,000 light-years" },
     ],
     answer: 1,
     explanation: {
@@ -196,7 +196,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "sgr-a",
     level: 1,
     question: {
-      fr: "Qu'y a-t-il au centre de notre galaxie, la Voie lactée ?",
+      fr: "Qu'y a-t-il au centre de notre galaxie, la Voie lactée ?",
       en: "What lies at the centre of our galaxy, the Milky Way?",
     },
     choices: [
@@ -214,7 +214,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "doppler",
     level: 2,
     question: {
-      fr: "Pourquoi un côté du disque de gaz paraît-il plus brillant que l'autre ?",
+      fr: "Pourquoi un côté du disque de gaz paraît-il plus brillant que l'autre ?",
       en: "Why does one side of the gas disk look brighter than the other?",
     },
     choices: [
@@ -224,7 +224,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 0,
     explanation: {
-      fr: "C'est l'effet Doppler relativiste. Le gaz tourne à une fraction importante de la vitesse de la lumière : le côté qui approche brille plus et tire vers le bleu.",
+      fr: "C'est l'effet Doppler relativiste. Le gaz tourne à une fraction importante de la vitesse de la lumière : le côté qui approche brille plus et tire vers le bleu.",
       en: "This is the relativistic Doppler effect. The gas orbits at a large fraction of the speed of light: the approaching side shines brighter and shifts towards blue.",
     },
   },
@@ -232,7 +232,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "film",
     level: 2,
     question: {
-      fr: "Qu'ont retiré les auteurs d'Interstellar de leur image de trou noir ?",
+      fr: "Qu'ont retiré les auteurs d'Interstellar de leur image de trou noir ?",
       en: "What did the makers of Interstellar remove from their black hole image?",
     },
     choices: [
@@ -242,7 +242,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 2,
     explanation: {
-      fr: "Ils l'avaient calculée, puis l'ont retirée pour garder une image lisible. L'arche, elle, est bien réelle : c'est l'arrière du disque, vu par-dessus le trou noir.",
+      fr: "Ils l'avaient calculée, puis l'ont retirée pour garder une image lisible. L'arche, elle, est bien réelle : c'est l'arrière du disque, vu par-dessus le trou noir.",
       en: "They had computed it, then removed it to keep the image readable. The arch is real: it is the back of the disk, seen over the top of the black hole.",
     },
   },
@@ -260,7 +260,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 1,
     explanation: {
-      fr: "La lumière qui passe trop près est capturée ou déviée. Sans rotation, le bord de l'ombre se trouve à 2,6 rayons de l'horizon : c'est ce qui a rendu possible l'image de M87*.",
+      fr: "La lumière qui passe trop près est capturée ou déviée. Sans rotation, le bord de l'ombre se trouve à 2,6 rayons de l'horizon : c'est ce qui a rendu possible l'image de M87*.",
       en: "Light passing too close is captured or bent. With no spin, the shadow's edge sits at 2.6 horizon radii: that is what made the M87* image possible.",
     },
   },
@@ -268,7 +268,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "gw-count",
     level: 2,
     question: {
-      fr: "Combien de signaux d'ondes gravitationnelles compte le catalogue de décembre 2026 ?",
+      fr: "Combien de signaux d'ondes gravitationnelles compte le catalogue de décembre 2026 ?",
       en: "How many gravitational wave signals does the December 2026 catalogue contain?",
     },
     choices: [
@@ -286,7 +286,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "red-dots",
     level: 2,
     question: {
-      fr: "Quel télescope a révélé les « petits points rouges » de l'Univers jeune ?",
+      fr: "Quel télescope a révélé les « petits points rouges » de l'Univers jeune ?",
       en: "Which telescope revealed the \"little red dots\" of the young Universe?",
     },
     choices: [
@@ -296,7 +296,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 0,
     explanation: {
-      fr: "Sa vision infrarouge capte la lumière étirée des premières galaxies. Beaucoup de ces points pourraient abriter des trous noirs en pleine croissance ; leur nature exacte reste débattue.",
+      fr: "Sa vision infrarouge capte la lumière étirée des premières galaxies. Beaucoup de ces points pourraient abriter des trous noirs en pleine croissance ; leur nature exacte reste débattue.",
       en: "Its infrared vision catches the stretched light of the first galaxies. Many of these dots may host growing black holes; their exact nature is still debated.",
     },
   },
@@ -322,7 +322,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "area",
     level: 3,
     question: {
-      fr: "Quelle loi de Stephen Hawking le signal GW250114 a-t-il permis de tester ?",
+      fr: "Quelle loi de Stephen Hawking le signal GW250114 a-t-il permis de tester ?",
       en: "Which of Stephen Hawking's laws did the GW250114 signal test?",
     },
     choices: [
@@ -332,7 +332,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 0,
     explanation: {
-      fr: "Avant la fusion, les deux horizons totalisaient environ 240 000 km² ; le trou noir final en mesure environ 400 000. Le rayonnement de Hawking, lui, reste bien trop faible pour être mesuré.",
+      fr: "Avant la fusion, les deux horizons totalisaient environ 240 000 km² ; le trou noir final en mesure environ 400 000. Le rayonnement de Hawking, lui, reste bien trop faible pour être mesuré.",
       en: "Before the merger the two horizons added up to about 240,000 km²; the final black hole has about 400,000. Hawking radiation itself remains far too faint to measure.",
     },
   },
@@ -340,7 +340,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "page",
     level: 3,
     question: {
-      fr: "Que montre la courbe de Page si l'information est préservée ?",
+      fr: "Que montre la courbe de Page si l'information est préservée ?",
       en: "What does the Page curve show if information is preserved?",
     },
     choices: [
@@ -350,7 +350,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 1,
     explanation: {
-      fr: "Don Page l'a montré en 1993. En 2019, des calculs utilisant des « îlots » cachés derrière l'horizon ont retrouvé cette redescente dans des modèles simplifiés.",
+      fr: "Don Page l'a montré en 1993. En 2019, des calculs utilisant des « îlots » cachés derrière l'horizon ont retrouvé cette redescente dans des modèles simplifiés.",
       en: "Don Page showed it in 1993. In 2019, calculations using \"islands\" hidden behind the horizon recovered this fall in simplified models.",
     },
   },
@@ -358,7 +358,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "bridge",
     level: 3,
     question: {
-      fr: "Pourquoi ne peut-on pas traverser le pont d'Einstein-Rosen d'un trou noir éternel ?",
+      fr: "Pourquoi ne peut-on pas traverser le pont d'Einstein-Rosen d'un trou noir éternel ?",
       en: "Why can't you cross the Einstein-Rosen bridge of an eternal black hole?",
     },
     choices: [
@@ -404,7 +404,7 @@ export const QUIZ: QuizQuestion[] = [
     ],
     answer: 0,
     explanation: {
-      fr: "Le rayon croît comme la masse, donc la densité moyenne chute comme l'inverse de son carré : environ 0,4 kg/m³ pour 6,5 milliards de masses solaires, contre 1,2 pour l'air.",
+      fr: "Le rayon croît comme la masse, donc la densité moyenne chute comme l'inverse de son carré : environ 0,4 kg/m³ pour 6,5 milliards de masses solaires, contre 1,2 pour l'air.",
       en: "The radius grows with the mass, so the mean density falls as the inverse of its square: about 0.4 kg/m³ for 6.5 billion solar masses, against 1.2 for air.",
     },
   },
@@ -412,7 +412,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "seeds",
     level: 3,
     question: {
-      fr: "Pourquoi certains trous noirs vus par James Webb posent-ils problème ?",
+      fr: "Pourquoi certains trous noirs vus par James Webb posent-ils problème ?",
       en: "Why are some black holes seen by James Webb a problem?",
     },
     choices: [
@@ -430,7 +430,7 @@ export const QUIZ: QuizQuestion[] = [
     id: "exotic",
     level: 3,
     question: {
-      fr: "Que faut-il pour garder ouvert un trou de ver traversable ?",
+      fr: "Que faut-il pour garder ouvert un trou de ver traversable ?",
       en: "What does it take to keep a traversable wormhole open?",
     },
     choices: [

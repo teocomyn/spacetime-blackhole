@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
-import Still from "@/components/blackhole/Still";
 import Faq from "@/components/topic/Faq";
-import MediaBadge from "@/components/topic/MediaBadge";
+import PageHero from "@/components/topic/PageHero";
 import TopicHeader from "@/components/topic/TopicHeader";
 import PageCard from "@/components/ui/PageCard";
 import type { Locale } from "@/context/AppContext";
@@ -54,12 +53,23 @@ export default function TopicLayout({
   const page = PAGES[pageKey];
   const banner = WITHOUT_BANNER.includes(pageKey) ? undefined : PAGE_STILLS[pageKey];
   const bibliography = sources ? BIBLIOGRAPHY.filter((item) => sources.includes(item.id)) : [];
+  const lead = (
+    <>
+      <div className="mt-5 max-w-[56ch] font-sans text-[clamp(1rem,1.35vw,1.18rem)] leading-relaxed text-white/80">{intro}</div>
+      <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-white/60">
+        {readingMinutes && <span>{t.readingTime(readingMinutes)}</span>}
+        <span>
+          {t.updated} {formatDate(DATE_MODIFIED, locale)}
+        </span>
+      </p>
+    </>
+  );
   const jsonLd: object[] = [articleJsonLd(pageKey, locale), breadcrumbJsonLd(pageKey, locale)];
   if (faqs?.length) jsonLd.push(faqJsonLd(faqs));
 
   const footerGroup = (title: string, keys: readonly PageKey[]) => (
     <div>
-      <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted">{title}</p>
+      <p className="mb-3 text-sm font-semibold text-white">{title}</p>
       <ul className="space-y-2">
         {keys.map((key) => (
           <li key={key}>
@@ -81,18 +91,14 @@ export default function TopicLayout({
       <TopicHeader />
       <main id="main-content" className={`relative z-[2] px-4 pb-24 sm:px-6 ${banner ? "" : "pt-10"}`}>
         {banner && (
-          <div className="relative -mx-4 h-[clamp(190px,34vw,430px)] sm:-mx-6">
-            <Still
-              name={banner}
-              format="banner"
-              eager
-              className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_58%,transparent)]"
-            />
-            <MediaBadge kind="rendered" locale={locale} className="absolute bottom-[18%] right-4 sm:right-6" />
+          <div className="-mx-4 sm:-mx-6">
+            <PageHero pageKey={pageKey} title={page.title[locale]} kicker={kicker}>
+              {lead}
+            </PageHero>
           </div>
         )}
-        <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-3xl"}`}>
-          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-text-muted">
+        <div className={`mx-auto ${wide ? "max-w-5xl" : "max-w-[46rem]"}`}>
+          <nav aria-label="Breadcrumb" className={`text-sm text-text-muted ${banner ? "pb-6 pt-10" : "mb-8"}`}>
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <Link href={pagePath("home", locale)} className="hover:text-white">
@@ -106,21 +112,15 @@ export default function TopicLayout({
             </ol>
           </nav>
 
-          <header className="mb-12">
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-cyan/80">{kicker}</p>
-            <h1 className="font-sans text-[clamp(2rem,5vw,3.4rem)] font-light leading-[1.05] tracking-[-0.03em] text-white">
-              {page.title[locale]}
-            </h1>
-            <div className="mt-6 max-w-2xl font-sans text-[clamp(1rem,1.6vw,1.2rem)] leading-relaxed text-text-secondary">
-              {intro}
-            </div>
-            <p className="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-xs text-text-muted">
-              {readingMinutes && <span>{t.readingTime(readingMinutes)}</span>}
-              <span>
-                {t.updated} {formatDate(DATE_MODIFIED, locale)}
-              </span>
-            </p>
-          </header>
+          {!banner && (
+            <header className="mb-12">
+              <p className="text-sm font-semibold text-white/75">{kicker}</p>
+              <h1 className="mt-3 max-w-[22ch] text-balance font-sans text-[clamp(2.3rem,5.4vw,4.4rem)] font-light leading-[1] tracking-[-0.035em] text-white">
+                {page.title[locale]}
+              </h1>
+              {lead}
+            </header>
+          )}
 
           <div className="prose-space">{children}</div>
 
@@ -128,7 +128,7 @@ export default function TopicLayout({
 
           {(bibliography.length > 0 || externalSources?.length) && (
             <section aria-labelledby="sources-title" className="mt-20">
-              <h2 id="sources-title" className="mb-5 font-sans text-xl font-light text-white">
+              <h2 id="sources-title" className="mb-5 font-sans text-2xl font-light tracking-[-0.02em] text-white">
                 {t.sourcesTitle}
               </h2>
               <ul className="space-y-2 text-sm">
@@ -162,11 +162,11 @@ export default function TopicLayout({
           )}
 
           {related?.length ? (
-            <section aria-labelledby="related-title" className="mt-20">
-              <h2 id="related-title" className="mb-5 font-sans text-xl font-light text-white">
+            <section aria-labelledby="related-title" className={wide ? "mt-24" : "breakout !mb-0 !mt-24"}>
+              <h2 id="related-title" className="mb-6 font-sans text-[clamp(1.9rem,3.6vw,2.9rem)] font-light tracking-[-0.03em] text-white">
                 {t.relatedTitle}
               </h2>
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4">
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
                 {related.map((key) => (
                   <li key={key}>
                     <PageCard pageKey={key} locale={locale} />
@@ -184,7 +184,7 @@ export default function TopicLayout({
           {footerGroup(t.groupTools, TOOL_KEYS)}
           {footerGroup(t.groupReference, REFERENCE_KEYS)}
           <div className="text-sm text-text-secondary">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted">
+            <p className="mb-3 text-sm font-semibold text-white">
               {t.reportError}
             </p>
             <p className="leading-relaxed">{t.reportErrorHint}</p>

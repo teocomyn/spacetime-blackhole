@@ -244,7 +244,7 @@ export const translations: Record<Locale, Dictionary> = {
           aria: "Trou noir. Faites glisser pour tourner autour, ou utilisez les flèches du clavier.",
           question: "Et si on serre trop de matière au même endroit ?",
           desc: "Tassez assez de matière dans assez peu de place et l'espace se referme sur elle. La frontière s'appelle l'horizon : passé cette limite, même la lumière ne ressort plus. Deux fois plus de masse, horizon deux fois plus grand.",
-          note: "Image calculée : chaque pixel suit un rayon de lumière dévié, pour un trou noir sans rotation vu depuis 1 000 km. Faites glisser pour tourner autour.",
+          note: "Image calculée : chaque pixel suit un rayon de lumière dévié, pour un trou noir sans rotation vu depuis 1 000 km. Faites glisser pour tourner autour.",
         },
         wormhole: {
           label: "Relier deux régions",

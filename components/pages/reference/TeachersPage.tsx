@@ -21,14 +21,14 @@ function Activity({
   children: ReactNode;
 }) {
   return (
-    <section className="not-prose my-10 rounded-2xl border border-white/10 bg-bg-secondary/40 p-5 sm:p-6">
-      <h2 className="font-sans text-[clamp(1.3rem,2.4vw,1.7rem)] font-light text-white">{title}</h2>
-      <p className="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
-        <span className="rounded-full border border-accent-blue/30 px-2.5 py-1 text-accent-cyan">{level}</span>
-        <span className="rounded-full border border-white/10 px-2.5 py-1 text-text-secondary">{duration}</span>
+    <section className="prose-space !mt-24 border-t border-white/15 pt-8">
+      <h2 className="!mt-0">{title}</h2>
+      <p className="mt-5 flex flex-wrap gap-2 text-sm">
+        <span className="rounded-full border border-white/25 px-3.5 py-1.5 text-white">{level}</span>
+        <span className="rounded-full border border-white/25 px-3.5 py-1.5 text-white/75">{duration}</span>
       </p>
-      <p className="mt-4 text-sm leading-relaxed text-text-secondary">{goal}</p>
-      <div className="prose-space mt-2 text-[0.98rem]">{children}</div>
+      <p className="mt-5 text-lg leading-relaxed text-white/85">{goal}</p>
+      <div className="prose-space">{children}</div>
     </section>
   );
 }
@@ -46,11 +46,11 @@ function French() {
         title="1. Peser le trou noir de la Voie lactée avec Kepler"
         level="Terminale, spécialité physique-chimie"
         duration="1 h"
-        goal="Thème « Mouvement et interactions », partie « Mouvement dans un champ de gravitation » : appliquer la troisième loi de Kepler à l'étoile S2, qui tourne autour de Sgr A*."
+        goal="Thème « Mouvement et interactions », partie « Mouvement dans un champ de gravitation » : appliquer la troisième loi de Kepler à l'étoile S2, qui tourne autour de Sgr A*."
       >
         <p>
           L'étoile S2 boucle son orbite en environ 16,0 ans. Vu de la Terre, le demi-grand axe de son orbite mesure 0,125
-          seconde d'arc, et le centre galactique est à environ 8 280 parsecs.
+          seconde d'arc, et le centre galactique est à environ 8 280 parsecs.
         </p>
         <ol>
           <li>Convertir le demi-grand axe en unités astronomiques (à 1 parsec, 1 seconde d'arc correspond à 1 ua).</li>
@@ -70,7 +70,7 @@ function French() {
       </Activity>
 
       <Activity
-        title="2. Ordres de grandeur : comprimer la Terre en trou noir"
+        title="2. Ordres de grandeur : comprimer la Terre en trou noir"
         level="Seconde et première"
         duration="30 min"
         goal="Manipuler les puissances de dix et une formule littérale, puis vérifier avec le calculateur."
@@ -79,14 +79,14 @@ function French() {
           <li>Calculer r = 2GM/c² pour la Terre (M = 5,97 × 10²⁴ kg), puis pour le Soleil (M = 1,99 × 10³⁰ kg).</li>
           <li>Comparer chaque résultat à un objet du quotidien.</li>
           <li>
-            Que devient le rayon si la masse est multipliée par 10 ? Vérifier avec le{" "}
+            Que devient le rayon si la masse est multipliée par 10 ? Vérifier avec le{" "}
             <Link href={pagePath("calculator", "fr")}>calculateur</Link>.
           </li>
         </ol>
         <DeepDive title="Corrigé">
           <p>
-            Terre : r ≈ 8,9 mm, soit une bille de 1,8 cm de diamètre. Soleil : r ≈ 2,95 km. Le rayon est proportionnel à
-            la masse : il est lui aussi multiplié par 10.
+            Terre : r ≈ 8,9 mm, soit une bille de 1,8 cm de diamètre. Soleil : r ≈ 2,95 km. Le rayon est proportionnel à
+            la masse : il est lui aussi multiplié par 10.
           </p>
         </DeepDive>
       </Activity>
@@ -127,39 +127,39 @@ function French() {
         </p>
         <ol>
           <li>Décrire l'évolution de la hauteur et de l'intensité du son.</li>
-          <li>Le signal passe de 35 Hz à 150 Hz : calculer les périodes correspondantes.</li>
-          <li>Pourquoi la fréquence augmente-t-elle quand les deux trous noirs se rapprochent ?</li>
+          <li>Le signal passe de 35 Hz à 150 Hz : calculer les périodes correspondantes.</li>
+          <li>Pourquoi la fréquence augmente-t-elle quand les deux trous noirs se rapprochent ?</li>
         </ol>
         <DeepDive title="Corrigé">
           <p>
-            Le son devient plus aigu et plus fort. T = 1/f : environ 29 ms à 35 Hz et 6,7 ms à 150 Hz. Les trous noirs
+            Le son devient plus aigu et plus fort. T = 1/f : environ 29 ms à 35 Hz et 6,7 ms à 150 Hz. Les trous noirs
             tournent de plus en plus vite en se rapprochant (troisième loi de Kepler), et l'onde émise suit ce rythme.
           </p>
         </DeepDive>
       </Activity>
 
       <Activity
-        title="5. Débat : l'information peut-elle disparaître ?"
+        title="5. Débat : l'information peut-elle disparaître ?"
         level="Terminale (philosophie, enseignement scientifique) et supérieur"
         duration="1 h"
         goal="Construire une argumentation à partir d'un débat scientifique réel et ouvert."
       >
         <p>
           À partir de la page <Link href={pagePath("paradox", "fr")}>paradoxe de l'information</Link> et de sa courbe de
-          Page interactive, les élèves défendent l'une des positions historiques : Hawking en 1976, puis les partisans
+          Page interactive, les élèves défendent l'une des positions historiques : Hawking en 1976, puis les partisans
           de la conservation de l'information.
         </p>
-        <p>Pistes : qu'est-ce qu'une loi réversible ? Qu'est-ce qui permettrait de trancher ? Pourquoi Hawking a-t-il changé d'avis en 2004 ?</p>
+        <p>Pistes : qu'est-ce qu'une loi réversible ? Qu'est-ce qui permettrait de trancher ? Pourquoi Hawking a-t-il changé d'avis en 2004 ?</p>
       </Activity>
 
       <h2>Un trou noir 3D dans votre cours en ligne</h2>
       <p>
         La page <Link href={pagePath("creator", "fr")}>créer un trou noir</Link> fournit un code à coller dans un ENT, un
-        blog ou un Genially : le trou noir s'y affiche en 3D, avec vos réglages, sans publicité, sans inscription et sans
+        blog ou un Genially : le trou noir s'y affiche en 3D, avec vos réglages, sans publicité, sans inscription et sans
         traceur. Elle permet aussi de télécharger une image haute définition pour un diaporama.
       </p>
 
-      <h2>Et la relativité ?</h2>
+      <h2>Et la relativité ?</h2>
       <p>
         La relativité restreinte (dilatation des durées, temps propre) ne figure plus au programme de terminale depuis
         2020. La page <Link href={pagePath("fallingIn", "fr")}>tomber dans un trou noir</Link> peut servir d'ouverture
@@ -303,10 +303,10 @@ export default function TeachersPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="teachers"
       locale={locale}
-      kicker={fr ? "[ en classe ]" : "[ in the classroom ]"}
+      kicker={fr ? "En classe" : "In the classroom"}
       intro={
         fr
-          ? "Cinq activités clés en main, de la seconde au supérieur, avec leur corrigé : peser Sgr A* avec Kepler, lire l'image de M87*, écouter une fusion de trous noirs."
+          ? "Cinq activités clés en main, de la seconde au supérieur, avec leur corrigé : peser Sgr A* avec Kepler, lire l'image de M87*, écouter une fusion de trous noirs."
           : "Five ready-to-use activities, from secondary school to university, with answer keys: weigh Sgr A* with Kepler, read the M87* image, listen to a black hole merger."
       }
       externalSources={[OBSERVATION_SOURCES.gravity2022, OBSERVATION_SOURCES.eht2019, OBSERVATION_SOURCES.gw150914]}

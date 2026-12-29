@@ -2,7 +2,7 @@
 
 Updated: 2026-12-29
 Agent/tool: Claude Code
-Branch: main (feat/coherent-journey fusionnée en avance rapide le 2026-12-29)
+Branch: main (feat/inner-pages fusionnée en avance rapide le 2026-12-29)
 
 ## Completed
 
@@ -14,7 +14,11 @@ Branch: main (feat/coherent-journey fusionnée en avance rapide le 2026-12-29)
 
 - Accueil unifié (branche `feat/coherent-journey`) : section Émergence réécrite (chaleur, molécules, liens, tissu), Laboratoire à trois expériences sur le moteur maison, final Horizon où l'on jette son nom dans le trou noir, Inconnus en « ce qu'on sait / ce qui manque », frise avec une analogie « En clair » par découverte, cartes illustrées, épilogue sur le trou noir du début. three.js et hls.js supprimés (68 paquets).
 
+- Pages intérieures (branche `feat/inner-pages`) : ouverture plein écran en 3D pour les 8 sujets ; séquences « Un trou noir, pièce par pièce », « Un trou noir finit par fondre » et « Vous tombez » ; temps inversé (trou blanc) ; courbe de Page avec le trou noir qui fond ; horloge de Miller ; année cosmique ; schéma animé de LIGO ; comparateur, calculateur, quiz, créateur, glossaire, sources et enseignants redessinés ; blocs « En clair » dans les deux langues.
+
 ## Validation
+
+- Pages intérieures, build de production : types et lint OK, aucun débordement ni erreur en console sur les pages parcourues en 1440 × 860, 390 × 844, 844 × 390 et 768 × 1024 (FR, et 5 pages en EN), et en mouvement réduit (3 pages). Chiffres des séquences recalculés avec `lib/physics.ts`. Fréquence d'image : 30 images/s, soit le plafond du Mac en économie d'énergie (une page vide donne 31) ; à remesurer sur secteur. Non testé sur un vrai téléphone.
 
 - Accueil unifié, build de production : lint et types OK ; 40 adresses et 34 images en 200 ; aucune erreur en console ; vérifié en 1440 × 860, 820 × 1180, 390 × 844 et 844 × 390, en français et sur une partie des sections en anglais, avec mouvement réduit et sans carte graphique. 49 à 60 images/s en 1440 × 860 densité 2 (M3 Pro, machine très chargée). Non testé sur un vrai téléphone.
 

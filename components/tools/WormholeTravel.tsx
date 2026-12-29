@@ -7,6 +7,7 @@ import StillNotice from "@/components/blackhole/StillNotice";
 import { useApp } from "@/context/AppContext";
 import { useIntersectionActive } from "@/hooks/useIntersectionActive";
 import { useRayTracing } from "@/hooks/useRayTracing";
+import Range from "@/components/ui/Range";
 import { formatNumber } from "@/lib/physics";
 
 const WormholeScene = dynamic(() => import("@/components/blackhole/WormholeScene"), { ssr: false });
@@ -17,8 +18,8 @@ const TRAVEL_SECONDS = 9;
 
 const TEXT = {
   fr: {
-    title: "Traverser un trou de ver",
-    scene: "Trou de ver : une boule qui montre un autre ciel ; glissez pour tourner autour",
+    title: "Traversez-le.",
+    scene: "Trou de ver : une boule qui montre un autre ciel ; glissez pour tourner autour",
     slider: "Position",
     here: (v: string) => `${v} rayons de gorge avant l'entrée`,
     throat: "dans la gorge",
@@ -26,10 +27,10 @@ const TEXT = {
     go: "Traverser",
     back: "Revenir",
     look: "Regarder derrière",
-    note: "Rendu calculé pour le trou de ver d'Ellis, le plus simple des trous de ver traversables : une solution mathématique, pas un objet observé. Le ciel de l'autre côté est imaginaire.",
+    note: "Rendu calculé pour le trou de ver d'Ellis, le plus simple des trous de ver traversables : une solution mathématique, pas un objet observé. Le ciel de l'autre côté est imaginaire.",
   },
   en: {
-    title: "Crossing a wormhole",
+    title: "Go through it.",
     scene: "Wormhole: a ball showing another sky; drag to orbit around it",
     slider: "Position",
     here: (v: string) => `${v} throat radii before the entrance`,
@@ -76,11 +77,11 @@ export default function WormholeTravel() {
   const distance = formatNumber(Math.abs(position), locale, 2);
   const where = Math.abs(position) < 0.35 ? t.throat : position > 0 ? t.here(distance) : t.there(distance);
   const button =
-    "min-h-[44px] rounded-full px-5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan";
+    "pointer-events-auto min-h-[48px] rounded-full px-6 text-sm font-semibold transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan active:scale-95";
 
   return (
-    <figure className="not-prose relative left-1/2 my-12 w-[min(94vw,1000px)] -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 bg-bg-secondary/60">
-      <div ref={stage} className="relative aspect-[4/5] bg-black sm:aspect-[16/9]">
+    <figure className="not-prose relative left-1/2 my-16 w-screen -translate-x-1/2 bg-black">
+      <div ref={stage} className="relative h-[min(92vh,60rem)] min-h-[36rem]">
         {live ? (
           able && (
             <WormholeScene position={position} lookBack={lookBack} active={inView} animate={!reducedMotion} label={t.scene} onFail={() => setFailed(true)} />
@@ -88,48 +89,46 @@ export default function WormholeTravel() {
         ) : (
           <StillNotice name="whiteHoles" />
         )}
-        <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="pointer-events-none absolute bottom-3 left-3" />
-      </div>
-      <figcaption className="p-5 sm:p-6">
-        <p className="font-sans text-lg font-light text-white">{t.title}</p>
-        {live && (
-          <>
-            <div className="mt-4 flex flex-wrap gap-3">
-              <button type="button" onClick={() => go(position > 0 ? END : START)} className={`${button} bg-white font-semibold text-black hover:opacity-90`}>
-                {position > 0 ? t.go : t.back}
-              </button>
-              <button
-                type="button"
-                aria-pressed={lookBack}
-                onClick={() => setLookBack((v) => !v)}
-                className={`${button} border ${lookBack ? "border-accent-cyan/50 bg-accent-cyan/10 text-accent-cyan" : "border-white/15 text-text-secondary hover:text-white"}`}
-              >
-                {t.look}
-              </button>
-            </div>
-            <label className="mt-5 block text-sm text-text-secondary">
-              <span className="flex justify-between gap-4">
-                <span className="text-white">{t.slider}</span>
-                <span className="text-right text-xs tabular-nums">{where}</span>
-              </span>
-              <input
-                type="range"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#050610,transparent_14%),linear-gradient(to_top,#050610_2%,rgb(5_6_16/0.75)_24%,transparent_48%)]"
+        />
+        <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="pointer-events-none absolute left-4 top-4 sm:left-6" />
+        <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 pb-10 sm:px-6">
+          <p className="font-sans text-[clamp(2.8rem,min(7vw,13vh),6.4rem)] font-light leading-[0.95] tracking-[-0.045em] text-white">{t.title}</p>
+          {live && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <div className="flex flex-wrap gap-3">
+                <button type="button" onClick={() => go(position > 0 ? END : START)} className={`${button} bg-white text-black`}>
+                  {position > 0 ? t.go : t.back}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={lookBack}
+                  onClick={() => setLookBack((v) => !v)}
+                  className={`${button} border backdrop-blur-md ${lookBack ? "border-white bg-white/20 text-white" : "border-white/30 bg-black/40 text-white"}`}
+                >
+                  {t.look}
+                </button>
+              </div>
+              <Range
+                label={t.slider}
+                display={where}
+                value={START - position}
                 min={0}
                 max={START - END}
                 step={0.05}
-                value={START - position}
-                aria-valuetext={where}
-                onChange={(e) => {
+                onChange={(value) => {
                   cancelAnimationFrame(travel.current);
-                  setPosition(START - Number(e.target.value));
+                  setPosition(START - value);
                 }}
-                className="mt-1 h-8 w-full cursor-pointer accent-accent-cyan"
+                className="min-w-[16rem] flex-1"
               />
-            </label>
-          </>
-        )}
-        <p className="mt-4 text-xs leading-relaxed text-text-muted">{t.note}</p>
-      </figcaption>
+            </div>
+          )}
+          <p className="mt-5 max-w-[80ch] text-sm leading-relaxed text-white/70">{t.note}</p>
+        </figcaption>
+      </div>
     </figure>
   );
 }

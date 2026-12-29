@@ -26,24 +26,24 @@ export default function GlossaryPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="glossary"
       locale={locale}
-      kicker={fr ? "[ référence ]" : "[ reference ]"}
+      kicker={fr ? "Référence" : "Reference"}
       intro={
         fr
-          ? "Les mots des trous noirs et de la gravité quantique, définis en quelques lignes. Chaque terme a son ancre : vous pouvez lier directement une définition."
+          ? "Les mots des trous noirs et de la gravité quantique, définis en quelques lignes. Chaque terme a son ancre : vous pouvez lier directement une définition."
           : "The vocabulary of black holes and quantum gravity, defined in a few lines. Each term has its own anchor, so you can link straight to a definition."
       }
       related={["blackHoles", "hawking", "paradox", "sources"]}
     >
       <JsonLd data={termSet} />
-      <dl className="not-prose grid gap-4 sm:grid-cols-2">
+      <dl className="not-prose breakout !mt-8 border-t border-white/15">
         {GLOSSARY.map((item) => (
-          <div key={item.id} id={item.id} className="scroll-mt-24 rounded-xl border border-white/10 bg-bg-secondary/40 p-5">
-            <dt className="font-sans text-lg text-accent-cyan">
-              <a href={`#${item.id}`} className="hover:underline">
+          <div key={item.id} id={item.id} className="grid scroll-mt-24 gap-x-10 gap-y-3 border-b border-white/15 py-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <dt className="font-sans text-[clamp(1.5rem,2.8vw,2.3rem)] font-light leading-tight tracking-[-0.03em] text-white">
+              <a href={`#${item.id}`} className="decoration-white/40 decoration-1 underline-offset-8 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan">
                 {fr ? item.termFr : item.termEn}
               </a>
             </dt>
-            <dd className="mt-2 text-sm leading-relaxed text-text-secondary">{fr ? item.defFr : item.defEn}</dd>
+            <dd className="text-lg leading-relaxed text-text-secondary">{fr ? item.defFr : item.defEn}</dd>
           </div>
         ))}
       </dl>

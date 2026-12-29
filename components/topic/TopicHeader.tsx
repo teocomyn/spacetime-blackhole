@@ -21,7 +21,7 @@ export default function TopicHeader() {
 
   const group = (title: string, keys: readonly PageKey[]) => (
     <div>
-      <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted">{title}</p>
+      <p className="mb-2 px-3 text-sm font-semibold text-white">{title}</p>
       <ul className="space-y-0.5">
         {keys.map((key) => {
           const href = pagePath(key, locale);
@@ -32,7 +32,7 @@ export default function TopicHeader() {
                 href={href}
                 aria-current={current ? "page" : undefined}
                 className={`flex min-h-[40px] items-center rounded-lg px-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
-                  current ? "bg-accent-blue/15 text-accent-cyan" : "text-text-secondary hover:bg-white/5 hover:text-white"
+                  current ? "bg-white/10 text-white" : "text-text-secondary hover:bg-white/5 hover:text-white"
                 }`}
               >
                 {PAGES[key].navLabel[locale]}
@@ -45,7 +45,7 @@ export default function TopicHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-[120] border-b border-white/[0.06] bg-bg-primary/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-[120] border-b border-white/[0.06] bg-bg-primary/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
         <Link
           href={pagePath("home", locale)}
@@ -67,7 +67,7 @@ export default function TopicHeader() {
         <LanguageToggle className="relative" />
 
         <details ref={menuRef} className="relative">
-          <summary className="flex min-h-[36px] cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 text-[11px] font-semibold uppercase tracking-widest text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-[36px] cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 text-[13px] font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan [&::-webkit-details-marker]:hidden">
             {t.menu}
             <span aria-hidden="true">☰</span>
           </summary>

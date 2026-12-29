@@ -47,12 +47,12 @@ const TEXT = {
     alreadyGone: "s'évaporerait avant aujourd'hui",
     bits: "bits",
     gUnit: "g",
-    beforeHorizon: (d: string) => `à ${d} du centre, bien avant l'horizon : vous seriez détruit avant d'entrer.`,
-    afterHorizon: (d: string) => `seulement à ${d} du centre, à l'intérieur de l'horizon : vous le traverseriez intact.`,
+    beforeHorizon: (d: string) => `à ${d} du centre, bien avant l'horizon : vous seriez détruit avant d'entrer.`,
+    afterHorizon: (d: string) => `seulement à ${d} du centre, à l'intérieur de l'horizon : vous le traverseriez intact.`,
     water: (r: string) => `${r} fois la densité de l'eau`,
-    cmb: "plus froid que le fond diffus cosmologique (2,7 K) : il absorbe plus qu'il n'émet",
-    hotter: "plus chaud que le fond diffus cosmologique (2,7 K) : il s'évapore aujourd'hui",
-    approx: "Durée calculée en ne comptant que l'émission de photons ; inclure les autres particules raccourcit un peu la durée.",
+    cmb: "plus froid que le fond diffus cosmologique (2,7 K) : il absorbe plus qu'il n'émet",
+    hotter: "plus chaud que le fond diffus cosmologique (2,7 K) : il s'évapore aujourd'hui",
+    approx: "Durée calculée en ne comptant que l'émission de photons ; inclure les autres particules raccourcit un peu la durée.",
   },
   en: {
     presets: "Examples",
@@ -116,17 +116,17 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
   const preset = MASS_PRESETS.find((p) => p.id === presetId);
 
   const card = (label: string, value: string, detail?: string) => (
-    <div className="rounded-xl border border-white/10 bg-black/30 p-4">
-      <dt className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-muted">{label}</dt>
-      <dd className="mt-2 font-sans text-xl text-white">{value}</dd>
-      {detail && <dd className="mt-1 text-xs leading-relaxed text-text-secondary">{detail}</dd>}
+    <div className="border-t border-white/15 pt-5">
+      <dt className="text-sm text-text-muted">{label}</dt>
+      <dd className={`mt-2 font-sans font-light leading-none tracking-[-0.03em] text-white ${compact ? "text-3xl" : "text-[clamp(2rem,3.4vw,3.2rem)]"}`}>{value}</dd>
+      {detail && <dd className="mt-3 text-sm leading-relaxed text-text-secondary">{detail}</dd>}
     </div>
   );
 
   return (
-    <div className="not-prose my-10 rounded-2xl border border-white/10 bg-bg-secondary/50 p-4 sm:p-6">
+    <div className={`not-prose ${compact ? "my-12" : "breakout"}`}>
       <fieldset>
-        <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-text-muted">{t.presets}</legend>
+        <legend className="mb-3 text-base text-white">{t.presets}</legend>
         <div className="flex flex-wrap gap-2">
           {MASS_PRESETS.map((p) => (
             <button
@@ -146,10 +146,10 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
                   setRaw(p.mass.toExponential(2).replace("+", ""));
                 }
               }}
-              className={`min-h-[38px] rounded-full border px-3.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
+              className={`min-h-[44px] rounded-full border px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
                 presetId === p.id
-                  ? "border-accent-cyan/50 bg-accent-cyan/10 text-accent-cyan"
-                  : "border-white/10 text-text-secondary hover:text-white"
+                  ? "border-white bg-white text-black"
+                  : "border-white/20 text-white/75 hover:border-white/50 hover:text-white"
               }`}
             >
               {p.name[locale]}
@@ -160,7 +160,7 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
 
       <div className="mt-6 flex flex-wrap items-end gap-3">
         <div className="flex-1 min-w-[160px]">
-          <label htmlFor={inputId} className="mb-2 block text-xs text-text-secondary">
+          <label htmlFor={inputId} className="mb-2 block text-sm text-text-secondary">
             {t.custom}
           </label>
           <input
@@ -173,7 +173,7 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
             }}
             aria-invalid={parsed === null}
             aria-describedby={parsed === null ? `${inputId}-error` : undefined}
-            className="min-h-[44px] w-full rounded-lg border border-white/15 bg-black/40 px-3 font-sans text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="min-h-[60px] w-full border-b border-white/30 bg-transparent font-sans text-4xl font-light tracking-[-0.03em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
           />
         </div>
         <div>
@@ -187,7 +187,7 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
               setUnit(e.target.value as Unit);
               setPresetId(null);
             }}
-            className="min-h-[44px] rounded-lg border border-white/15 bg-black/40 px-3 font-sans text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="min-h-[60px] rounded-full border border-white/20 bg-bg-primary px-5 font-sans text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
           >
             {(Object.keys(UNIT_FACTOR) as Unit[]).map((u) => (
               <option key={u} value={u}>
@@ -198,14 +198,14 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
         </div>
       </div>
       {parsed === null && (
-        <p id={`${inputId}-error`} className="mt-2 text-xs text-accent-red">
+        <p id={`${inputId}-error`} className="mt-2 text-sm text-accent-red">
           {t.invalid}
         </p>
       )}
-      {preset && <p className="mt-3 text-sm text-text-secondary">{preset.note[locale]}</p>}
+      {preset && <p className="mt-4 text-base text-text-secondary">{preset.note[locale]}</p>}
 
       {results && mass && (
-        <dl className={`mt-6 grid gap-3 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`} aria-live="polite">
+        <dl className={`mt-12 grid gap-x-8 gap-y-10 ${compact ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3"}`} aria-live="polite">
           {card(
             t.radius,
             formatLength(results.rs, locale),
@@ -236,7 +236,7 @@ export default function BlackHoleCalculator({ compact = false }: { compact?: boo
           {!compact && card(t.density, `${formatNumber(meanDensity(mass), locale)} kg/m³`, t.water(formatNumber(meanDensity(mass) / 1000, locale)))}
         </dl>
       )}
-      <p className="mt-4 text-xs text-text-muted">{t.approx}</p>
+      <p className="mt-10 text-sm text-text-muted">{t.approx}</p>
     </div>
   );
 }

@@ -100,7 +100,7 @@ export const HOLE_PRESETS: HolePreset[] = [
     id: "sgr-a",
     name: { fr: "Sgr A*", en: "Sgr A*" },
     note: {
-      fr: "Masse mesurée : 4,3 millions de masses solaires. Sa rotation reste mal connue ; ici, une valeur compatible avec l'image de 2022, qui suggère aussi un disque vu plutôt de face.",
+      fr: "Masse mesurée : 4,3 millions de masses solaires. Sa rotation reste mal connue ; ici, une valeur compatible avec l'image de 2022, qui suggère aussi un disque vu plutôt de face.",
       en: "Measured mass: 4.3 million solar masses. Its spin is still poorly known; this value is compatible with the 2022 image, which also suggests a disk seen rather face-on.",
     },
     config: { mass: 4.3e6, spin: 0.9, view: 60, kelvin: 4200 },
@@ -136,7 +136,7 @@ export const HOLE_PRESETS: HolePreset[] = [
     id: "gaia",
     name: { fr: "Gaia BH1", en: "Gaia BH1" },
     note: {
-      fr: "Le plus proche connu : 9,6 masses solaires et aucun disque. On ne verrait que le ciel déformé autour d'un cercle noir.",
+      fr: "Le plus proche connu : 9,6 masses solaires et aucun disque. On ne verrait que le ciel déformé autour d'un cercle noir.",
       en: "The nearest known: 9.6 solar masses and no disk. You would only see the sky warped around a black circle.",
     },
     config: { mass: 9.62, spin: 0, view: 8, disk: false, distance: 40 },

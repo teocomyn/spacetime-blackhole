@@ -13,10 +13,10 @@ const PALETTE = {
   "accent-deep-text": "#6d93c4",
   "accent-red": "#ff3c3c",
   "accent-purple": "#b480ff",
-  "text-primary": "#e0f0ff",
-  "text-secondary": "#8ab8d8",
-  "text-muted": "#6a8aa6",
-  "text-dim": "#5a8aaa",
+  "text-primary": "#eef2f6",
+  "text-secondary": "#b7c1cc",
+  "text-muted": "#8c97a4",
+  "text-dim": "#7d8894",
 };
 
 const config: Config = {

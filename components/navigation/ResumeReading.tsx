@@ -43,7 +43,7 @@ export default function ResumeReading() {
         className="min-h-[36px] rounded-full px-4 font-sans text-xs text-white transition-colors hover:bg-accent-blue/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
       >
         {t.resumeLabel}
-        {locale === "fr" ? " : " : ": "}
+        {locale === "fr" ? " : " : ": "}
         <span className="text-accent-cyan">{locale === "fr" ? target.labelFr : target.labelEn}</span> →
       </button>
       <button

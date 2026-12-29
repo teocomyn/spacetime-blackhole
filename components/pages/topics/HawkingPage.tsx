@@ -3,26 +3,28 @@ import TopicLayout from "@/components/topic/TopicLayout";
 import DeepDive from "@/components/topic/DeepDive";
 import Eq from "@/components/topic/Eq";
 import BlackHoleCalculator from "@/components/tools/BlackHoleCalculator";
+import EvaporationSequence from "@/components/tools/EvaporationSequence";
+import Plain from "@/components/topic/Plain";
 import type { Locale } from "@/context/AppContext";
 import { pagePath } from "@/lib/routes";
 
 const FAQS = {
   fr: [
     {
-      q: "Le rayonnement de Hawking a-t-il été observé ?",
-      a: "Pas autour d'un vrai trou noir : pour un trou noir stellaire, il est des milliards de fois plus faible que le rayonnement fossile qui baigne l'Univers. Des expériences d'analogues en laboratoire (fluides, atomes ultrafroids) reproduisent le mécanisme, mais ce ne sont pas des trous noirs.",
+      q: "Le rayonnement de Hawking a-t-il été observé ?",
+      a: "Pas autour d'un vrai trou noir : pour un trou noir stellaire, il est des milliards de fois plus faible que le rayonnement fossile qui baigne l'Univers. Des expériences d'analogues en laboratoire (fluides, atomes ultrafroids) reproduisent le mécanisme, mais ce ne sont pas des trous noirs.",
     },
     {
-      q: "Un trou noir peut-il disparaître ?",
+      q: "Un trou noir peut-il disparaître ?",
       a: "En théorie oui, en s'évaporant. Mais un trou noir de la masse du Soleil mettrait environ 10⁶⁷ ans, bien plus que l'âge actuel de l'Univers (1,38 × 10¹⁰ ans). Aujourd'hui, les trous noirs connus grossissent plus qu'ils ne s'évaporent.",
     },
     {
-      q: "Pourquoi les petits trous noirs sont-ils plus chauds ?",
+      q: "Pourquoi les petits trous noirs sont-ils plus chauds ?",
       a: "La température de Hawking est inversement proportionnelle à la masse. Un trou noir de la masse d'un astéroïde serait à plus de 10¹¹ kelvins et s'évaporerait de plus en plus vite, jusqu'à une ultime bouffée d'énergie.",
     },
     {
-      q: "L'image des paires de particules est-elle juste ?",
-      a: "C'est une métaphore que Hawking utilisait lui-même pour vulgariser. Le calcul réel décrit un champ quantique dans un espace-temps courbe : le vide vu par un observateur lointain n'est pas le même que le vide près de l'horizon, et cette différence apparaît comme un rayonnement thermique.",
+      q: "L'image des paires de particules est-elle juste ?",
+      a: "C'est une métaphore que Hawking utilisait lui-même pour vulgariser. Le calcul réel décrit un champ quantique dans un espace-temps courbe : le vide vu par un observateur lointain n'est pas le même que le vide près de l'horizon, et cette différence apparaît comme un rayonnement thermique.",
     },
   ],
   en: [
@@ -48,19 +50,24 @@ const FAQS = {
 function French() {
   return (
     <>
-      <h2>1974 : un trou noir n'est pas tout à fait noir</h2>
+      <h2>1974 : un trou noir n'est pas tout à fait noir</h2>
       <p>
         Au début des années 1970, Jacob Bekenstein propose qu'un trou noir possède une entropie proportionnelle à l'aire
-        de son horizon. Stephen Hawking est d'abord sceptique : un objet qui a une entropie devrait avoir une
+        de son horizon. Stephen Hawking est d'abord sceptique : un objet qui a une entropie devrait avoir une
         température, donc rayonner, ce qu'un trou noir ne peut pas faire. En 1974, en ajoutant la mécanique quantique
         au calcul, il découvre qu'un trou noir rayonne bel et bien, exactement comme un corps chaud.
       </p>
+      <Plain locale="fr">
+        Un trou noir s'évapore comme une goutte d'eau, à une bizarrerie près : plus il rétrécit, plus il chauffe, et plus
+        il fond vite. Il finit donc en feu d'artifice.
+      </Plain>
+      <EvaporationSequence />
 
-      <h2>D'où vient ce rayonnement ?</h2>
+      <h2>D'où vient ce rayonnement ?</h2>
       <p>
-        En physique quantique, le vide n'est pas rien : il est parcouru de fluctuations. Près de l'horizon, la courbure
+        En physique quantique, le vide n'est pas rien : il est parcouru de fluctuations. Près de l'horizon, la courbure
         de l'espace-temps est telle que le vide vu par un observateur lointain ne coïncide plus avec le vide local.
-        Résultat : loin du trou noir, on reçoit un flux de particules au spectre parfaitement thermique. L'énergie
+        Résultat : loin du trou noir, on reçoit un flux de particules au spectre parfaitement thermique. L'énergie
         emportée est prélevée sur la masse du trou noir, qui diminue.
       </p>
 
@@ -70,7 +77,7 @@ function French() {
       </Eq>
       <p>
         Plus le trou noir est massif, plus il est froid. Un trou noir de la masse du Soleil est à environ 6 × 10⁻⁸
-        kelvin, bien plus froid que le rayonnement fossile de l'Univers à 2,7 K : il absorbe plus d'énergie qu'il n'en
+        kelvin, bien plus froid que le rayonnement fossile de l'Univers à 2,7 K : il absorbe plus d'énergie qu'il n'en
         émet. Seuls des trous noirs de moins de 60 % de la masse de la Lune environ seraient aujourd'hui plus
         chauds que leur environnement.
       </p>
@@ -78,8 +85,8 @@ function French() {
       <h2>L'évaporation</h2>
       <p>
         En perdant de la masse, le trou noir devient plus chaud, rayonne plus fort et perd sa masse encore plus vite. Sa
-        durée de vie croît comme le cube de sa masse : environ 10⁶⁷ ans pour une masse solaire. Des trous noirs
-        primordiaux d'environ 10¹¹ à 10¹² kg, s'ils existent, finiraient de s'évaporer à notre époque ; les télescopes
+        durée de vie croît comme le cube de sa masse : environ 10⁶⁷ ans pour une masse solaire. Des trous noirs
+        primordiaux d'environ 10¹¹ à 10¹² kg, s'ils existent, finiraient de s'évaporer à notre époque ; les télescopes
         à rayons gamma les cherchent, sans succès jusqu'ici.
       </p>
       <DeepDive title="La durée de vie, en formule">
@@ -87,19 +94,19 @@ function French() {
           t<sub>évap</sub> ≈ 5120 π G² M³ / (ħ c⁴)
         </Eq>
         <p>
-          Le facteur M³ explique les écarts vertigineux : diviser la masse par mille divise la durée de vie par un
+          Le facteur M³ explique les écarts vertigineux : diviser la masse par mille divise la durée de vie par un
           milliard. Inclure les autres particules émises raccourcit un peu la durée, sans changer les ordres de
           grandeur.
         </p>
       </DeepDive>
 
-      <h2>Essayez</h2>
+      <h2>Faites varier la masse</h2>
       <BlackHoleCalculator compact />
 
       <h2>Pourquoi c'est un problème</h2>
       <p>
         Un rayonnement thermique ne transporte aucune trace de ce qui est tombé dans le trou noir. Si le trou noir
-        s'évapore complètement, où est passée l'information ? Hawking pose la question en 1976 ; elle occupe la physique
+        s'évapore complètement, où est passée l'information ? Hawking pose la question en 1976 ; elle occupe la physique
         théorique depuis. C'est le <Link href={pagePath("paradox", "fr")}>paradoxe de l'information</Link>.
       </p>
     </>
@@ -116,6 +123,11 @@ function English() {
         radiate, which a black hole cannot do. In 1974, by adding quantum mechanics to the calculation, he found that a
         black hole does radiate, exactly like a hot body.
       </p>
+      <Plain locale="en">
+        A black hole evaporates like a drop of water, with one oddity: the smaller it gets, the hotter it gets, and the
+        faster it melts. So it ends in fireworks.
+      </Plain>
+      <EvaporationSequence />
 
       <h2>Where does the radiation come from?</h2>
       <p>
@@ -152,7 +164,7 @@ function English() {
         </p>
       </DeepDive>
 
-      <h2>Try it</h2>
+      <h2>Change the mass</h2>
       <BlackHoleCalculator compact />
 
       <h2>Why it is a problem</h2>
@@ -171,7 +183,7 @@ export default function HawkingPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="hawking"
       locale={locale}
-      kicker={fr ? "[ gravité quantique ]" : "[ quantum gravity ]"}
+      kicker={fr ? "Gravité quantique" : "Quantum gravity"}
       intro={
         fr
           ? "En 1974, Stephen Hawking montre qu'un trou noir émet un faible rayonnement et finit, très lentement, par s'évaporer. Une découverte qui relie pour la première fois gravité, mécanique quantique et thermodynamique."

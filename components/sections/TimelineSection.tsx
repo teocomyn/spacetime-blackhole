@@ -129,7 +129,7 @@ const TIMELINE = [
   {
     id: "page-curve-2019",
     year: "2019",
-    authorFr: "Penington ; Almheiri et al.",
+    authorFr: "Penington ; Almheiri et al.",
     authorEn: "Penington; Almheiri et al.",
     titleFr: "La courbe de Page retrouvée",
     titleEn: "The Page curve recovered",

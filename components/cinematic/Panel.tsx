@@ -5,7 +5,7 @@ export function Panel({ cue, side, children }: { cue: string; side: "left" | "ri
   return (
     <div
       data-cue={cue}
-      className={`invisible absolute inset-x-0 -bottom-10 flex bg-gradient-to-t from-black via-black/75 to-transparent px-6 pb-[144px] pt-24 wide:-inset-y-10 wide:items-center wide:from-black/90 wide:via-black/60 wide:py-0 wide:pb-16 ${
+      className={`invisible absolute inset-x-0 -bottom-10 flex bg-gradient-to-t from-black via-black/70 via-70% to-transparent px-6 pb-[var(--panel-bottom,144px)] pt-24 wide:-inset-y-10 wide:items-center wide:from-black/90 wide:via-black/60 wide:via-50% wide:py-0 wide:pb-16 ${
         side === "left" ? "wide:right-auto wide:w-[52%] wide:bg-gradient-to-r wide:pl-[max(6vw,5.5rem)] wide:pr-[8vw]" : "wide:left-auto wide:w-[56%] wide:bg-gradient-to-l wide:pl-[10vw] wide:pr-[4vw]"
       }`}
     >
@@ -20,7 +20,7 @@ export function PanelHeading({ label, detail, title, tone }: { label: string; de
       <p className={`text-sm font-semibold ${tone}`}>
         {label} {detail && <span className="font-normal text-white/60">{detail}</span>}
       </p>
-      <p className="mt-1 font-sans text-[clamp(2.8rem,min(7.6vw,14vh),7.4rem)] font-light leading-[0.92] tracking-[-0.045em]">{title}</p>
+      <p className="mt-1 text-balance font-sans text-[clamp(2.8rem,min(7.6vw,14vh),7.4rem)] font-light leading-[0.92] tracking-[-0.045em]">{title}</p>
     </>
   );
 }

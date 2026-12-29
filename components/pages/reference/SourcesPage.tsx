@@ -10,7 +10,7 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="sources"
       locale={locale}
-      kicker={fr ? "[ méthode ]" : "[ method ]"}
+      kicker={fr ? "Méthode" : "Method"}
       intro={
         fr
           ? "Ce site vulgarise, mais ne simplifie pas au point de déformer. Voici d'où viennent les chiffres, comment ils sont vérifiés et ce qui, à l'écran, est réel ou illustré."
@@ -42,24 +42,24 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
         <p className="flex flex-wrap items-center gap-3">
           <MediaBadge kind="real" locale={locale} />
           {fr
-            ? "Les images de M87* et de Sgr A* sont celles de l'Event Horizon Telescope, publiées par l'ESO sous licence CC BY 4.0 (crédit : EHT Collaboration), affichées sans modification."
+            ? "Les images de M87* et de Sgr A* sont celles de l'Event Horizon Telescope, publiées par l'ESO sous licence CC BY 4.0 (crédit : EHT Collaboration), affichées sans modification."
             : "The images of M87* and Sgr A* are the Event Horizon Telescope's, published by ESO under CC BY 4.0 (credit: EHT Collaboration), shown unmodified."}
         </p>
         <p className="flex flex-wrap items-center gap-3">
           <MediaBadge kind="artistic" locale={locale} />
           {fr
-            ? "Le tissu de l'espace, les molécules, le pont entre deux régions et l'horizon couvert de bits sont des illustrations animées : elles rendent une idée visible, sans être des images réelles ni des simulations exactes. Les trous noirs entourés d'un disque, eux, sont calculés rayon par rayon."
+            ? "Le tissu de l'espace, les molécules, le pont entre deux régions et l'horizon couvert de bits sont des illustrations animées : elles rendent une idée visible, sans être des images réelles ni des simulations exactes. Les trous noirs entourés d'un disque, eux, sont calculés rayon par rayon."
             : "The fabric of space, the molecules, the bridge between two regions and the horizon covered in bits are animated illustrations: they make an idea visible, without being real images or exact simulations. The black holes surrounded by a disc, however, are computed ray by ray."}
         </p>
         <p className="flex flex-wrap items-center gap-3">
           <MediaBadge kind="synthesized" locale={locale} />
           {fr
-            ? "Le « chirp » de GW150914 est calculé dans votre navigateur à partir d'un modèle simplifié. Les enregistrements officiels sont disponibles auprès du Gravitational Wave Open Science Center."
+            ? "Le « chirp » de GW150914 est calculé dans votre navigateur à partir d'un modèle simplifié. Les enregistrements officiels sont disponibles auprès du Gravitational Wave Open Science Center."
             : "The GW150914 chirp is computed in your browser from a simplified model. Official recordings are available from the Gravitational Wave Open Science Center."}
         </p>
         <p>
           {fr
-            ? "Les trous noirs en 3D suivent la trajectoire réelle des rayons lumineux, autour d'un trou noir sans rotation (Schwarzschild) ou en rotation (Kerr) ; les couleurs, le contraste et la texture du disque sont stylisés, et les jets sont une illustration. Pour deux trous noirs qui fusionnent, les déviations sont simplement additionnées, une approximation. Le trou de ver est celui d'Ellis, une solution mathématique. Le réseau de liens que l'on coupe dans le laboratoire est une métaphore pédagogique, pas un calcul physique."
+            ? "Les trous noirs en 3D suivent la trajectoire réelle des rayons lumineux, autour d'un trou noir sans rotation (Schwarzschild) ou en rotation (Kerr) ; les couleurs, le contraste et la texture du disque sont stylisés, et les jets sont une illustration. Pour deux trous noirs qui fusionnent, les déviations sont simplement additionnées, une approximation. Le trou de ver est celui d'Ellis, une solution mathématique. Le réseau de liens que l'on coupe dans le laboratoire est une métaphore pédagogique, pas un calcul physique."
             : "The 3D black holes follow the real paths of light rays, around a non-spinning (Schwarzschild) or spinning (Kerr) black hole; the disk's colours, contrast and texture are stylised, and the jets are an illustration. For two merging black holes, the deflections are simply added up, an approximation. The wormhole is the Ellis one, a mathematical solution. The network of links you cut in the lab is a teaching metaphor, not a physics calculation."}
         </p>
       </div>
@@ -72,33 +72,41 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
         <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer">
           {fr ? "ouvrez un ticket sur GitHub" : "open an issue on GitHub"}
         </a>
-        {fr ? " : chaque correction sera vérifiée et créditée sur cette page." : ": every correction will be checked and credited on this page."}
+        {fr ? " : chaque correction sera vérifiée et créditée sur cette page." : ": every correction will be checked and credited on this page."}
       </p>
 
       <h2>{fr ? "Articles fondateurs" : "Foundational papers"}</h2>
-      <ul className="not-prose space-y-3">
-        {BIBLIOGRAPHY.map((item) => (
-          <li key={item.id} className="rounded-xl border border-white/5 bg-bg-secondary/40 p-4">
+      <ul className="not-prose breakout border-t border-white/15">
+        {[...BIBLIOGRAPHY].sort((a, b) => Number(a.year) - Number(b.year)).map((item) => (
+          <li key={item.id} className="border-b border-white/15">
             <a
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+              className="group grid gap-x-8 gap-y-1 py-6 transition-colors hover:bg-white/[0.04] sm:grid-cols-[7rem_1fr] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
             >
-              <span className="text-accent-blue">{item.year}</span>
-              <span className="ml-3 text-xs uppercase tracking-wider text-text-muted">{item.authors}</span>
-              <span className="mt-1 block text-white group-hover:text-accent-cyan">{item.title}</span>
-              <span className="mt-1 block text-xs text-text-dim">{item.venue}</span>
+              <span className="font-sans text-3xl font-extralight tracking-[-0.04em] text-white/70">{item.year}</span>
+              <span>
+                <span className="block font-sans text-xl font-light leading-snug tracking-[-0.015em] text-white">{item.title}</span>
+                <span className="mt-1 block text-sm text-text-muted">
+                  {item.authors}, {item.venue}
+                </span>
+              </span>
             </a>
           </li>
         ))}
       </ul>
 
       <h2>{fr ? "Observations et données" : "Observations and data"}</h2>
-      <ul>
+      <ul className="not-prose breakout border-t border-white/15">
         {Object.values(OBSERVATION_SOURCES).map((item) => (
-          <li key={item.url}>
-            <a href={item.url} target="_blank" rel="noopener noreferrer">
+          <li key={item.url} className="border-b border-white/15">
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block py-4 text-base text-white/85 transition-colors hover:bg-white/[0.04] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            >
               {item.label}
             </a>
           </li>
@@ -108,8 +116,8 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
       <h2>{fr ? "Crédits techniques" : "Technical credits"}</h2>
       <p>
         {fr
-          ? "Police Inter (SIL Open Font License), rendu 3D avec three.js et React Three Fiber, animations avec Framer Motion et GSAP. Le code source est public sur GitHub."
-          : "Inter typeface (SIL Open Font License), 3D rendering with three.js and React Three Fiber, animations with Framer Motion and GSAP. The source code is public on GitHub."}
+          ? "Police Inter (SIL Open Font License), rendu 3D écrit pour ce site en WebGL2, sans bibliothèque 3D, quelques animations avec Framer Motion. Le code source est public sur GitHub."
+          : "Inter typeface (SIL Open Font License), 3D rendering written for this site in WebGL2, with no 3D library, and a few animations with Framer Motion. The source code is public on GitHub."}
       </p>
     </TopicLayout>
   );

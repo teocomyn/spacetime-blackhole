@@ -12,7 +12,7 @@ export const PAGES = {
   home: {
     path: { fr: "/", en: "/en" },
     title: {
-      fr: "L'espace n'existe pas : trous noirs et espace-temps émergent",
+      fr: "L'espace n'existe pas : trous noirs et espace-temps émergent",
       en: "Space does not exist: black holes and emergent spacetime",
     },
     navLabel: { fr: "Accueil", en: "Home" },
@@ -25,7 +25,7 @@ export const PAGES = {
   blackHoles: {
     path: { fr: "/trous-noirs", en: "/en/black-holes" },
     title: {
-      fr: "Qu'est-ce qu'un trou noir ? Formation, types et trous noirs observés",
+      fr: "Qu'est-ce qu'un trou noir ? Formation, types et trous noirs observés",
       en: "What is a black hole? Formation, types and observed black holes",
     },
     navLabel: { fr: "Les trous noirs", en: "Black holes" },
@@ -38,12 +38,12 @@ export const PAGES = {
   fallingIn: {
     path: { fr: "/tomber-dans-un-trou-noir", en: "/en/falling-into-a-black-hole" },
     title: {
-      fr: "Que se passe-t-il si on tombe dans un trou noir ?",
+      fr: "Que se passe-t-il si on tombe dans un trou noir ?",
       en: "What happens if you fall into a black hole?",
     },
     navLabel: { fr: "Tomber dedans", en: "Falling in" },
     description: {
-      fr: "Spaghettification, dilatation du temps, traversée de l'horizon : la chute dans un trou noir, étape par étape, avec un rendu de la lentille gravitationnelle.",
+      fr: "Spaghettification, dilatation du temps, traversée de l'horizon : la chute dans un trou noir, étape par étape, avec un rendu de la lentille gravitationnelle.",
       en: "Spaghettification, time dilation, crossing the horizon: falling into a black hole step by step, with a gravitational lensing render.",
     },
     kind: "topic",
@@ -51,7 +51,7 @@ export const PAGES = {
   hawking: {
     path: { fr: "/rayonnement-de-hawking", en: "/en/hawking-radiation" },
     title: {
-      fr: "Le rayonnement de Hawking : pourquoi les trous noirs s'évaporent",
+      fr: "Le rayonnement de Hawking : pourquoi les trous noirs s'évaporent",
       en: "Hawking radiation: why black holes evaporate",
     },
     navLabel: { fr: "Rayonnement de Hawking", en: "Hawking radiation" },
@@ -69,7 +69,7 @@ export const PAGES = {
     },
     navLabel: { fr: "Paradoxe de l'information", en: "Information paradox" },
     description: {
-      fr: "Un trou noir détruit-il l'information ? Le paradoxe de Hawking, la courbe de Page interactive et les « îlots » de 2019.",
+      fr: "Un trou noir détruit-il l'information ? Le paradoxe de Hawking, la courbe de Page interactive et les « îlots » de 2019.",
       en: "Do black holes destroy information? Hawking's paradox, an interactive Page curve and the 2019 \"islands\".",
     },
     kind: "topic",
@@ -77,7 +77,7 @@ export const PAGES = {
   waves: {
     path: { fr: "/ondes-gravitationnelles", en: "/en/gravitational-waves" },
     title: {
-      fr: "Ondes gravitationnelles : entendre deux trous noirs fusionner",
+      fr: "Ondes gravitationnelles : entendre deux trous noirs fusionner",
       en: "Gravitational waves: hearing two black holes merge",
     },
     navLabel: { fr: "Ondes gravitationnelles", en: "Gravitational waves" },
@@ -90,12 +90,12 @@ export const PAGES = {
   interstellar: {
     path: { fr: "/interstellar-vrai-ou-faux", en: "/en/interstellar-science" },
     title: {
-      fr: "Interstellar : le trou noir du film est-il réaliste ?",
+      fr: "Interstellar : le trou noir du film est-il réaliste ?",
       en: "Interstellar: is the film's black hole realistic?",
     },
     navLabel: { fr: "Interstellar, vrai ou faux", en: "Interstellar, fact or fiction" },
     description: {
-      fr: "Gargantua, l'heure qui vaut sept ans, le trou de ver : ce qui est exact dans Interstellar, ce qui a été arrangé, avec une comparaison d'images calculées.",
+      fr: "Gargantua, l'heure qui vaut sept ans, le trou de ver : ce qui est exact dans Interstellar, ce qui a été arrangé, avec une comparaison d'images calculées.",
       en: "Gargantua, the hour worth seven years, the wormhole: what Interstellar gets right, what was adjusted, with a comparison of computed images.",
     },
     kind: "topic",
@@ -103,7 +103,7 @@ export const PAGES = {
   whiteHoles: {
     path: { fr: "/trous-blancs-et-trous-de-ver", en: "/en/white-holes-and-wormholes" },
     title: {
-      fr: "Trous blancs et trous de ver : que dit vraiment la physique ?",
+      fr: "Trous blancs et trous de ver : que dit vraiment la physique ?",
       en: "White holes and wormholes: what does physics really say?",
     },
     navLabel: { fr: "Trous blancs et trous de ver", en: "White holes and wormholes" },
@@ -116,12 +116,12 @@ export const PAGES = {
   webb: {
     path: { fr: "/james-webb-trous-noirs", en: "/en/james-webb-black-holes" },
     title: {
-      fr: "James Webb et les trous noirs : des géants trop précoces",
+      fr: "James Webb et les trous noirs : des géants trop précoces",
       en: "James Webb and black holes: giants that came too soon",
     },
     navLabel: { fr: "Découvertes de James Webb", en: "James Webb discoveries" },
     description: {
-      fr: "Petits points rouges, étoiles à trou noir, géants nés trop tôt : ce que James Webb a découvert sur les premiers trous noirs, et ce qui reste débattu.",
+      fr: "Petits points rouges, étoiles à trou noir, géants nés trop tôt : ce que James Webb a découvert sur les premiers trous noirs, et ce qui reste débattu.",
       en: "Little red dots, black hole stars, giants born too early: what James Webb found about the first black holes, and what is still debated.",
     },
     kind: "topic",
@@ -129,7 +129,7 @@ export const PAGES = {
   creator: {
     path: { fr: "/creer-un-trou-noir", en: "/en/build-a-black-hole" },
     title: {
-      fr: "Créez votre trou noir : simulateur 3D en temps réel",
+      fr: "Créez votre trou noir : simulateur 3D en temps réel",
       en: "Build your own black hole: a real-time 3D simulator",
     },
     navLabel: { fr: "Créer un trou noir", en: "Build a black hole" },
@@ -142,7 +142,7 @@ export const PAGES = {
   calculator: {
     path: { fr: "/calculateur", en: "/en/calculator" },
     title: {
-      fr: "Calculateur de trou noir : rayon de Schwarzschild, température de Hawking",
+      fr: "Calculateur de trou noir : rayon de Schwarzschild, température de Hawking",
       en: "Black hole calculator: Schwarzschild radius, Hawking temperature",
     },
     navLabel: { fr: "Calculateur", en: "Calculator" },
@@ -168,7 +168,7 @@ export const PAGES = {
   quiz: {
     path: { fr: "/quiz", en: "/en/quiz" },
     title: {
-      fr: "Quiz trous noirs : testez vos connaissances",
+      fr: "Quiz trous noirs : testez vos connaissances",
       en: "Black hole quiz: test your knowledge",
     },
     navLabel: { fr: "Quiz", en: "Quiz" },
@@ -186,7 +186,7 @@ export const PAGES = {
     },
     navLabel: { fr: "Glossaire", en: "Glossary" },
     description: {
-      fr: "Horizon, singularité, sphère de photons, courbe de Page, ER = EPR : les termes clés définis simplement.",
+      fr: "Horizon, singularité, sphère de photons, courbe de Page, ER = EPR : les termes clés définis simplement.",
       en: "Event horizon, singularity, photon sphere, Page curve, ER = EPR: key terms defined simply.",
     },
     kind: "reference",
@@ -194,7 +194,7 @@ export const PAGES = {
   sources: {
     path: { fr: "/sources", en: "/en/sources" },
     title: {
-      fr: "Sources et méthode : articles scientifiques et crédits",
+      fr: "Sources et méthode : articles scientifiques et crédits",
       en: "Sources and method: scientific papers and credits",
     },
     navLabel: { fr: "Sources", en: "Sources" },
@@ -207,12 +207,12 @@ export const PAGES = {
   teachers: {
     path: { fr: "/enseignants", en: "/en/teachers" },
     title: {
-      fr: "Trous noirs en classe : ressources pour les enseignants",
+      fr: "Trous noirs en classe : ressources pour les enseignants",
       en: "Black holes in the classroom: resources for teachers",
     },
     navLabel: { fr: "Enseignants", en: "Teachers" },
     description: {
-      fr: "Activités prêtes à l'emploi autour des trous noirs : ordres de grandeur, dilatation des durées, lecture d'une image EHT.",
+      fr: "Activités prêtes à l'emploi autour des trous noirs : ordres de grandeur, dilatation des durées, lecture d'une image EHT.",
       en: "Ready-to-use activities about black holes: orders of magnitude, time dilation, reading an EHT image.",
     },
     kind: "reference",

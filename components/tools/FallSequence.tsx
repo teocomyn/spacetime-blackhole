@@ -1,204 +1,268 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useApp } from "@/context/AppContext";
-import { useIntersectionActive } from "@/hooks/useIntersectionActive";
-import { useRayTracing } from "@/hooks/useRayTracing";
-import Still from "@/components/blackhole/Still";
-import { SOLAR_MASS, formatDuration, formatLength, formatNumber, maxProperTimeToSingularity, schwarzschildRadius, tidalAccelerationAtHorizon, tidalRadius } from "@/lib/physics";
+import { useCallback, useState } from "react";
+import { Panel, PanelHeading, PanelNote, PanelText } from "@/components/cinematic/Panel";
+import Sequence, { Dashboard, Statement, dashboardWriter } from "@/components/cinematic/Sequence";
+import { useApp, type Locale } from "@/context/AppContext";
+import { clamp, type StageFrame } from "@/hooks/useScrollStage";
+import { distanceAt } from "@/lib/fallTimeline";
+import { G, SOLAR_MASS, formatDuration, formatLength, formatNumber, maxProperTimeToSingularity, schwarzschildRadius, tidalAccelerationAtHorizon, tidalRadius } from "@/lib/physics";
 
 const FallScene = dynamic(() => import("@/components/blackhole/FallScene"), { ssr: false });
 
 type Kind = "stellar" | "supermassive";
+const KINDS = ["supermassive", "stellar"] as const;
 const MASSES: Record<Kind, number> = { stellar: 10 * SOLAR_MASS, supermassive: 4.3e6 * SOLAR_MASS };
+const BODY = 2;
+const EARTH_GRAVITY = 9.81;
 
-function numbers(kind: Kind, locale: "fr" | "en") {
-  const m = MASSES[kind];
-  const rs = schwarzschildRadius(m);
-  const spaghetti = tidalRadius(m, 2, 1000);
+const CUES = {
+  opening: [-0.1, 0, 0.06, 0.1],
+  far: [0.13, 0.17, 0.24, 0.27],
+  tide: [0.31, 0.35, 0.45, 0.49],
+  freeze: [0.54, 0.58, 0.66, 0.69],
+  horizon: [0.73, 0.77, 0.84, 0.87],
+  dashboard: [0.1, 0.14, 0.85, 0.88],
+  dark: [0.87, 0.92, 2, 3],
+  centre: [0.91, 0.95, 2, 3],
+} as const;
+
+function numbers(kind: Kind, locale: Locale) {
+  const mass = MASSES[kind];
+  const horizon = schwarzschildRadius(mass);
+  const spaghetti = tidalRadius(mass, BODY, 1000);
   return {
-    rs: formatLength(rs, locale),
+    horizon: formatLength(horizon, locale),
     spaghetti: formatLength(spaghetti, locale),
-    spaghettiRatio: formatNumber(spaghetti / rs, locale, 2),
-    tideAtHorizon: formatNumber(tidalAccelerationAtHorizon(m, 2) / 9.81, locale, 2),
-    tau: formatDuration(maxProperTimeToSingularity(m), locale),
-    outside: spaghetti > rs,
+    ratio: formatNumber(spaghetti / horizon, locale, 2),
+    tide: formatNumber(tidalAccelerationAtHorizon(mass, BODY) / EARTH_GRAVITY, locale, 2),
+    inside: formatDuration(maxProperTimeToSingularity(mass), locale),
   };
 }
 
+type Numbers = ReturnType<typeof numbers>;
+
 const TEXT = {
   fr: {
-    toggle: "Type de trou noir",
-    stellar: "Stellaire (10 masses solaires)",
-    supermassive: "Supermassif (Sgr A*)",
-    beats: (n: ReturnType<typeof numbers>) => [
-      {
-        title: "À 30 fois le rayon de l'horizon",
-        body: `L'horizon ne mesure que ${n.rs} de rayon, mais il déforme déjà tout le ciel. La lumière du disque situé derrière le trou noir passe au-dessus et en dessous de lui : c'est la lentille gravitationnelle, calculée ici rayon par rayon.`,
+    toggle: "Dans quel trou noir tomber ?",
+    stellar: { name: "Un petit", detail: "10 Soleils" },
+    supermassive: { name: "Un géant", detail: "Sgr A*" },
+    read: { distance: "Distance du centre", tide: "Écart de force, tête-pieds", time: "Une heure ici, vue de loin" },
+    opening: "Vous tombez.",
+    openingSub: "Choisissez votre trou noir, puis descendez.",
+    far: {
+      label: "Encore loin",
+      title: "Le ciel se tord.",
+      text: (n: Numbers) => `L'horizon ne mesure que ${n.horizon} de rayon, mais il déforme déjà tout le décor. Vous voyez l'arrière du disque par-dessus le trou noir : sa lumière en a fait le tour.`,
+    },
+    tide: {
+      stellar: {
+        title: "Étiré en spaghetti.",
+        text: (n: Numbers) => `Vos pieds, plus proches, tombent plus vite que votre tête. Dès ${n.spaghetti} du centre, soit ${n.ratio} fois le rayon de l'horizon, l'écart dépasse 100 fois votre poids. Votre voyage s'est arrêté bien avant cette image.`,
       },
-      {
-        title: "Les forces de marée",
-        body: n.outside
-          ? `Vos pieds sont plus attirés que votre tête. Dès ${n.spaghetti} du centre, soit ${n.spaghettiRatio} fois le rayon de l'horizon, l'écart dépasse 100 g : vous êtes étiré en spaghetti bien avant d'atteindre l'horizon.`
-          : `Pour un trou noir aussi massif, la marée reste douce : à l'horizon, l'écart entre votre tête et vos pieds n'est que de ${n.tideAtHorizon} g. Vous ne sentez rien de particulier.`,
+      supermassive: {
+        title: "Rien de spécial.",
+        text: (n: Numbers) => `L'horizon d'un géant est si loin du centre que vos pieds et votre tête sont attirés presque pareil. Même à l'horizon, l'écart n'est que de ${n.tide} g : vous ne sentez rien.`,
       },
-      {
-        title: "Vu de loin, vous vous figez",
-        body: "Un ami resté à distance vous voit ralentir, rougir puis vous figer au bord de l'horizon, de plus en plus pâle. La dilatation du temps devient infinie à l'horizon : il ne vous voit jamais le franchir.",
-      },
-      {
-        title: "Le passage de l'horizon",
-        body: "Pour vous, le franchissement prend un temps fini et rien ne le signale localement. Le ciel se concentre en un disque lumineux de plus en plus petit, puis la dernière lumière de l'Univers extérieur s'efface.",
-      },
-      {
-        title: "Vers la singularité",
-        body: `À l'intérieur, toutes les directions du futur mènent au centre. La singularité n'est plus un lieu devant vous mais un instant de votre avenir, atteint au plus ${n.tau} après l'horizon.`,
-      },
-    ],
-    note: "Rendu calculé pour un observateur immobile à chaque distance. Un observateur en chute libre verrait le ciel un peu moins comprimé (aberration de la lumière). Les durées et distances sont calculées pour un trou noir de Schwarzschild, sans rotation.",
+      label: "Les marées",
+      note: "Silhouette illustrative, étirement réduit pour tenir à l'écran.",
+    },
+    freeze: {
+      label: "Vu de loin",
+      title: "Vous vous figez.",
+      text: () => "Un ami resté à distance voit votre montre ralentir, votre image rougir, puis s'arrêter au bord. Il ne vous verra jamais entrer. Pour vous, la montre bat normalement.",
+    },
+    horizon: {
+      label: "L'horizon",
+      title: "Aucun choc.",
+      text: () => "Ni bruit, ni mur, ni panneau : vous passez sans le savoir. Tout le ciel se resserre en un rond de lumière, juste derrière vous.",
+      note: "Image calculée pour un observateur qui reste immobile à chaque distance. En chute libre, le ciel paraîtrait un peu moins resserré.",
+    },
+    centre: (n: Numbers) => `Il vous reste au plus ${n.inside}.`,
+    centreSub: "À l'intérieur, le centre n'est plus un endroit devant vous. C'est un moment de votre avenir, comme demain matin : aucune fusée ne permet de l'éviter.",
   },
   en: {
-    toggle: "Black hole type",
-    stellar: "Stellar (10 solar masses)",
-    supermassive: "Supermassive (Sgr A*)",
-    beats: (n: ReturnType<typeof numbers>) => [
-      {
-        title: "At 30 times the horizon radius",
-        body: `The horizon is only ${n.rs} in radius, yet it already warps the whole sky. Light from the disk behind the black hole passes above and below it: gravitational lensing, computed here ray by ray.`,
+    toggle: "Which black hole do you fall into?",
+    stellar: { name: "A small one", detail: "10 Suns" },
+    supermassive: { name: "A giant", detail: "Sgr A*" },
+    read: { distance: "Distance from the centre", tide: "Head-to-feet difference in pull", time: "One hour here, seen from afar" },
+    opening: "You are falling.",
+    openingSub: "Choose your black hole, then scroll down.",
+    far: {
+      label: "Still far away",
+      title: "The sky bends.",
+      text: (n: Numbers) => `The horizon is only ${n.horizon} in radius, yet it already warps the whole scene. You can see the back of the disk above the black hole: its light has gone around it.`,
+    },
+    tide: {
+      stellar: {
+        title: "Stretched like spaghetti.",
+        text: (n: Numbers) => `Your feet, being closer, fall faster than your head. From ${n.spaghetti} out, ${n.ratio} times the horizon radius, the difference exceeds 100 times your weight. Your journey ended long before this picture.`,
       },
-      {
-        title: "Tidal forces",
-        body: n.outside
-          ? `Your feet are pulled harder than your head. From ${n.spaghetti} from the centre, ${n.spaghettiRatio} times the horizon radius, the difference exceeds 100 g: you are stretched into spaghetti long before reaching the horizon.`
-          : `For such a massive black hole the tide stays gentle: at the horizon, the difference between your head and feet is only ${n.tideAtHorizon} g. You feel nothing special.`,
+      supermassive: {
+        title: "Nothing special.",
+        text: (n: Numbers) => `A giant's horizon is so far from its centre that your feet and your head are pulled almost equally. Even at the horizon, the difference is only ${n.tide} g: you feel nothing.`,
       },
-      {
-        title: "Seen from afar, you freeze",
-        body: "A friend watching from a distance sees you slow down, redden, then freeze at the edge of the horizon, fading away. Time dilation becomes infinite at the horizon: they never see you cross it.",
-      },
-      {
-        title: "Crossing the horizon",
-        body: "For you, crossing takes a finite time and nothing marks it locally. The sky shrinks into a smaller and smaller bright disk, then the last light from the outside Universe fades.",
-      },
-      {
-        title: "Towards the singularity",
-        body: `Inside, every future direction leads to the centre. The singularity is no longer a place ahead of you but a moment in your future, reached at most ${n.tau} after the horizon.`,
-      },
-    ],
-    note: "Rendered for an observer hovering at each distance. A freely falling observer would see the sky slightly less compressed (aberration of light). Durations and distances are for a non-rotating Schwarzschild black hole.",
+      label: "The tides",
+      note: "Illustrative figure, stretched less than in reality to fit the screen.",
+    },
+    freeze: {
+      label: "Seen from afar",
+      title: "You freeze.",
+      text: () => "A friend watching from a distance sees your watch slow down, your image redden, then stop at the edge. They will never see you go in. For you, the watch ticks normally.",
+    },
+    horizon: {
+      label: "The horizon",
+      title: "No bump.",
+      text: () => "No sound, no wall, no sign: you go through without knowing. The whole sky shrinks into a disc of light, right behind you.",
+      note: "Picture computed for an observer hovering at each distance. In free fall, the sky would look slightly less squeezed.",
+    },
+    centre: (n: Numbers) => `You have at most ${n.inside} left.`,
+    centreSub: "Inside, the centre is no longer a place ahead of you. It is a moment in your future, like tomorrow morning: no rocket can avoid it.",
   },
 } as const;
 
-const BEAT_RANGES: [number, number, number, number][] = [
-  [0, 0.02, 0.14, 0.2],
-  [0.2, 0.25, 0.34, 0.39],
-  [0.39, 0.44, 0.54, 0.6],
-  [0.6, 0.65, 0.84, 0.89],
-  [0.9, 0.93, 0.99, 1.01],
-];
-
-// De 30 à 2 rayons d'horizon, puis une approche finale étirée jusqu'à 1,02 :
-// c'est là que le ciel visible se contracte en un disque lumineux.
-function distanceAt(p: number) {
-  if (p < 0.6) return 30 * Math.pow(2 / 30, p / 0.6);
-  return 2 * Math.pow(1.02 / 2, Math.min((p - 0.6) / 0.3, 1));
+/** « 1 h 07 min », ou « 1 jour 3 h » : durée courte, lisible d'un coup d'œil. */
+function clockTime(hours: number, locale: Locale) {
+  const minutes = Math.round(hours * 60);
+  const space = "\u00a0";
+  const h = Math.floor(minutes / 60);
+  const m = String(minutes % 60).padStart(2, "0");
+  return locale === "fr" ? `${h}${space}h${space}${m}${space}min` : `${h}${space}h${space}${m}${space}min`;
 }
 
-function Beat({ progress, range, title, body }: { progress: ReturnType<typeof useScroll>["scrollYProgress"]; range: [number, number, number, number]; title: string; body: string }) {
-  const opacity = useTransform(progress, range, [0, 1, 1, 0]);
-  const y = useTransform(progress, [range[0], range[1]], [24, 0]);
-  // Le centrage vit sur un conteneur fixe : la transformation animée de Framer écraserait un translate CSS.
+function Silhouette({ stellar, head, feet }: { stellar: boolean; head: string; feet: string }) {
+  const arrow = (y: number, length: number) => <path d={`M78 ${y}v${length}m-5 -6l5 6l5 -6`} fill="none" stroke="#ffb347" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />;
   return (
-    <div className="pointer-events-none absolute inset-x-4 bottom-[12vh] flex justify-center">
-      <motion.div
-        style={{ opacity, y }}
-        className="w-full max-w-xl rounded-2xl border border-white/10 bg-black/60 p-6 backdrop-blur-md"
-      >
-        <h3 className="font-sans text-xl font-light text-white">{title}</h3>
-        <p className="mt-3 text-sm leading-relaxed text-text-secondary">{body}</p>
-      </motion.div>
+    <div
+      data-cue="tide"
+      data-steady=""
+      aria-hidden="true"
+      className="invisible absolute left-1/2 top-[8.5rem] -translate-x-1/2 wide:left-[26%] wide:top-1/2 wide:-translate-y-1/2"
+    >
+      <svg viewBox="0 0 130 170" className="h-[clamp(120px,24vh,230px)] w-auto overflow-visible" role="presentation">
+        <g data-body style={{ transformOrigin: "40px 85px", transition: "transform 0.35s ease-out" }} fill="none" stroke="#fff" strokeLinecap="round">
+          <circle cx="40" cy="16" r="11" fill="#fff" stroke="none" />
+          <path d="M40 42v36" strokeWidth="20" />
+          <path d="M28 40l-9 40M52 40l9 40" strokeWidth="7" />
+          <path d="M35 86l-3 64M45 86l3 64" strokeWidth="9" />
+        </g>
+        {arrow(10, stellar ? 14 : 26)}
+        {arrow(112, stellar ? 46 : 26)}
+        <text x="90" y="24" fontSize="11" fill="#fff" fillOpacity="0.8">
+          {head}
+        </text>
+        <text x="90" y="138" fontSize="11" fill="#fff" fillOpacity="0.8">
+          {feet}
+        </text>
+      </svg>
     </div>
   );
 }
 
 export default function FallSequence() {
-  const { locale, reducedMotion, reducedEffects } = useApp();
+  const { locale } = useApp();
   const t = TEXT[locale];
   const [kind, setKind] = useState<Kind>("supermassive");
-  const able = useRayTracing();
-  const [failed, setFailed] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useIntersectionActive(ref, 0);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const distance = useTransform(scrollYProgress, distanceAt);
-  const blackout = useTransform(scrollYProgress, [0.89, 0.94], [0, 1]);
-  const beats = t.beats(numbers(kind, locale));
+  const n = numbers(kind, locale);
+  const tide = t.tide[kind];
 
-  const toggle = (
-    <div role="radiogroup" aria-label={t.toggle} className="flex flex-wrap gap-2">
-      {(["supermassive", "stellar"] as const).map((k) => (
-        <button
-          key={k}
-          type="button"
-          role="radio"
-          aria-checked={kind === k}
-          onClick={() => setKind(k)}
-          className={`min-h-[40px] rounded-full border px-4 text-xs backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
-            kind === k ? "border-accent-cyan/50 bg-accent-cyan/15 text-accent-cyan" : "border-white/15 bg-black/40 text-text-secondary hover:text-white"
-          }`}
-        >
-          {k === "stellar" ? t.stellar : t.supermassive}
-        </button>
-      ))}
-    </div>
+  const prepare = useCallback(
+    (stage: HTMLElement) => {
+      const write = dashboardWriter(stage);
+      const body = stage.querySelector<SVGGElement>("[data-body]");
+      const mass = MASSES[kind];
+      const horizon = schwarzschildRadius(mass);
+      return ({ p }: StageFrame) => {
+        const r = distanceAt(p) * horizon;
+        const pull = (2 * G * mass * BODY) / r ** 3 / EARTH_GRAVITY;
+        write({
+          distance: formatLength(r, locale),
+          tide: `${formatNumber(pull, locale, 2)} g`,
+          time: clockTime(1 / Math.sqrt(1 - horizon / r), locale),
+        });
+        const stretch = kind === "stellar" ? 1.15 + 0.5 * clamp((p - 0.33) / 0.12) : 1;
+        if (body) body.style.transform = `scale(${(1 / stretch ** 1.6).toFixed(3)}, ${stretch.toFixed(3)})`;
+      };
+    },
+    [kind, locale]
   );
 
-  if (reducedEffects) {
-    return (
-      <div className="not-prose my-10 space-y-6">
-        {toggle}
-        <ol className="space-y-4">
-          {beats.map((beat) => (
-            <li key={beat.title} className="rounded-2xl border border-white/10 bg-bg-secondary/50 p-5">
-              <h3 className="font-sans text-lg text-white">{beat.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{beat.body}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="text-xs text-text-muted">{t.note}</p>
-      </div>
-    );
-  }
+  const blocks = [
+    { title: t.far.title, text: t.far.text(n) },
+    ...KINDS.map((k) => ({ title: `${t[k].name} (${t[k].detail})${locale === "fr" ? " : " : ": "}${t.tide[k].title}`, text: t.tide[k].text(numbers(k, locale)) })),
+    { title: t.freeze.title, text: t.freeze.text() },
+    { title: t.horizon.title, text: `${t.horizon.text()} ${t.horizon.note}` },
+    { title: t.centre(n), text: t.centreSub },
+  ];
 
   return (
-    <div ref={ref} className="not-prose relative left-1/2 my-12 h-[520vh] w-screen -translate-x-1/2">
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <div className="absolute inset-0">
-          {able && !failed ? (
-            <FallScene distance={distance} active={inView} animate={!reducedMotion} onFail={() => setFailed(true)} />
-          ) : (
-            <Still name="chute" />
-          )}
-        </div>
-        <motion.div style={{ opacity: blackout }} className="pointer-events-none absolute inset-0 bg-black" />
-        <div className="absolute left-4 right-4 top-20 flex justify-center">{toggle}</div>
-        <div aria-hidden="true">
-          {beats.map((beat, i) => (
-            <Beat key={beat.title} progress={scrollYProgress} range={BEAT_RANGES[i]} title={beat.title} body={beat.body} />
+    <Sequence
+      screens={6.5}
+      cues={CUES}
+      Scene={FallScene}
+      still="chute"
+      kind="computed"
+      footer="10.5rem"
+      prepare={prepare}
+      text={
+        <dl className="grid gap-8 sm:grid-cols-2">
+          {blocks.map((block) => (
+            <div key={block.title}>
+              <dt className="font-sans text-2xl font-light text-white">{block.title}</dt>
+              <dd className="mt-2 leading-relaxed text-text-secondary">{block.text}</dd>
+            </div>
           ))}
-        </div>
-        <p className="absolute inset-x-0 bottom-0 bg-black/70 px-4 py-2 text-center text-[11px] leading-snug text-white/75">{t.note}</p>
-      </div>
-      <ol className="sr-only">
-        {beats.map((beat) => (
-          <li key={beat.title}>
-            <h3>{beat.title}</h3>
-            <p>{beat.body}</p>
-          </li>
+        </dl>
+      }
+    >
+      <Statement cue="opening" title={t.opening}>
+        {t.openingSub}
+      </Statement>
+      <Silhouette stellar={kind === "stellar"} head={locale === "fr" ? "tête" : "head"} feet={locale === "fr" ? "pieds" : "feet"} />
+      {(
+        [
+          ["far", "left", "text-[#ffb347]", t.far.title, t.far.text(n), t.far.label, ""],
+          ["tide", "right", "text-[#ffb347]", tide.title, tide.text(n), t.tide.label, t.tide.note],
+          ["freeze", "left", "text-[#ff8a5c]", t.freeze.title, t.freeze.text(), t.freeze.label, ""],
+          ["horizon", "right", "text-accent-blue", t.horizon.title, t.horizon.text(), t.horizon.label, t.horizon.note],
+        ] as const
+      ).map(([cue, side, tone, title, text, label, note]) => (
+        <Panel key={cue} cue={cue} side={side}>
+          <div aria-hidden="true">
+            <PanelHeading label={label} title={title} tone={tone} />
+            <PanelText>{text}</PanelText>
+            {note && (
+              <div className="mt-3">
+                <PanelNote>{note}</PanelNote>
+              </div>
+            )}
+          </div>
+        </Panel>
+      ))}
+      <div data-cue="dark" data-steady="" className="invisible absolute inset-0 bg-black" />
+      <Statement cue="centre" title={t.centre(n)} place="center">
+        {t.centreSub}
+      </Statement>
+      <Dashboard cue="dashboard" items={Object.entries(t.read)} />
+      <div
+        role="radiogroup"
+        aria-label={t.toggle}
+        className="pointer-events-auto absolute bottom-[3.4rem] left-4 flex rounded-full border border-white/20 bg-black/60 p-1 text-sm backdrop-blur-md [text-shadow:none] wide:bottom-auto wide:left-auto wide:right-6 wide:top-20 short:!bottom-3 short:!top-auto"
+      >
+        {KINDS.map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="radio"
+            aria-checked={kind === k}
+            onClick={() => setKind(k)}
+            className={`min-h-[44px] rounded-full px-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${kind === k ? "bg-white text-black" : "text-white/80 hover:text-white"}`}
+          >
+            {t[k].name} <span className={`max-sm:sr-only ${kind === k ? "text-black/65" : "text-white/60"}`}>{t[k].detail}</span>
+          </button>
         ))}
-      </ol>
-    </div>
+      </div>
+    </Sequence>
   );
 }

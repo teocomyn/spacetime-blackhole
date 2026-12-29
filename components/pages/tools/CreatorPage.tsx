@@ -9,19 +9,19 @@ import { pagePath } from "@/lib/routes";
 const FAQS = {
   fr: [
     {
-      q: "Cette image est-elle réaliste ?",
-      a: "La trajectoire de la lumière l'est : chaque pixel suit un rayon courbé par un trou noir en rotation, selon la solution de Kerr. Le disque est un modèle simplifié, plat et opaque par endroits, dont vous choisissez la couleur. Les jets sont une illustration.",
+      q: "Cette image est-elle réaliste ?",
+      a: "La trajectoire de la lumière l'est : chaque pixel suit un rayon courbé par un trou noir en rotation, selon la solution de Kerr. Le disque est un modèle simplifié, plat et opaque par endroits, dont vous choisissez la couleur. Les jets sont une illustration.",
     },
     {
-      q: "Pourquoi le disque est-il plus brillant d'un côté ?",
-      a: "Le gaz tourne à une fraction importante de la vitesse de la lumière. Du côté qui vient vers nous, sa lumière est renforcée et bleuie ; de l'autre, elle est affaiblie et rougie. C'est l'effet Doppler relativiste.",
+      q: "Pourquoi le disque est-il plus brillant d'un côté ?",
+      a: "Le gaz tourne à une fraction importante de la vitesse de la lumière. Du côté qui vient vers nous, sa lumière est renforcée et bleuie ; de l'autre, elle est affaiblie et rougie. C'est l'effet Doppler relativiste.",
     },
     {
-      q: "Que change la rotation du trou noir ?",
-      a: "Elle entraîne l'espace avec elle. L'horizon rétrécit, le disque peut s'approcher beaucoup plus près et l'ombre se décale et s'aplatit d'un côté. Le maximum réglable ici est 99,8 % : c'est la limite calculée par Kip Thorne pour un trou noir nourri par un disque.",
+      q: "Que change la rotation du trou noir ?",
+      a: "Elle entraîne l'espace avec elle. L'horizon rétrécit, le disque peut s'approcher beaucoup plus près et l'ombre se décale et s'aplatit d'un côté. Le maximum réglable ici est 99,8 % : c'est la limite calculée par Kip Thorne pour un trou noir nourri par un disque.",
     },
     {
-      q: "Puis-je utiliser les images que je crée ?",
+      q: "Puis-je utiliser les images que je crée ?",
       a: "Oui, librement, y compris en classe ou dans un exposé. Mentionner l'adresse du site aide d'autres curieux à le trouver.",
     },
   ],
@@ -51,7 +51,7 @@ export default function CreatorPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="creator"
       locale={locale}
-      kicker={fr ? "[ créer ]" : "[ create ]"}
+      kicker={fr ? "Créer" : "Create"}
       intro={
         fr
           ? "Choisissez une masse, faites-le tourner, allumez son disque. Votre trou noir est calculé en direct, rayon par rayon, et tient dans un lien à partager."
@@ -84,7 +84,7 @@ export default function CreatorPage({ locale }: { locale: Locale }) {
       </p>
       <p>
         {fr
-          ? "La masse ne change pas l'image : à distance égale en rayons, un trou noir de 10 masses solaires et un autre de 10 milliards se ressemblent trait pour trait. Elle change en revanche la taille, les durées et la température, affichées sous l'image."
+          ? "La masse ne change pas l'image : à distance égale en rayons, un trou noir de 10 masses solaires et un autre de 10 milliards se ressemblent trait pour trait. Elle change en revanche la taille, les durées et la température, affichées sous l'image."
           : "Mass does not change the picture: at the same distance measured in radii, a 10-solar-mass black hole and a 10-billion one look exactly alike. It does change the size, the durations and the temperature shown below the image."}
       </p>
       <DeepDive title={fr ? "Les formules" : "The formulas"}>

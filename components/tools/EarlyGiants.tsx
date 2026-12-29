@@ -25,14 +25,14 @@ const TEXT = {
     axisX: "Âge de l'Univers (millions d'années)",
     axisY: "Masse (en soleils)",
     light: "Germe de 100 soleils",
-    heavy: ["Germe de", "100 000 soleils"],
+    heavy: ["Germe de", "100 000 soleils"],
     mass: "masse",
     age: "vu à",
     unit: "millions d'années",
     redshift: "décalage z",
     table: "Voir les données en tableau",
     object: "Objet",
-    note: "Les deux courbes montrent la croissance la plus rapide possible en régime normal, sans aucune pause depuis 200 millions d'années : la masse double tous les 35 millions d'années. Au-dessus d'une courbe, ce germe ne suffit pas. Les barres donnent la fourchette publiée quand elle existe ; toutes ces masses restent des estimations.",
+    note: "Les deux courbes montrent la croissance la plus rapide possible en régime normal, sans aucune pause depuis 200 millions d'années : la masse double tous les 35 millions d'années. Au-dessus d'une courbe, ce germe ne suffit pas. Les barres donnent la fourchette publiée quand elle existe ; toutes ces masses restent des estimations.",
     log: (v: number) => `10${sup(v)}`,
   },
   en: {
@@ -61,7 +61,7 @@ const MASSES: Record<(typeof OBJECTS)[number]["id"], { fr: string; en: string }>
   gnz11: { fr: "1,6 million (0,8 à 3,2)", en: "1.6 million (0.8 to 3.2)" },
   uhz1: { fr: "10 à 100 millions", en: "10 to 100 million" },
   capers: { fr: "38 millions (4,5 à 316)", en: "38 million (4.5 to 316)" },
-  mom: { fr: "environ 100 000", en: "about 100,000" },
+  mom: { fr: "environ 100 000", en: "about 100,000" },
   qso1: { fr: "environ 50 millions", en: "about 50 million" },
 };
 
@@ -85,26 +85,26 @@ function Plot({ width, height, font }: { width: number; height: number; font: nu
         {[2, 3, 4, 5, 6, 7, 8, 9].map((v) => (
           <g key={v}>
             <line x1={left} x2={width - right} y1={y(v)} y2={y(v)} stroke="#ffffff" strokeOpacity={v === 2 ? 0.28 : 0.07} />
-            <text x={left - 8} y={y(v) + font * 0.35} textAnchor="end" fontSize={font} fill="#8ab8d8">
+            <text x={left - 8} y={y(v) + font * 0.35} textAnchor="end" fontSize={font} fill="#b7c1cc">
               {t.log(v)}
             </text>
           </g>
         ))}
         {[200, 400, 600, 800].map((v) => (
-          <text key={v} x={x(v)} y={height - bottom + font * 1.5} textAnchor={v === 800 ? "end" : "middle"} fontSize={font} fill="#8ab8d8">
+          <text key={v} x={x(v)} y={height - bottom + font * 1.5} textAnchor={v === 800 ? "end" : "middle"} fontSize={font} fill="#b7c1cc">
             {v}
           </text>
         ))}
-        <text x={(left + width - right) / 2} y={height - font * 0.5} textAnchor="middle" fontSize={font} fill="#8ab8d8">
+        <text x={(left + width - right) / 2} y={height - font * 0.5} textAnchor="middle" fontSize={font} fill="#b7c1cc">
           {t.axisX}
         </text>
 
         <line x1={x(200)} y1={y(2)} x2={x(800)} y2={y(logAt(2, 800))} stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2" />
         <line x1={x(200)} y1={y(5)} x2={x(heavyEnd)} y2={y(9)} stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2" strokeDasharray="6 5" />
-        <text x={x(300) + 10} y={y(logAt(2, 300)) + font * 1.1} fontSize={font} fill="#c8e0f4">
+        <text x={x(300) + 10} y={y(logAt(2, 300)) + font * 1.1} fontSize={font} fill="#ffffff">
           {t.light}
         </text>
-        <text x={x(200) + 8} y={y(7.02) - font * 1.25} fontSize={font} fill="#c8e0f4">
+        <text x={x(200) + 8} y={y(7.02) - font * 1.25} fontSize={font} fill="#ffffff">
           {t.heavy[0]}
           <tspan x={x(200) + 8} dy={font * 1.25}>
             {t.heavy[1]}
@@ -114,10 +114,10 @@ function Plot({ width, height, font }: { width: number; height: number; font: nu
         {OBJECTS.map((o, i) => (
           <g key={o.id} onMouseEnter={() => setHover(i)} onClick={() => setHover(i)}>
             {o.range && (
-              <line x1={x(o.age)} x2={x(o.age)} y1={y(o.range[0])} y2={y(o.range[1])} stroke="#00e5ff" strokeOpacity="0.55" strokeWidth="2" />
+              <line x1={x(o.age)} x2={x(o.age)} y1={y(o.range[0])} y2={y(o.range[1])} stroke="#ffb347" strokeOpacity="0.55" strokeWidth="2" />
             )}
-            <circle cx={x(o.age)} cy={y(o.log)} r={hover === i ? 7 : 5.5} fill="#00e5ff" stroke="#0a0c18" strokeWidth="2" />
-            <text x={x(o.age) + o.dx} y={y("labelLog" in o ? o.labelLog : o.log) + o.dy} textAnchor={o.anchor} fontSize={font} fill="#ffffff" stroke="#0a0c18" strokeWidth="3" paintOrder="stroke">
+            <circle cx={x(o.age)} cy={y(o.log)} r={hover === i ? 7 : 5.5} fill="#ffb347" stroke="#050610" strokeWidth="2" />
+            <text x={x(o.age) + o.dx} y={y("labelLog" in o ? o.labelLog : o.log) + o.dy} textAnchor={o.anchor} fontSize={font} fill="#ffffff" stroke="#050610" strokeWidth="3" paintOrder="stroke">
               {o.name}
             </text>
             <circle cx={x(o.age)} cy={y(o.log)} r="18" fill="transparent" />
@@ -137,7 +137,7 @@ function Plot({ width, height, font }: { width: number; height: number; font: nu
           <span className="block font-semibold text-white">{item.name}</span>
           <span className="block">
             {t.mass}
-            {locale === "fr" ? " : " : ": "}
+            {locale === "fr" ? " : " : ": "}
             {MASSES[item.id][locale]}
           </span>
           <span className="block">
@@ -153,15 +153,15 @@ export default function EarlyGiants() {
   const { locale } = useApp();
   const t = TEXT[locale];
   return (
-    <figure className="not-prose my-10 rounded-2xl border border-white/10 bg-[#0a0c18] p-4 sm:p-6">
-      <p className="font-sans text-lg font-light text-white">{t.title}</p>
+    <figure className="breakout not-prose !my-16">
+      <p className="font-sans text-[clamp(1.9rem,4vw,3.1rem)] font-light leading-[1.06] tracking-[-0.03em] text-white">{t.title}</p>
       <div className="mt-10 sm:hidden">
         <Plot width={340} height={380} font={11} />
       </div>
       <div className="mt-10 hidden sm:block">
-        <Plot width={680} height={420} font={12.5} />
+        <Plot width={960} height={500} font={14} />
       </div>
-      <figcaption className="mt-5 text-xs leading-relaxed text-text-muted">{t.note}</figcaption>
+      <figcaption className="mt-5 max-w-[80ch] text-sm leading-relaxed text-text-muted">{t.note}</figcaption>
       <details className="mt-4 text-sm">
         <summary className="cursor-pointer text-text-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan">{t.table}</summary>
         <div className="mt-3 overflow-x-auto">

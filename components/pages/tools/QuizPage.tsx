@@ -8,10 +8,10 @@ export default function QuizPage({ locale }: { locale: Locale }) {
     <TopicLayout
       pageKey="quiz"
       locale={locale}
-      kicker={fr ? "[ jeu ]" : "[ game ]"}
+      kicker={fr ? "Jeu" : "Game"}
       intro={
         fr
-          ? "Trois niveaux de huit questions, de l'horizon aux trous de ver. Chaque réponse est expliquée : même en vous trompant, vous apprenez quelque chose."
+          ? "Trois niveaux de huit questions, de l'horizon aux trous de ver. Chaque réponse est expliquée : même en vous trompant, vous apprenez quelque chose."
           : "Three levels of eight questions, from the horizon to wormholes. Every answer is explained: even when you are wrong, you learn something."
       }
       related={["blackHoles", "interstellar", "webb", "creator"]}

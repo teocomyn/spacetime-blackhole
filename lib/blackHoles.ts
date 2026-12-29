@@ -40,7 +40,7 @@ export const MASS_PRESETS: MassPreset[] = [
     name: { fr: "Le Soleil", en: "The Sun" },
     mass: SOLAR_MASS,
     note: {
-      fr: "Le Soleil ne deviendra jamais un trou noir : il est trop léger.",
+      fr: "Le Soleil ne deviendra jamais un trou noir : il est trop léger.",
       en: "The Sun will never become a black hole: it is too light.",
     },
     hypothetical: true,
@@ -50,7 +50,7 @@ export const MASS_PRESETS: MassPreset[] = [
     name: { fr: "Gaia BH1", en: "Gaia BH1" },
     mass: 9.62 * SOLAR_MASS,
     note: {
-      fr: "Le trou noir connu le plus proche de nous, à environ 1 560 années-lumière.",
+      fr: "Le trou noir connu le plus proche de nous, à environ 1 560 années-lumière.",
       en: "The nearest known black hole, about 1,560 light-years away.",
     },
   },
@@ -68,7 +68,7 @@ export const MASS_PRESETS: MassPreset[] = [
     name: { fr: "Gaia BH3", en: "Gaia BH3" },
     mass: 32.7 * SOLAR_MASS,
     note: {
-      fr: "Le trou noir stellaire le plus massif connu dans la Voie lactée, découvert en 2024 à environ 1 930 années-lumière.",
+      fr: "Le trou noir stellaire le plus massif connu dans la Voie lactée, découvert en 2024 à environ 1 930 années-lumière.",
       en: "The most massive stellar black hole known in the Milky Way, found in 2024 about 1,930 light-years away.",
     },
   },
@@ -113,7 +113,7 @@ export const MASS_PRESETS: MassPreset[] = [
     name: { fr: "TON 618", en: "TON 618" },
     mass: 6.6e10 * SOLAR_MASS,
     note: {
-      fr: "Parmi les plus massifs connus : entre 40 et 70 milliards de masses solaires selon les estimations, incertaines d'un facteur 2 à 3.",
+      fr: "Parmi les plus massifs connus : entre 40 et 70 milliards de masses solaires selon les estimations, incertaines d'un facteur 2 à 3.",
       en: "Among the most massive known: between 40 and 70 billion solar masses depending on the estimate, uncertain by a factor of 2 to 3.",
     },
   },
