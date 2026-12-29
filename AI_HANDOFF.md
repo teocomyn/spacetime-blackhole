@@ -18,7 +18,7 @@ Branch: main (feat/inner-pages fusionnée en avance rapide le 2026-12-29)
 
 ## Validation
 
-- Pages intérieures, build de production : types et lint OK, aucun débordement ni erreur en console sur les pages parcourues en 1440 × 860, 390 × 844, 844 × 390 et 768 × 1024 (FR, et 5 pages en EN), et en mouvement réduit (3 pages). Chiffres des séquences recalculés avec `lib/physics.ts`. Fréquence d'image : 30 images/s, soit le plafond du Mac en économie d'énergie (une page vide donne 31) ; à remesurer sur secteur. Non testé sur un vrai téléphone.
+- Pages intérieures, build de production : types et lint OK ; 36 adresses en 200 ; les 32 pages FR et EN sans débordement horizontal en 1440 × 860 et 390 × 844 ; aucune erreur en console sur les pages parcourues (sujets en FR sur ordinateur, séquences sur téléphone, en paysage 844 × 390 et sur tablette 768 × 1024, pages EN en captures) ; mouvement réduit vérifié sur 3 pages, sans carte graphique sur la page Hawking ; accueil reparcouru. Chiffres des séquences recalculés avec `lib/physics.ts`. Fréquence d'image : 30 images/s, soit le plafond du Mac en économie d'énergie (une page vide donne 31) ; à remesurer sur secteur. Non testé sur un vrai téléphone.
 
 - Accueil unifié, build de production : lint et types OK ; 40 adresses et 34 images en 200 ; aucune erreur en console ; vérifié en 1440 × 860, 820 × 1180, 390 × 844 et 844 × 390, en français et sur une partie des sections en anglais, avec mouvement réduit et sans carte graphique. 49 à 60 images/s en 1440 × 860 densité 2 (M3 Pro, machine très chargée). Non testé sur un vrai téléphone.
 

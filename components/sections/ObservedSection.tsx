@@ -70,13 +70,11 @@ export default function ObservedSection() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center">
-          <div>
-            <h3 className="font-sans text-[clamp(1.25rem,2vw,1.6rem)] font-light leading-snug">{t.gwTitle}</h3>
-            <p className="mt-4 text-sm leading-relaxed text-white/60">{t.gwBody}</p>
-          </div>
-          <ChirpPlayer />
+        <div className="mt-20 grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
+          <h3 className="text-balance font-sans text-[clamp(1.5rem,2.6vw,2.3rem)] font-light leading-[1.12] tracking-[-0.02em]">{t.gwTitle}</h3>
+          <p className="text-base leading-relaxed text-white/70">{t.gwBody}</p>
         </div>
+        <ChirpPlayer />
 
         <dl className="mt-10 grid gap-4 sm:grid-cols-3">
           {t.facts.map((fact) => (

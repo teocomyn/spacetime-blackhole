@@ -156,7 +156,7 @@ export default function ChirpPlayer() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#050610,transparent_16%),linear-gradient(to_top,#050610_6%,rgb(5_6_16/0.72)_30%,transparent_54%)]"
         />
-        <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="pointer-events-none absolute left-4 top-4 sm:left-6" />
+        <MediaBadge kind={live ? "computed" : "rendered"} locale={locale} className="pointer-events-none absolute right-4 top-20 sm:right-6" />
         <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>

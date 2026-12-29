@@ -8,7 +8,7 @@ export default function Milestone({ year, title, children }: { year: string; tit
         <span className="block font-sans text-[clamp(4.5rem,10vw,8.5rem)] leading-[0.85] tracking-[-0.06em] text-white">{year}</span>
         <span className="mt-4 block text-[clamp(1.4rem,2.2vw,1.9rem)] leading-tight text-white/85">{title}</span>
       </h2>
-      <div className="reveal-soft max-w-[42rem] [&>p:first-child]:mt-6 md:[&>p:first-child]:mt-2">{children}</div>
+      <div className="reveal-soft max-w-[42rem] [&>p+p]:mt-5 [&>p:first-child]:mt-6 md:[&>p:first-child]:mt-2">{children}</div>
     </section>
   );
 }
