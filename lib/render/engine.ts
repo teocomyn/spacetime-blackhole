@@ -14,6 +14,8 @@ export type PointsLayer = {
   /** Données par point, entrelacées ; `layout` donne le nombre de composantes de chaque attribut (location 0, 1, …). */
   data: Float32Array;
   layout: readonly number[];
+  /** À augmenter après avoir modifié `data` : le nuage est renvoyé à la carte graphique à l'image suivante. */
+  revision?: number;
 };
 
 export type EngineOptions = {
@@ -58,6 +60,8 @@ export class RayEngine {
   private dotsVao: WebGLVertexArrayObject | null = null;
   private dotsBuffer: WebGLBuffer | null = null;
   private dotsCount = 0;
+  private points: PointsLayer | null = null;
+  private revision = 0;
   private pending: { programs: WebGLProgram[]; shaders: WebGLShader[] };
   private parallel: { COMPLETION_STATUS_KHR: number } | null;
   private float: boolean;
@@ -107,6 +111,8 @@ export class RayEngine {
       gl.linkProgram(program);
       programs.push(program);
       this.dotsCount = points.count;
+      this.points = points;
+      this.revision = points.revision ?? 0;
       this.dotsVao = gl.createVertexArray();
       this.dotsBuffer = gl.createBuffer();
       gl.bindVertexArray(this.dotsVao);
@@ -249,6 +255,11 @@ export class RayEngine {
     if (!this.dots || !this.dotsVao) return;
     const { gl } = this;
     const blending = gl.isEnabled(gl.BLEND);
+    if (this.points && (this.points.revision ?? 0) !== this.revision) {
+      this.revision = this.points.revision ?? 0;
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.dotsBuffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.points.data);
+    }
     this.use(this.dots, all);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);

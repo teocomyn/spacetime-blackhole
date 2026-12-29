@@ -18,15 +18,20 @@ content-only (prototype conservé). Aucune base de données, aucun compte utilis
 - Outils dans `components/tools/` ; calculs dans `lib/physics.ts` ; données de trous noirs dans `lib/blackHoles.ts` ; bibliographie, sources d'observation et glossaire dans `lib/content.ts`.
 - Moteur de rendu `lib/render/` (WebGL 2 sans three.js) : lancer de rayons par pixel, tampon HDR, halo, courbe filmique, qualité adaptative (`quality.ts`, médiane du temps d'image), compilation des shaders en arrière-plan. Shaders : `schwarzschild.ts`, `kerr.ts` (rotation, disque, jets, `uDoppler`), `binary.ts` (déviations additionnées, approximation signalée à l'écran), `wormhole.ts` (Ellis). `RayEngine.still()` produit les images fixes et les exports.
 - Scènes dans `components/blackhole/` via `RayCanvas.tsx`. `hooks/useRayTracing.ts` dit si l'appareil peut calculer en direct ; sinon `Still.tsx` affiche une image de `public/renders/` (rendus du même moteur, version `-960` pour mobile) et le badge devient « image calculée ».
-- three.js, r3f et drei ne servent plus qu'aux trois modes de la simulation d'accueil (réseau de qubits, etc.).
-- Accueil : `components/effects/SpacetimeBackdrop.tsx` et `BackdropScene.tsx` affichent en fond fixe le trou noir en direct ; caméra pilotée par le défilement, parallaxe souris, inclinaison du téléphone (`lib/tilt.ts`).
+- three.js, r3f, drei, GSAP et hls.js ont été retirés : tout le 3D passe par le moteur maison, et le site ne diffuse plus de vidéo.
+- Grammaire commune des séquences de l'accueil (Conflit, Émergence, Horizon) : section de N×100vh, scène épinglée, `hooks/useScrollStage.ts` (repères `CUES` = [début, plein, plein, fin] appliqués aux éléments `data-cue`), textes dans `components/cinematic/Panel.tsx`, mise en scène dans `lib/*Timeline.ts` en fonction de p, shaders dans `lib/render/`. Chaque séquence a un texte complet pour lecteur d'écran, une version fixe (mouvement réduit, effets réduits, sans carte graphique) et une image de secours.
+- Ordre de l'accueil : Accueil, Conflit, Émergence (`#intuition`), Laboratoire (`#simulation`), Frise, Horizon (`#singularity`), Observés, Inconnus, Explorer, épilogue. Le glossaire et la bibliographie n'existent plus que sur leurs pages.
+- Émergence (`lib/render/emergence.ts`) : les mêmes points sont tour à tour molécules d'air, réseau de liens et fils du tissu. `lib/weave.ts` est un vrai modèle de percolation : `heldTogether()` donne la part du réseau encore d'un seul bloc.
+- Laboratoire (`SimulationSection.tsx`) : trois expériences, `?mode=entanglement | blackhole | wormhole` (`decoherence` reste accepté et ouvre le tissu déjà coupé).
+- Horizon (`HorizonSection.tsx`, `lib/render/horizon.ts`) : le mot du visiteur est transformé en points dans le navigateur et n'est envoyé nulle part. Bits = octets UTF-8 × 8 ; croissance minimale de l'horizon = 4 ln 2 × aire de Planck par bit (`horizonGrowth`).
+- `lib/stills.ts` associe une image calculée à chaque page (bandeau et cartes `components/ui/PageCard.tsx`).
+- Accueil : `components/effects/SpacetimeBackdrop.tsx` et `BackdropScene.tsx` affichent en fond fixe le trou noir en direct ; caméra pilotée par le défilement (accueil, frise, plongée au début d'Horizon, retour à la vue du début dans l'épilogue), calcul arrêté ailleurs, parallaxe souris, inclinaison du téléphone (`lib/tilt.ts`).
 - Section « Conflit » de l'accueil (`#problem`, `ProblemSection.tsx`) : séquence 3D pilotée par le défilement. `lib/conflictTimeline.ts` contient toute la mise en scène en fonction de p (0 à 1), `lib/render/conflict.ts` les shaders (tissu de la relativité, faille, points), `lib/orbitals.ts` le tirage selon |ψ|² de l'hydrogène. Textes et équations sont positionnés en direct via `data-cue`/`CUES`. Le seuil portrait/paysage `TALL` (0,85) doit rester égal à la variante Tailwind `wide`. Nappe = analogie, nuage = calcul : les notes à l'écran le disent. Pas de clignotement : un seul éclair, lié au défilement et concentré au centre.
 - Le moteur accepte un nuage de points (`PointsLayer`, option `points`) dessiné en additif dans le tampon HDR. GSAP a été retiré du projet.
 - Créateur (`/creer-un-trou-noir`) : réglages dans `lib/holeConfig.ts`, écrits dans l'adresse (`?m&a&i&t&z&d&j&v`). Le module à intégrer `/embed/fr` et `/embed/en` lit les mêmes paramètres ; il a sa propre mise en page racine `app/(embed)` et n'est pas indexé.
 - Fusion de GW150914 : `lib/chirp.ts` est l'horloge commune du son (`ChirpPlayer.tsx`) et de la scène 3D (`MergerScene.tsx`).
 - Images de partage servies par `/social/fr` et `/social/en` (`lib/brandImages.tsx`, fond `lib/brand/social.jpg`). Icônes fixes : `public/favicon.ico` et `public/brand/`. Les fichiers `opengraph-image`/`icon` à la racine d'`app/` ne s'appliquent pas avec plusieurs mises en page racines.
 - `/llms.txt` et le sitemap sont générés depuis `lib/routes.ts`.
-- Vidéos : flux HLS Mux (miniatures Mux en poster) via `components/media/BackgroundVideo.tsx` et `lib/attachVideoSource.ts` (hls.js importé à la demande).
 
 ## Infrastructure
 
@@ -44,7 +49,7 @@ content-only (prototype conservé). Aucune base de données, aucun compte utilis
 - Lint : `npx next lint`
 - Types : `npx tsc --noEmit`
 - Build : `npm run build`, puis `npx next start -p 3100` pour tester le build (config `.claude/launch.json` locale)
-- Deploy : push sur `main`, uniquement avec accord explicite.
+- Deploy : push sur `main`. Accord permanent de Teo pour ce dépôt (2026-12-29) une fois le travail vérifié.
 
 ## Stable decisions
 
@@ -52,20 +57,19 @@ content-only (prototype conservé). Aucune base de données, aucun compte utilis
 - Ce qui est simplifié est dit à l'écran : jets illustrés, contraste du disque adouci, onde exagérée, ciel imaginaire derrière le trou de ver.
 - Chaque page existe en FR et en EN avec hreflang ; `x-default` pointe vers le FR.
 - Le paramètre `?mode=` de la simulation n'est écrit qu'après une action du visiteur.
-- Canvas 3D et vidéos ne tournent que proches de l'écran (IntersectionObserver + `frameloop`). Le rendu par lancer de rayons a une résolution plafonnée.
+- Les scènes 3D ne tournent que proches de l'écran (IntersectionObserver). Le rendu par lancer de rayons a une résolution plafonnée.
 - Pas de zoom molette ni de contrôles tactiles sur la simulation, pour que la page reste défilable.
 - Toute affirmation scientifique débattue est au conditionnel ; chaque chiffre d'observation a une source liée ; les médias portent un badge « image réelle », « rendu en temps réel », « image calculée », « illustration artistique » ou « son synthétisé ».
 - Images EHT affichées sans recadrage ni modification, avec le crédit « EHT Collaboration » et la licence CC BY 4.0 à côté.
-- L'ordre Glossaire puis Singularité sur l'accueil est volontaire : le glossaire est « aspiré » vers le trou noir.
 - Pas d'outil d'audience tant que le prix et l'impact RGPD ne sont pas validés.
 
 ## Known risks and constraints
 
 - Les images EHT sont chargées depuis cdn.eso.org (lien direct) ; si l'URL change, elles disparaissent.
-- Next 14 signalé « critique » par `npm audit` ; correction proposée uniquement en Next 16 (montée majeure, React 19, r3f 9). Le site est entièrement statique.
+- Next 14 signalé « critique » par `npm audit` ; correction proposée uniquement en Next 16 (montée majeure, React 19). Le site est entièrement statique.
 - Pages 404 : routes `[...slug]` par langue qui appellent `notFound()`. Ne pas ajouter de `loading.tsx` aux mises en page racines : les 404 répondraient alors 200.
 - Pas encore de relecture par un physicien professionnel (appel affiché sur `/sources`).
 
 ## Current delivery milestone
 
-Livré le 2026-12-27 : nouveau moteur de rendu, créateur de trou noir à partager, fusion 3D sonore, trou de ver, pages Interstellar, trous blancs et trous de ver, James Webb, quiz à trois niveaux. Prochaine étape : Search Console et diffusion (`docs/diffusion.md`), relecture scientifique, puis montée vers Next 16.
+Livré le 2026-12-27 : nouveau moteur de rendu, créateur de trou noir à partager, fusion 3D sonore, trou de ver, pages Interstellar, trous blancs et trous de ver, James Webb, quiz à trois niveaux. Livré le 2026-12-29 : accueil unifié (Émergence, Laboratoire, Horizon, Inconnus, Explorer, épilogue). Prochaine étape : Search Console et diffusion (`docs/diffusion.md`), relecture scientifique, puis montée vers Next 16.

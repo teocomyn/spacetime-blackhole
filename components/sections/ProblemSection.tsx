@@ -3,17 +3,18 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Still from "@/components/blackhole/Still";
+import { Panel, PanelHeading, PanelNote, PanelText, PointerHint } from "@/components/cinematic/Panel";
 import MediaBadge from "@/components/topic/MediaBadge";
 import Equation from "@/components/visuals/Equation";
 import { useApp } from "@/context/AppContext";
 import { useIntersectionActive } from "@/hooks/useIntersectionActive";
 import { useRayTracing } from "@/hooks/useRayTracing";
-import { ACTS, TALL, track } from "@/lib/conflictTimeline";
+import { clamp, smooth, useScrollStage, type StageFrame } from "@/hooks/useScrollStage";
+import { ACTS, track } from "@/lib/conflictTimeline";
 import { useTranslation } from "@/lib/i18n";
 
 const ConflictScene = dynamic(() => import("@/components/blackhole/ConflictScene"), { ssr: false });
 
-/** Apparition et disparition de chaque texte : [début, plein, plein, fin], en avancement du défilement. */
 const CUES = {
   /** Raccords avec les sections voisines, sous les textes. */
   entrance: [-9, -8, 0, 0.07],
@@ -28,14 +29,11 @@ const CUES = {
   explosion: [0.878, 0.898, 2, 3],
   infinity: [0.945, 0.968, 2, 3],
 } as const;
-type Cue = keyof typeof CUES;
 
 /** Plongée du mètre à la longueur de Planck, en puissances de dix. */
 const DIVE = [0.715, 0.842] as const;
 const SMALLEST = 35;
 
-const smooth = (x: number) => x * x * (3 - 2 * x);
-const clamp = (x: number) => Math.min(Math.max(x, 0), 1);
 const spread = (i: number, salt: number) => {
   const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
   return x - Math.floor(x);
@@ -71,13 +69,8 @@ export default function ProblemSection() {
     if (p > CUES.quantum[0] && p < CUES.quantum[3]) setMeasures((n) => n + 1);
   }, []);
 
-  // Textes et équations : positions écrites directement, sans rendu React à chaque image.
-  useEffect(() => {
-    const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!cinematic || !near || !section || !stage) return;
-
-    const cues = Array.from(stage.querySelectorAll<HTMLElement>("[data-cue]"));
+  // Équations et échelle : positions écrites directement, sans rendu React à chaque image.
+  const prepare = useCallback((stage: HTMLElement) => {
     const equations = Array.from(stage.querySelectorAll<HTMLElement>("[data-equation]"));
     const glyphs = equations.map((el) => Array.from(el.querySelectorAll<HTMLElement>("[data-glyph]")));
     const landmarks: [number, string][] = [
@@ -90,37 +83,7 @@ export default function ProblemSection() {
       [34, t.scales.unknown],
       [99, t.scales.planck],
     ];
-    let raf = 0;
-    let last = 0;
-    let settled = false;
-
-    const read = () => {
-      const rect = section.getBoundingClientRect();
-      return -rect.top / Math.max(rect.height - window.innerHeight, 1);
-    };
-
-    const frame = (now: number) => {
-      raf = requestAnimationFrame(frame);
-      const delta = last ? Math.min((now - last) / 1000, 0.1) : 0;
-      last = now;
-      const goal = read();
-      // Première image, ou saut par une ancre : pas de rattrapage visible à travers toute la séquence.
-      if (!settled || Math.abs(goal - progress.current) > 0.5) progress.current = goal;
-      else progress.current += (goal - progress.current) * (1 - Math.exp(-delta * 8));
-      settled = true;
-      const p = progress.current;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      const tall = w / h < TALL;
-
-      for (const el of cues) {
-        const [a, b, c, d] = CUES[el.dataset.cue as Cue];
-        const shown = p < b ? smooth(clamp((p - a) / (b - a))) : 1 - smooth(clamp((p - c) / (d - c)));
-        el.style.opacity = shown.toFixed(3);
-        el.style.visibility = shown < 0.01 ? "hidden" : "visible";
-        el.style.transform = `translate3d(0, ${((1 - shown) * (p < b ? 34 : -34)).toFixed(1)}px, 0)`;
-      }
-
+    return ({ p, now, width: w, height: h, tall }: StageFrame) => {
       // Chaque équation part de son monde, elles se percutent au centre, puis leurs signes volent en éclats.
       const enter = track(p, [[0.6, 0], [0.635, 1]]);
       const meet = track(p, [[0.7, 0], [0.842, 1]]);
@@ -164,9 +127,8 @@ export default function ProblemSection() {
       const landmark = landmarks.find(([end]) => Math.round(depth) <= end);
       if (landmarkRef.current) landmarkRef.current.textContent = landmark?.[1] ?? "";
     };
-    raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
-  }, [cinematic, near, t]);
+  }, [t]);
+  useScrollStage({ section: sectionRef, stage: stageRef, cues: CUES, enabled: cinematic && near, progress, prepare });
 
   const spoken = (
     <div className="sr-only">
@@ -240,21 +202,18 @@ export default function ProblemSection() {
 
           <Panel cue="relativity" side="left">
             <div aria-hidden="true">
-              <Heading label={t.grLabel} year={t.grYear} title={t.sceneTitle} tone="text-accent-blue" />
-              <p className="mt-[min(1.25rem,2vh)] max-w-[42ch] text-[clamp(0.95rem,1.25vw,1.15rem)] leading-relaxed text-white/80">{t.sceneDesc}</p>
+              <PanelHeading label={t.grLabel} detail={t.grYear} title={t.sceneTitle} tone="text-accent-blue" />
+              <PanelText>{t.sceneDesc}</PanelText>
               <Equation name="einstein" className="mt-[min(1.5rem,2.4vh)] text-[clamp(1.25rem,2vw,1.9rem)]" />
-              <p className="mt-[min(1.5rem,2.4vh)] text-sm font-medium text-white">
-                <span className="[@media(pointer:coarse)]:hidden">{t.grHint}</span>
-                <span className="hidden [@media(pointer:coarse)]:inline">{t.grHintTouch}</span>
-              </p>
-              <p className="mt-1.5 max-w-[46ch] text-xs leading-relaxed text-white/75 short:hidden">{t.grNote}</p>
+              <PointerHint mouse={t.grHint} touch={t.grHintTouch} />
+              <PanelNote>{t.grNote}</PanelNote>
             </div>
           </Panel>
 
           <Panel cue="quantum" side="right">
             <div aria-hidden="true">
-              <Heading label={t.qmLabel} year={t.qmYear} title={t.actorTitle} tone="text-accent-purple" />
-              <p className="mt-[min(1.25rem,2vh)] max-w-[42ch] text-[clamp(0.95rem,1.25vw,1.15rem)] leading-relaxed text-white/80">{t.actorDesc}</p>
+              <PanelHeading label={t.qmLabel} detail={t.qmYear} title={t.actorTitle} tone="text-accent-purple" />
+              <PanelText>{t.actorDesc}</PanelText>
               <Equation name="schrodinger" className="mt-[min(1.5rem,2.4vh)] text-[clamp(1.25rem,2vw,1.9rem)]" />
             </div>
             <div className="mt-[min(1.5rem,2.4vh)]">
@@ -333,30 +292,6 @@ export default function ProblemSection() {
       {/* La fin de l'accueil fond au noir avant la première image. */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full h-40 bg-gradient-to-t from-black to-transparent" />
     </section>
-  );
-}
-
-function Panel({ cue, side, children }: { cue: Cue; side: "left" | "right"; children: React.ReactNode }) {
-  return (
-    <div
-      data-cue={cue}
-      className={`invisible absolute inset-x-0 -bottom-10 flex bg-gradient-to-t from-black via-black/75 to-transparent px-6 pb-[144px] pt-24 wide:-inset-y-10 wide:items-center wide:from-black/90 wide:via-black/60 wide:py-0 wide:pb-16 ${
-        side === "left" ? "wide:right-auto wide:w-[52%] wide:bg-gradient-to-r wide:pl-[max(6vw,5.5rem)] wide:pr-[8vw]" : "wide:left-auto wide:w-[56%] wide:bg-gradient-to-l wide:pl-[10vw] wide:pr-[4vw]"
-      }`}
-    >
-      <div>{children}</div>
-    </div>
-  );
-}
-
-function Heading({ label, year, title, tone }: { label: string; year: string; title: string; tone: string }) {
-  return (
-    <>
-      <p className={`text-sm font-semibold ${tone}`}>
-        {label} <span className="font-normal text-white/60">{year}</span>
-      </p>
-      <p className="mt-1 font-sans text-[clamp(2.8rem,min(7.6vw,14vh),7.4rem)] font-light leading-[0.92] tracking-[-0.045em]">{title}</p>
-    </>
   );
 }
 

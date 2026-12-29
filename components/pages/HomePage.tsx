@@ -10,9 +10,7 @@ import IntuitionSection from "@/components/sections/IntuitionSection";
 import SimulationSection from "@/components/sections/SimulationSection";
 import TimelineSection from "@/components/sections/TimelineSection";
 import UnknownsSection from "@/components/sections/UnknownsSection";
-import BibliographySection from "@/components/sections/BibliographySection";
-import GlossarySection from "@/components/sections/GlossarySection";
-import BlackHoleFinaleSection from "@/components/sections/BlackHoleFinaleSection";
+import HorizonSection from "@/components/sections/HorizonSection";
 import ObservedSection from "@/components/sections/ObservedSection";
 import ExploreSection from "@/components/sections/ExploreSection";
 import FooterSection from "@/components/sections/FooterSection";
@@ -70,11 +68,9 @@ export default function HomePage({ locale }: { locale: Locale }) {
         <IntuitionSection />
         <SimulationSection />
         <TimelineSection />
-        <UnknownsSection />
-        <BibliographySection />
-        <GlossarySection />
-        <BlackHoleFinaleSection />
+        <HorizonSection />
         <ObservedSection />
+        <UnknownsSection />
         <ExploreSection />
         <FooterSection />
       </main>

@@ -6,6 +6,7 @@ import plugin from "tailwindcss/plugin";
 const PALETTE = {
   "bg-primary": "#050610",
   "bg-secondary": "#0a0d1a",
+  "bg-panel": "#050610",
   "accent-blue": "#3ca0ff",
   "accent-cyan": "#00e5ff",
   "accent-deep": "#3a5f8f",
@@ -31,7 +32,6 @@ const config: Config = {
         ...PALETTE,
         background: PALETTE["bg-primary"],
         foreground: PALETTE["text-primary"],
-        "bg-panel": "var(--bg-panel)",
       },
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],

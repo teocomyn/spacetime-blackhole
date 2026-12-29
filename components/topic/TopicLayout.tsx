@@ -5,6 +5,7 @@ import Still from "@/components/blackhole/Still";
 import Faq from "@/components/topic/Faq";
 import MediaBadge from "@/components/topic/MediaBadge";
 import TopicHeader from "@/components/topic/TopicHeader";
+import PageCard from "@/components/ui/PageCard";
 import type { Locale } from "@/context/AppContext";
 import { BIBLIOGRAPHY } from "@/lib/content";
 import { PAGES, REFERENCE_KEYS, TOOL_KEYS, TOPIC_KEYS, pagePath, type PageKey } from "@/lib/routes";
@@ -15,25 +16,12 @@ import {
   faqJsonLd,
   type Faq as FaqItem,
 } from "@/lib/seo";
+import { PAGE_STILLS, WITHOUT_BANNER } from "@/lib/stills";
 import { ISSUES_URL, formatDate, ui } from "@/lib/ui";
 
 type BibliographyId = (typeof BIBLIOGRAPHY)[number]["id"];
 
 export type ExternalSource = { label: string; url: string };
-
-/** Bandeau de chaque page : un rendu du moteur du site, à cadrer autour du trou noir. */
-const BANNERS: Partial<Record<PageKey, string>> = {
-  blackHoles: "blackHoles",
-  fallingIn: "chute",
-  hawking: "hawking",
-  paradox: "paradox",
-  waves: "waves",
-  interstellar: "interstellar",
-  whiteHoles: "whiteHoles",
-  webb: "webb",
-  calculator: "calculator",
-  quiz: "singularite",
-};
 
 interface Props {
   pageKey: PageKey;
@@ -64,7 +52,7 @@ export default function TopicLayout({
 }: Props) {
   const t = ui(locale);
   const page = PAGES[pageKey];
-  const banner = BANNERS[pageKey];
+  const banner = WITHOUT_BANNER.includes(pageKey) ? undefined : PAGE_STILLS[pageKey];
   const bibliography = sources ? BIBLIOGRAPHY.filter((item) => sources.includes(item.id)) : [];
   const jsonLd: object[] = [articleJsonLd(pageKey, locale), breadcrumbJsonLd(pageKey, locale)];
   if (faqs?.length) jsonLd.push(faqJsonLd(faqs));
@@ -178,20 +166,10 @@ export default function TopicLayout({
               <h2 id="related-title" className="mb-5 font-sans text-xl font-light text-white">
                 {t.relatedTitle}
               </h2>
-              <ul className="grid gap-3 sm:grid-cols-2">
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4">
                 {related.map((key) => (
                   <li key={key}>
-                    <Link
-                      href={pagePath(key, locale)}
-                      className="group block h-full rounded-2xl border border-white/10 bg-bg-secondary/40 p-5 transition-colors hover:border-accent-blue/40 hover:bg-accent-blue/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
-                    >
-                      <span className="block font-sans text-base text-white group-hover:text-accent-cyan">
-                        {PAGES[key].navLabel[locale]} →
-                      </span>
-                      <span className="mt-2 block text-sm leading-relaxed text-text-secondary">
-                        {PAGES[key].description[locale]}
-                      </span>
-                    </Link>
+                    <PageCard pageKey={key} locale={locale} />
                   </li>
                 ))}
               </ul>

@@ -21,7 +21,7 @@ export function AmbientToggle({
     <button
       type="button"
       onClick={onToggle}
-      className="mt-6 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-black/50 px-4 text-sm font-medium text-white/85 transition-colors hover:border-white/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
     >
       <span className={`h-2 w-2 rounded-full ${enabled ? "animate-pulse bg-accent-deep" : "bg-white/30"}`} />
       {enabled ? labelStop : labelStart}

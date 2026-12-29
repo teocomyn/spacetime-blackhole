@@ -1,223 +1,204 @@
 "use client";
 
-import { useRef, useEffect, useMemo } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import EmergenceRing from "@/components/visuals/EmergenceRing";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Still from "@/components/blackhole/Still";
+import { Panel, PanelHeading, PanelNote, PanelText, PointerHint } from "@/components/cinematic/Panel";
+import MediaBadge from "@/components/topic/MediaBadge";
+import Range from "@/components/ui/Range";
 import { useApp } from "@/context/AppContext";
-import { useTranslation } from "@/lib/i18n";
 import { useIntersectionActive } from "@/hooks/useIntersectionActive";
+import { useRayTracing } from "@/hooks/useRayTracing";
+import { useScrollStage } from "@/hooks/useScrollStage";
+import { ROOM_CELSIUS, meanSpeed } from "@/lib/emergenceTimeline";
+import { useTranslation } from "@/lib/i18n";
 
-function seededRandom(seed: number) {
-  const x = Math.sin(seed * 9999) * 10000;
-  return x - Math.floor(x);
-}
+const EmergenceScene = dynamic(() => import("@/components/blackhole/EmergenceScene"), { ssr: false });
+
+const CUES = {
+  entrance: [-9, -8, 0, 0.07],
+  exit: [0.965, 1, 9, 10],
+  intro: [-0.14, -0.04, 0.065, 0.095],
+  heat: [0.11, 0.145, 0.205, 0.24],
+  molecules: [0.32, 0.355, 0.485, 0.515],
+  question: [0.555, 0.59, 0.64, 0.67],
+  links: [0.665, 0.7, 0.765, 0.79],
+  fabric: [0.845, 0.875, 0.915, 0.94],
+  weavers: [0.95, 0.975, 2, 3],
+} as const;
 
 export default function IntuitionSection() {
   const { locale, reducedMotion, reducedEffects } = useApp();
-  const t = useTranslation(locale);
-  const containerRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const isActive = useIntersectionActive(containerRef);
-  const animate = !reducedMotion && !reducedEffects;
+  const t = useTranslation(locale).intuition;
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const progress = useRef(-0.2);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
+  const able = useRayTracing();
+  const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [celsius, setCelsius] = useState(ROOM_CELSIUS);
+  const near = useIntersectionActive(sectionRef, 0, "120% 0px");
+  const visible = useIntersectionActive(sectionRef, 0);
 
-  const text1Opacity = useTransform(scrollYProgress, [0, 0.15, 0.25, 0.35], [0, 1, 1, 0]);
-  const thermoOpacity = useTransform(scrollYProgress, [0.05, 0.25, 0.35], [0, 1, 0]);
-  const thermoScale = useTransform(scrollYProgress, [0.1, 0.35], [1, 20]);
-  const text2Opacity = useTransform(scrollYProgress, [0.35, 0.45, 0.55, 0.65], [0, 1, 1, 0]);
-  const text3Opacity = useTransform(scrollYProgress, [0.68, 0.78, 0.95, 1], [0, 1, 1, 0]);
-  const ringOpacity = useTransform(scrollYProgress, [0.64, 0.76, 0.95, 1], [0, 1, 1, 0.2]);
-  const ringScale = useTransform(scrollYProgress, [0.64, 0.82], [0.72, 1]);
-  const gridOpacity = useTransform(scrollYProgress, [0.72, 0.82, 0.95, 1], [0, 0.35, 0.35, 0]);
-  const vignetteOpacity = useTransform(scrollYProgress, [0.65, 0.78], [0, 1]);
-
-  const particleCount = useMemo(() => {
-    if (typeof window === "undefined") return 80;
-    return window.matchMedia("(max-width: 768px)").matches ? 60 : 120;
-  }, []);
-
+  const cinematic = !reducedMotion && !reducedEffects && able !== false;
+  const live = cinematic && able === true && near && !failed;
+  const onReady = useCallback(() => setReady(true), []);
+  const onFail = useCallback(() => setFailed(true), []);
   useEffect(() => {
-    if (!animate || !isActive) return;
+    if (!live) setReady(false);
+  }, [live]);
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  useScrollStage({ section: sectionRef, stage: stageRef, cues: CUES, enabled: cinematic && near, progress });
 
-    // Dimensionner avant de placer les particules, sinon elles naissent toutes dans un coin.
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
+  const number = (value: number) => new Intl.NumberFormat(locale === "fr" ? "fr-FR" : "en-GB").format(value);
+  const speed = meanSpeed(celsius);
+  const reading = t.speed.replace("{ms}", number(Math.round(speed))).replace("{kmh}", number(Math.round((speed * 3.6) / 10) * 10));
+  const degrees = `${celsius < 0 ? "−" : ""}${Math.abs(celsius)} °C`;
 
-    let frame: number;
-    const particles = Array.from({ length: particleCount }, (_, i) => ({
-      x: seededRandom(i) * canvas.width,
-      y: seededRandom(i + 100) * canvas.height,
-      vx: (seededRandom(i + 200) - 0.5) * 2,
-      vy: (seededRandom(i + 300) - 0.5) * 2,
-      hue: seededRandom(i + 400) > 0.5 ? 210 : 15,
-    }));
-
-    window.addEventListener("resize", resize);
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.fillStyle = p.hue === 210 ? "rgba(60,160,255,0.8)" : "rgba(255,96,100,0.8)";
-        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      frame = requestAnimationFrame(draw);
-    };
-    draw();
-
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
-    };
-  }, [animate, isActive, particleCount]);
+  if (!cinematic) {
+    const steps = [
+      [t.heatLabel, t.heatTitle, t.heatDesc],
+      [t.moleculeLabel, t.moleculeTitle, t.moleculeDesc],
+      [t.linkLabel, t.linkTitle, t.linkDesc],
+      [t.fabricLabel, t.fabricTitle, t.fabricDesc],
+    ];
+    return (
+      <section ref={sectionRef} id="intuition" className="relative w-full overflow-hidden bg-bg-primary">
+        <div className="relative h-[62vh] min-h-[22rem]">
+          <Still name="emergence" className="absolute inset-0" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-bg-primary" />
+          <h2 className="absolute inset-x-6 top-14 mx-auto max-w-3xl text-center font-sans text-[clamp(1.5rem,3.4vw,2.8rem)] font-light leading-tight text-white">
+            {t.intro}
+          </h2>
+          <MediaBadge kind="rendered" locale={locale} className="absolute bottom-6 left-4" />
+        </div>
+        <div className="mx-auto max-w-5xl px-6 pb-24 pt-10">
+          <div className="grid gap-12 md:grid-cols-2 md:gap-x-16">
+            {steps.map(([label, title, body]) => (
+              <div key={title}>
+                <p className="text-sm font-semibold text-accent-blue">{label}</p>
+                <h3 className="mt-1 font-sans text-4xl font-light tracking-[-0.03em] text-white">{title}</h3>
+                <p className="mt-4 leading-relaxed text-text-secondary">{body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mx-auto mt-16 max-w-2xl text-center">
+            <p className="text-balance font-sans text-2xl font-light text-white md:text-3xl">{t.weavers}</p>
+            <p className="mt-3 text-text-secondary">{t.weaversSub}</p>
+            <p className="mt-6 text-sm text-text-muted">{t.linkNote}</p>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section ref={containerRef} id="intuition" className="relative h-[350vh] w-full bg-bg-primary">
+    <section ref={sectionRef} id="intuition" className="relative h-[600vh] w-full bg-black">
       <div className="sr-only">
-        <h2>{t.intuition.staticTitle}</h2>
-        <p>{t.intuition.text1Title}</p>
-        <p>{t.intuition.text1Desc}</p>
-        <p>{t.intuition.text2Title}</p>
-        <p>{t.intuition.text2Desc}</p>
-        <p>{t.intuition.text3Title}</p>
-        <p>{t.intuition.text3Line1}</p>
-        <p>{t.intuition.text3Line2}</p>
+        <h2>{t.staticTitle}</h2>
+        <p>{t.intro}</p>
+        <h3>{t.heatTitle}</h3>
+        <p>{t.heatDesc}</p>
+        <h3>{t.moleculeTitle}</h3>
+        <p>{t.moleculeDesc}</p>
+        <h3>{t.question}</h3>
+        <p>
+          {t.linkDesc} {t.linkNote}
+        </p>
+        <h3>{t.fabricTitle}</h3>
+        <p>{t.fabricDesc}</p>
+        <p>
+          {t.weavers} {t.weaversSub}
+        </p>
       </div>
 
-      {!animate && (
-        <div className="mx-auto max-w-3xl space-y-16 px-6 py-24" aria-hidden="true">
-          <div>
-            <p className="font-sans text-3xl text-white">{t.intuition.text1Title}</p>
-            <p className="mt-4 text-text-secondary">{t.intuition.text1Desc}</p>
+      <div ref={stageRef} className="sticky top-0 h-screen w-full overflow-hidden bg-black">
+        {failed && <Still name="emergence" className="absolute inset-0" />}
+        {live && (
+          <div className={`absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-100" : "opacity-0"}`}>
+            <EmergenceScene progress={progress} celsius={celsius} active={visible} onReady={onReady} onFail={onFail} />
           </div>
-          <div>
-            <p className="font-sans text-2xl text-accent-red">{t.intuition.text2Title}</p>
-            <p className="mt-4 text-text-secondary">{t.intuition.text2Desc}</p>
-          </div>
-          <div className="relative rounded-[28px] border border-white/[0.06] bg-gradient-to-b from-white/[0.03] to-transparent px-8 py-12 text-center">
-            <p className="mb-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-cyan/70">
-              {t.intuition.emergenceLabel}
-            </p>
-            <p className="bg-gradient-to-br from-white via-accent-cyan to-accent-blue bg-clip-text font-sans text-[clamp(2rem,5vw,3.5rem)] font-light leading-[1.05] tracking-[-0.03em] text-transparent">
-              {t.intuition.text3Title}
-            </p>
-            <p className="mx-auto mt-6 max-w-lg font-sans text-lg font-light leading-relaxed text-white/75">
-              {t.intuition.text3Line1}
-            </p>
-            <div className="mx-auto my-8 h-px w-16 bg-gradient-to-r from-transparent via-accent-blue/50 to-transparent" />
-            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">
-              {t.intuition.text3Line2}
+        )}
+
+        <div data-cue="entrance" aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-10 h-[50vh] bg-gradient-to-b from-bg-primary via-black/70 to-transparent" />
+        <div data-cue="exit" aria-hidden="true" className="invisible pointer-events-none absolute inset-x-0 -bottom-10 h-[38vh] bg-gradient-to-t from-bg-primary to-transparent" />
+
+        <div className="pointer-events-none absolute inset-0 text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.85)]">
+          <div data-cue="intro" aria-hidden="true" className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/80 via-black/40 to-transparent px-6 pb-28 pt-[calc(13vh+2.5rem)] text-center">
+            <p className="mx-auto max-w-[20ch] text-balance font-sans text-[clamp(1.9rem,min(4.6vw,8vh),4.2rem)] font-light leading-[1.06] tracking-[-0.025em]">
+              {t.intro}
             </p>
           </div>
-        </div>
-      )}
 
-      {animate && (
-        <div
-          className="sticky top-0 flex h-screen w-full flex-col items-center justify-center overflow-hidden"
-          aria-hidden="true"
-        >
-          <canvas
-            ref={canvasRef}
-            className="absolute inset-0 z-0 opacity-40"
-            aria-hidden="true"
-          />
+          <Panel cue="heat" side="left">
+            <div aria-hidden="true">
+              <PanelHeading label={t.heatLabel} title={t.heatTitle} tone="text-[#ffb347]" />
+              <PanelText>{t.heatDesc}</PanelText>
+              <div className="mt-[min(1.5rem,2.4vh)] flex max-w-xs items-center gap-3 text-xs text-white/80">
+                {t.cold}
+                <span className="h-2 flex-1 rounded-full bg-[linear-gradient(to_right,#0b0724,#57106e,#bc3754,#f98e09,#fcffa4)]" />
+                {t.hot}
+              </div>
+              <PointerHint mouse={t.heatHint} touch={t.heatHintTouch} />
+            </div>
+          </Panel>
 
-          {/* Beat 1, wrong question */}
-          <motion.div style={{ opacity: text1Opacity }} className="absolute z-20 max-w-2xl px-6 text-center">
-            <p className="font-sans text-[clamp(1.8rem,4vw,3.5rem)] font-light leading-tight tracking-[-0.02em] text-white">
-              {t.intuition.text1Title}
+          <Panel cue="molecules" side="right">
+            <div aria-hidden="true">
+              <PanelHeading label={t.moleculeLabel} title={t.moleculeTitle} tone="text-[#ffb347]" />
+              <PanelText>{t.moleculeDesc}</PanelText>
+            </div>
+            <Range
+              label={t.airTemperature}
+              display={degrees}
+              value={celsius}
+              min={-150}
+              max={600}
+              step={10}
+              onChange={setCelsius}
+              className="mt-[min(1.5rem,2.4vh)] max-w-md"
+            />
+            <p aria-live="polite" className="mt-1 text-sm font-medium tabular-nums text-white">
+              {reading}
             </p>
-            <p className="mt-6 font-sans text-[clamp(0.9rem,1.5vw,1.1rem)] leading-relaxed text-text-secondary">
-              {t.intuition.text1Desc}
-            </p>
-          </motion.div>
+            <div aria-hidden="true">
+              <PanelNote>{t.moleculeNote}</PanelNote>
+            </div>
+          </Panel>
 
-          {/* Beat 2, temperature */}
-          <motion.div style={{ opacity: text2Opacity }} className="absolute z-20 max-w-2xl px-6 text-center">
-            <p className="font-sans text-[clamp(2rem,5vw,4rem)] font-semibold leading-none tracking-[-0.02em] text-accent-red drop-shadow-[0_0_40px_rgba(255,60,60,0.35)]">
-              {t.intuition.text2Title}
-            </p>
-            <p className="mt-6 font-sans text-[clamp(0.95rem,1.8vw,1.2rem)] leading-relaxed text-text-secondary">
-              {t.intuition.text2Desc}
-            </p>
-          </motion.div>
-
-          {/* Beat 3, emergence climax */}
-          <motion.div
-            style={{ opacity: vignetteOpacity }}
-            className="pointer-events-none absolute inset-0 z-[0] bg-[radial-gradient(circle_at_50%_48%,rgba(60,160,255,0.08)_0%,transparent_55%)]"
-            aria-hidden="true"
-          />
-
-          <EmergenceRing opacity={ringOpacity} scale={ringScale} />
-
-          <motion.div
-            style={{ opacity: gridOpacity }}
-            className="pointer-events-none absolute inset-0 z-[2] mix-blend-screen"
-            aria-hidden="true"
-          >
-            <div className="h-full w-full origin-center animate-[spin_120s_linear_infinite] bg-[linear-gradient(rgba(60,160,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(60,160,255,0.12)_1px,transparent_1px)] bg-[size:60px_60px] md:bg-[size:100px_100px] [mask-image:radial-gradient(ellipse_55%_55%_at_50%_50%,#000_15%,transparent_100%)]" />
-          </motion.div>
-
-          <motion.div
-            style={{ opacity: text3Opacity }}
-            className="absolute z-20 flex max-w-[min(92vw,780px)] flex-col items-center px-6 text-center"
-          >
-            <p className="mb-8 text-[11px] font-semibold uppercase tracking-[0.32em] text-accent-cyan/80">
-              {t.intuition.emergenceLabel}
-            </p>
-
-            <p className="bg-gradient-to-br from-white via-[#c8ecff] to-accent-blue bg-clip-text font-sans text-[clamp(2.4rem,6.5vw,4.8rem)] font-light leading-[0.98] tracking-[-0.04em] text-transparent drop-shadow-[0_0_60px_rgba(60,160,255,0.25)]">
-              {t.intuition.text3Title}
-            </p>
-
-            <p className="mx-auto mt-8 max-w-[32ch] font-sans text-[clamp(1rem,2vw,1.25rem)] font-light leading-[1.65] text-white/78">
-              {t.intuition.text3Line1}
-            </p>
-
-            <div className="my-10 flex items-center gap-4">
-              <span className="h-px w-12 bg-gradient-to-r from-transparent to-accent-blue/40" />
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan shadow-[0_0_12px_rgba(0,229,255,0.8)]" />
-              <span className="h-px w-12 bg-gradient-to-l from-transparent to-accent-deep/40" />
+          <div aria-hidden="true">
+            <div data-cue="question" className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/80 via-black/45 to-transparent px-6 pb-24 pt-[calc(11vh+2.5rem)] text-center">
+              <p className="mx-auto max-w-[22ch] text-balance font-sans text-[clamp(1.7rem,min(4.2vw,7.4vh),3.8rem)] font-light leading-[1.06] tracking-[-0.025em]">
+                {t.question}
+              </p>
             </div>
 
-            <p className="max-w-md font-sans text-[clamp(0.65rem,1.2vw,0.8rem)] font-medium uppercase leading-relaxed tracking-[0.24em] text-white/40">
-              {t.intuition.text3Line2}
-            </p>
-          </motion.div>
+            <Panel cue="links" side="left">
+              <PanelHeading label={t.linkLabel} title={t.linkTitle} tone="text-accent-purple" />
+              <PanelText>{t.linkDesc}</PanelText>
+              <div className="mt-3">
+                <PanelNote>{t.linkNote}</PanelNote>
+              </div>
+            </Panel>
 
-          {/* Thermometer visual */}
-          <motion.div
-            style={{ opacity: thermoOpacity, scale: thermoScale }}
-            className="absolute z-10 flex h-64 w-12 flex-col items-center justify-end pt-4"
-          >
-            <div className="relative flex h-40 w-6 justify-center rounded-full border-[1.5px] border-white/20 bg-white/5 p-[2px] backdrop-blur-sm">
-              <div className="absolute bottom-1 h-[60%] w-4 rounded-full bg-gradient-to-t from-accent-red to-accent-deep shadow-[0_0_15px_rgba(255,60,60,0.6)]" />
+            <Panel cue="fabric" side="right">
+              <PanelHeading label={t.fabricLabel} title={t.fabricTitle} tone="text-accent-blue" />
+              <PanelText>{t.fabricDesc}</PanelText>
+              <PointerHint mouse={t.fabricHint} touch={t.fabricHintTouch} />
+            </Panel>
+
+            <div data-cue="weavers" className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/85 via-black/60 to-transparent px-6 pb-28 pt-[calc(11vh+2.5rem)] text-center">
+              <p className="mx-auto max-w-[24ch] text-balance font-sans text-[clamp(1.7rem,min(4.2vw,7.4vh),3.8rem)] font-light leading-[1.06] tracking-[-0.025em]">
+                {t.weavers}
+              </p>
+              <p className="mx-auto mt-4 max-w-[46ch] text-balance text-[clamp(0.95rem,1.4vw,1.2rem)] leading-snug text-white/80">{t.weaversSub}</p>
             </div>
-            <div className="z-10 -mt-2 h-10 w-10 rounded-full border-[1.5px] border-white/20 bg-accent-red shadow-[0_0_20px_rgba(255,60,60,0.8)]" />
-          </motion.div>
+          </div>
 
+          {failed && <MediaBadge kind="rendered" locale={locale} className="absolute bottom-24 left-4 hidden wide:inline-flex" />}
         </div>
-      )}
+      </div>
     </section>
   );
 }

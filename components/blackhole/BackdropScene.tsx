@@ -9,11 +9,23 @@ import { startTilt, tilt, tiltNeedsPermission } from "@/lib/tilt";
 
 type Pose = { distance: number; azimuth: number; elevation: number; shift: number; fov: number };
 
-// Le défilement de l'accueil devient une approche du trou noir : une pose de caméra par section.
-// Dans la section Singularité, trois temps : l'ombre grossit, le disque enveloppe la caméra,
+// Le défilement de l'accueil devient une approche du trou noir : une pose de caméra par repère
+// [section, avancement dans la section], dans l'ordre de KEYFRAMES.
+// Au début de la section Horizon, trois temps : l'ombre grossit, le disque enveloppe la caméra,
 // puis la caméra se retourne vers l'Univers qui se contracte au-dessus de l'horizon.
-const ANCHORS = ["hero", "timeline", "unknowns", "bibliography", "glossary", "singularity"] as const;
-const SINGULARITY_STOPS = [0.45, 0.78, 1];
+// L'épilogue revient à la vue du début.
+const ANCHORS: readonly (readonly [string, number])[] = [
+  ["hero", 0],
+  ["timeline", 0],
+  ["timeline", 0.3],
+  ["timeline", 0.6],
+  ["timeline", 0.85],
+  ["singularity", 0],
+  ["singularity", 0.07],
+  ["singularity", 0.115],
+  ["singularity", 0.15],
+  ["footer", 0],
+];
 export const HERO_POSE: Pose = { distance: 30, azimuth: 0, elevation: 0.15, shift: 0.18, fov: 50 };
 const KEYFRAMES: Pose[] = [
   HERO_POSE,
@@ -25,6 +37,7 @@ const KEYFRAMES: Pose[] = [
   { distance: 3.3, azimuth: 3.6, elevation: 0.07, shift: 0, fov: 74 },
   { distance: 1.6, azimuth: 3.75, elevation: 0.06, shift: 0, fov: 56 },
   { distance: 1.02, azimuth: 3.85, elevation: 0.06, shift: 0, fov: 50 },
+  { distance: 34, azimuth: 4.6, elevation: 0.13, shift: 0.06, fov: 50 },
 ];
 
 export const HERO_DISK = {
@@ -40,16 +53,11 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 function measureAnchors(): number[] | null {
   const tops: number[] = [];
-  for (const id of ANCHORS) {
+  for (const [id, ratio] of ANCHORS) {
     const el = document.getElementById(id);
     if (!el) return null;
-    tops.push(el.getBoundingClientRect().top + window.scrollY);
+    tops.push(el.getBoundingClientRect().top + window.scrollY + (el.offsetHeight - window.innerHeight) * ratio);
   }
-  const singularity = document.getElementById("singularity");
-  if (!singularity) return null;
-  const start = singularity.getBoundingClientRect().top + window.scrollY;
-  const span = singularity.offsetHeight - window.innerHeight;
-  for (const stop of SINGULARITY_STOPS) tops.push(start + span * stop);
   return tops;
 }
 

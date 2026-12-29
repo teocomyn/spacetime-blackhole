@@ -1,3 +1,4 @@
+import { createBall, groundPoint, orbits, rollBall, type Ball, type ScreenPoint } from "@/lib/fabricMotion";
 import { cameraUniforms } from "@/lib/render/camera";
 import type { Uniforms } from "@/lib/render/engine";
 
@@ -35,14 +36,14 @@ export const ACTS = {
 
 export type ConflictState = {
   /** Masse du visiteur sur le tissu. */
-  ball: { x: number; z: number; vx: number; vz: number };
+  ball: Ball;
   touch: { x: number; z: number; force: number };
   /** Effondrement de l'onde au moment d'une mesure. */
   measure: { count: number; at: number; found: [number, number, number]; /** 0 : onde étalée, 1 : réduite à un point. */ shrink: number };
 };
 
 export const createConflictState = (count = 0): ConflictState => ({
-  ball: { x: 3.4, z: 2.2, vx: 0, vz: 0 },
+  ball: createBall(),
   touch: { x: 0, z: 0, force: 0 },
   measure: { count, at: -100, found: [0, 0, 0], shrink: 0 },
 });
@@ -53,7 +54,7 @@ export type ConflictInput = {
   delta: number;
   aspect: number;
   /** Curseur en coordonnées écran (-1 à 1), ou null s'il est absent. */
-  pointer: { x: number; y: number } | null;
+  pointer: ScreenPoint | null;
 };
 
 /** Durée de l'effondrement de l'onde, en secondes. */
@@ -103,32 +104,11 @@ export function conflictUniforms({ p, time, delta, aspect, pointer }: ConflictIn
   const hidden = track(p, [[0.846, 0], [0.856, 1]]);
 
   // Le curseur désigne un point du sol : une masse y roule (relativité), une ride s'y forme (quantique).
-  const cast = (shiftX: number, shiftY: number, ground: number): [number, number] | null => {
-    if (!pointer) return null;
-    const nx = (pointer.x - shiftX) * aspect * pose.uTanFov;
-    const ny = (pointer.y - shiftY) * pose.uTanFov;
-    const d = pose.uCamForward.map((f, i) => f + pose.uCamRight[i] * nx + pose.uCamUp[i] * ny);
-    if (d[1] > -0.03) return null;
-    const t = Math.min((ground - pose.uCamPos[1]) / d[1], 26);
-    return [pose.uCamPos[0] + d[0] * t, pose.uCamPos[2] + d[2] * t];
-  };
-  const ball = state.ball;
-  const goal = p < 0.33 || p > 0.56 ? cast(ax, ay, -0.3) : null;
-  const drift: [number, number] = [Math.cos(time * 0.23 + 0.6) * 3.7, Math.sin(time * 0.23 + 0.6) * 3.1];
-  let [gx, gz] = goal ?? drift;
-  const reach = Math.hypot(gx, gz) || 1;
-  const held = Math.min(Math.max(reach, 1.45), 6.5);
-  gx *= held / reach;
-  gz *= held / reach;
-  // Ressort amorti : la masse a de l'inertie, elle suit le curseur sans s'y coller.
+  rollBall(state.ball, p < 0.33 || p > 0.56 ? groundPoint(pose, pointer, [ax, ay], aspect, -0.3) : null, time, delta);
   const dt = Math.min(delta, 0.05);
-  ball.vx += ((gx - ball.x) * 22 - ball.vx * 7.5) * dt;
-  ball.vz += ((gz - ball.z) * 22 - ball.vz * 7.5) * dt;
-  ball.x += ball.vx * dt;
-  ball.z += ball.vz * dt;
 
   const touch = state.touch;
-  const spot = p > 0.33 && p < 0.72 ? cast(bx, by, -2.25) : null;
+  const spot = p > 0.33 && p < 0.72 ? groundPoint(pose, pointer, [bx, by], aspect, -2.25) : null;
   touch.force += ((spot ? 1 : 0) - touch.force) * Math.min(1, dt * 4);
   if (spot) {
     touch.x += (spot[0] - touch.x) * Math.min(1, dt * 7);
@@ -139,8 +119,6 @@ export function conflictUniforms({ p, time, delta, aspect, pointer }: ConflictIn
   const shrink = age < COLLAPSE ? age / COLLAPSE : age < 1.4 ? 1 : Math.max(0, 1 - (age - 1.4) / 1.6);
   state.measure.shrink = shrink;
 
-  const orbit1 = time * 0.62;
-  const orbit2 = time * 0.36 + 2;
   return {
     ...pose,
     uStar: [
@@ -149,9 +127,8 @@ export function conflictUniforms({ p, time, delta, aspect, pointer }: ConflictIn
       0.6 * (1 - track(p, [[0.705, 0], [0.765, 1]])),
       track(p, [[-0.15, 1.5], [0.05, 2.3], [0.7, 2.3], [0.84, 5]]),
     ],
-    uBall: [ball.x, ball.z, 0.6 * track(p, [[-0.1, 0], [0.06, 1], [0.7, 1], [0.76, 0]])],
-    uPlanets: [Math.cos(orbit1) * 2.35, Math.sin(orbit1) * 2.35, Math.cos(orbit2) * 4.1, Math.sin(orbit2) * 4.1],
-    uOrbits: [2.35, orbit1, 4.1, orbit2],
+    uBall: [state.ball.x, state.ball.z, 0.6 * track(p, [[-0.1, 0], [0.06, 1], [0.7, 1], [0.76, 0]])],
+    ...orbits(time),
     uFoam: track(p, [[0.64, 0], [0.72, 0.16], [0.84, 0.85]]),
     uHeat: track(p, [[0.68, 0], [0.84, 1]]),
     uSeam: [seam, rough, glow],

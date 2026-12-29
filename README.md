@@ -6,7 +6,7 @@ Développé par **Teo Comyn**, [github.com/teocomyn/spacetime-blackhole](https:/
 
 ## Fonctionnalités
 
-- **Expérience** (`/` et `/en`) : scrollytelling (Framer Motion et moteur 3D maison) avec alternative statique, simulation 3D, chapitres, reprise de lecture.
+- **Expérience** (`/` et `/en`) : scrollytelling (Framer Motion et moteur 3D maison) avec alternative statique, laboratoire de trois expériences 3D, chapitres, reprise de lecture.
 - **Pages thématiques** : trous noirs, tomber dedans, rayonnement de Hawking, paradoxe de l'information, ondes gravitationnelles, découvertes de James Webb, trous blancs et trous de ver, Interstellar. Deux niveaux de lecture (« Découvrir » / « Approfondir ») et FAQ.
 - **Créer un trou noir** (`/creer-un-trou-noir`) : trou noir en rotation calculé en direct, lien à partager, export en fond d'écran, code à intégrer (`/embed/fr`, `/embed/en`).
 - **Outils** : calculateur (rayon de Schwarzschild, température de Hawking, évaporation, entropie), comparateur de taille, quiz à trois niveaux, courbe de Page interactive, fusion de GW150914 en 3D et en son, traversée d'un trou de ver.
@@ -14,7 +14,7 @@ Développé par **Teo Comyn**, [github.com/teocomyn/spacetime-blackhole](https:/
 - **Références** : glossaire, sources et méthode, ressources pour les enseignants.
 - **Bilingue FR/EN** par l'URL (`/…` et `/en/…`), balises hreflang, sitemap bilingue.
 - **SEO** : métadonnées par page, JSON-LD (Article, FAQPage, BreadcrumbList, DefinedTermSet), images de partage `/social/fr` et `/social/en`.
-- **Sobriété** : canvas 3D et vidéos actifs seulement à l'écran, hls.js chargé à la demande, vidéos coupées en mode économie de données.
+- **Sobriété** : scènes 3D calculées seulement à l'écran, qualité adaptée à l'appareil, image fixe si la carte graphique ne suffit pas.
 
 ## Structure
 
@@ -28,7 +28,7 @@ Développé par **Teo Comyn**, [github.com/teocomyn/spacetime-blackhole](https:/
 ## Stack
 
 - Next.js 14 (App Router)
-- WebGL 2 pour les trous noirs ; Three.js, @react-three/fiber et @react-three/drei pour la simulation d'accueil
+- WebGL 2, sans bibliothèque 3D (`lib/render/`)
 - Framer Motion
 - Tailwind CSS, next/font
 

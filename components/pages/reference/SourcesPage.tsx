@@ -48,8 +48,8 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
         <p className="flex flex-wrap items-center gap-3">
           <MediaBadge kind="artistic" locale={locale} />
           {fr
-            ? "Les vidéos d'ambiance de l'expérience sont des illustrations artistiques : elles évoquent les trous noirs sans en être des images réelles ni des simulations."
-            : "The ambient videos in the experience are artistic illustrations: they evoke black holes without being real images or simulations of them."}
+            ? "Le tissu de l'espace, les molécules, le pont entre deux régions et l'horizon couvert de bits sont des illustrations animées : elles rendent une idée visible, sans être des images réelles ni des simulations exactes. Les trous noirs entourés d'un disque, eux, sont calculés rayon par rayon."
+            : "The fabric of space, the molecules, the bridge between two regions and the horizon covered in bits are animated illustrations: they make an idea visible, without being real images or exact simulations. The black holes surrounded by a disc, however, are computed ray by ray."}
         </p>
         <p className="flex flex-wrap items-center gap-3">
           <MediaBadge kind="synthesized" locale={locale} />
@@ -59,8 +59,8 @@ export default function SourcesPage({ locale }: { locale: Locale }) {
         </p>
         <p>
           {fr
-            ? "Les trous noirs en 3D suivent la trajectoire réelle des rayons lumineux, autour d'un trou noir sans rotation (Schwarzschild) ou en rotation (Kerr) ; les couleurs, le contraste et la texture du disque sont stylisés, et les jets sont une illustration. Pour deux trous noirs qui fusionnent, les déviations sont simplement additionnées, une approximation. Le trou de ver est celui d'Ellis, une solution mathématique. La simulation de réseau de qubits est une métaphore pédagogique, pas un calcul physique."
-            : "The 3D black holes follow the real paths of light rays, around a non-spinning (Schwarzschild) or spinning (Kerr) black hole; the disk's colours, contrast and texture are stylised, and the jets are an illustration. For two merging black holes, the deflections are simply added up, an approximation. The wormhole is the Ellis one, a mathematical solution. The qubit network simulation is a teaching metaphor, not a physics calculation."}
+            ? "Les trous noirs en 3D suivent la trajectoire réelle des rayons lumineux, autour d'un trou noir sans rotation (Schwarzschild) ou en rotation (Kerr) ; les couleurs, le contraste et la texture du disque sont stylisés, et les jets sont une illustration. Pour deux trous noirs qui fusionnent, les déviations sont simplement additionnées, une approximation. Le trou de ver est celui d'Ellis, une solution mathématique. Le réseau de liens que l'on coupe dans le laboratoire est une métaphore pédagogique, pas un calcul physique."
+            : "The 3D black holes follow the real paths of light rays, around a non-spinning (Schwarzschild) or spinning (Kerr) black hole; the disk's colours, contrast and texture are stylised, and the jets are an illustration. For two merging black holes, the deflections are simply added up, an approximation. The wormhole is the Ellis one, a mathematical solution. The network of links you cut in the lab is a teaching metaphor, not a physics calculation."}
         </p>
       </div>
 

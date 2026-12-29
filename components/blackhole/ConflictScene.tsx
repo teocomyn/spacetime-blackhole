@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, type MutableRefObject } from "react";
 import RayCanvas, { type FrameInfo } from "./RayCanvas";
 import { conflictUniforms, createConflictState, recordMeasure } from "@/lib/conflictTimeline";
-import { pointer, startPointerTracking } from "@/lib/pointer";
+import { pointerOver, startPointerTracking } from "@/lib/pointer";
 import { CONFLICT, conflictPoints, measuredPosition } from "@/lib/render/conflict";
 
 interface Props {
@@ -35,14 +35,7 @@ export default function ConflictScene({ progress, measures, active, onReady, onF
       if (measures > s.measure.count) {
         recordMeasure(s, measures, time, measuredPosition(points, measures - 1));
       }
-      // La toile n'occupe pas toujours tout l'écran (arrivée et sortie de la section) : curseur relatif à elle.
-      const top = ref.current?.getBoundingClientRect().top ?? 0;
-      const y = 1 - ((pointer.clientY - top) / height) * 2;
-      const over = pointer.active && Math.abs(y) <= 1;
-      return conflictUniforms(
-        { p, time, delta, aspect: width / height, pointer: over ? { x: (pointer.clientX / width) * 2 - 1, y } : null },
-        s
-      );
+      return conflictUniforms({ p, time, delta, aspect: width / height, pointer: pointerOver(ref.current, width, height) }, s);
     },
     [progress, measures, points]
   );

@@ -2,7 +2,7 @@
 
 Updated: 2026-12-29
 Agent/tool: Claude Code
-Branch: main (feat/conflict-cinematic poussée en avance rapide le 2026-12-29, avec l'accord de Teo)
+Branch: main (feat/coherent-journey fusionnée en avance rapide le 2026-12-29)
 
 ## Completed
 
@@ -12,7 +12,11 @@ Branch: main (feat/conflict-cinematic poussée en avance rapide le 2026-12-29, a
 
 - Refonte de la section « Conflit » (branche `feat/conflict-cinematic`) : tissu 3D où le curseur a une masse, orbitale d'hydrogène à mesurer, face-à-face, plongée de 10⁰ à 10⁻³⁵ m, équations qui volent en éclats, débris en ∞. GSAP supprimé. Particules de la section Intuition réparties sur tout l'écran.
 
+- Accueil unifié (branche `feat/coherent-journey`) : section Émergence réécrite (chaleur, molécules, liens, tissu), Laboratoire à trois expériences sur le moteur maison, final Horizon où l'on jette son nom dans le trou noir, Inconnus en « ce qu'on sait / ce qui manque », frise avec une analogie « En clair » par découverte, cartes illustrées, épilogue sur le trou noir du début. three.js et hls.js supprimés (68 paquets).
+
 ## Validation
+
+- Accueil unifié, build de production : lint et types OK ; 40 adresses et 34 images en 200 ; aucune erreur en console ; vérifié en 1440 × 860, 820 × 1180, 390 × 844 et 844 × 390, en français et sur une partie des sections en anglais, avec mouvement réduit et sans carte graphique. 49 à 60 images/s en 1440 × 860 densité 2 (M3 Pro, machine très chargée). Non testé sur un vrai téléphone.
 
 - Refonte « Conflit » : 60 images/s en 2652 × 1584 sur toute la séquence, dans les deux sens (M3 Pro) ; vérifiée en 1440 × 860, 2000 × 1180, 820 × 1180, 390 × 844 et 844 × 390, FR et EN, mouvement réduit et rendu logiciel ; 32 pages en 200 ; aucune erreur en console. Non testée sur un vrai téléphone.
 

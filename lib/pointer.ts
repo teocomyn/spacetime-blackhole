@@ -53,3 +53,13 @@ export function startPointerTracking() {
     pointer.active = false;
   });
 }
+
+/** Pointeur en coordonnées de la toile (-1 à 1, y vers le haut), ou null s'il est ailleurs. */
+export function pointerOver(element: Element | null, width: number, height: number) {
+  if (!pointer.active) return null;
+  // La toile n'occupe pas toujours tout l'écran (arrivée et sortie d'une section).
+  const rect = element?.getBoundingClientRect();
+  const x = ((pointer.clientX - (rect?.left ?? 0)) / width) * 2 - 1;
+  const y = 1 - ((pointer.clientY - (rect?.top ?? 0)) / height) * 2;
+  return Math.abs(x) <= 1 && Math.abs(y) <= 1 ? { x, y } : null;
+}

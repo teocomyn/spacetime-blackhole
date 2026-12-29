@@ -2,11 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Les couleurs viennent de PALETTE, dans tailwind.config.ts. */
-  --bg-panel: rgba(5, 6, 16, 0.85);
-}
-
 body {
   color: var(--text-primary);
   background-color: var(--bg-primary);
@@ -261,4 +256,39 @@ a:focus-visible {
 }
 .equation [data-glyph] {
   display: inline-flex;
+}
+
+/* Curseur de réglage des scènes 3D. */
+.scene-range {
+  appearance: none;
+  height: 36px;
+  background: transparent;
+  cursor: pointer;
+}
+.scene-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--fill, 50%), rgba(255, 255, 255, 0.28) var(--fill, 50%));
+}
+.scene-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #fff var(--fill, 50%), rgba(255, 255, 255, 0.28) var(--fill, 50%));
+}
+.scene-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+.scene-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
 }

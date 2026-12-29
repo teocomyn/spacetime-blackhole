@@ -65,10 +65,10 @@ export default function SiteNav() {
             <a
               href={`#${id}`}
               data-section={id}
-              className={`flex min-h-[32px] items-center whitespace-nowrap rounded-full px-3 font-sans text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
+              className={`flex min-h-[32px] items-center whitespace-nowrap rounded-full px-3 font-sans text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan ${
                 activeId === id
                   ? "bg-accent-blue/20 text-accent-cyan"
-                  : "text-text-muted hover:text-text-secondary"
+                  : "text-white/70 hover:text-white"
               }`}
               aria-current={activeId === id ? "true" : undefined}
             >
@@ -82,10 +82,10 @@ export default function SiteNav() {
             onClick={() => setReducedEffects(!reducedEffects)}
             aria-pressed={reducedEffects}
             aria-label={t.reduceEffects}
-            className="flex min-h-[32px] items-center rounded-full px-2.5 font-sans text-[11px] text-text-muted hover:text-text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            className="flex min-h-[32px] items-center rounded-full whitespace-nowrap px-2.5 font-sans text-[13px] text-white/70 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
             title={t.reduceEffects}
           >
-            {reducedEffects ? "FX−" : "FX+"}
+            {reducedEffects ? t.effectsReduced : t.effectsFull}
           </button>
         </li>
       </ul>

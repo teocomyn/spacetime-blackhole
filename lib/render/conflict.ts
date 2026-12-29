@@ -1,12 +1,14 @@
 import { COMMON, HEADER, NOISE } from "./glsl";
 import { orbitalSampler } from "@/lib/orbitals";
+import { seeded } from "@/lib/random";
 import type { PointsLayer } from "./engine";
 
 // Section « Conflit » de l'accueil : à gauche de la faille, un tissu lisse creusé par des masses (analogie
 // classique de la relativité générale) ; à droite, un nuage de points tirés selon |ψ|² pour l'hydrogène.
 // Les deux mondes partagent la même caméra, puis se mélangent, s'effondrent et explosent.
 
-const WORLD = /* glsl */ `
+/** Le tissu de l'espace-temps : hauteur en chaque point du sol, creusée par une étoile, deux planètes et la masse du visiteur. */
+export const FABRIC = /* glsl */ `
 /** x : profondeur du puits central, y : douceur du fond, z : rayon de l'étoile, w : lumière de l'étoile. */
 uniform vec4 uStar;
 /** Masse du visiteur : position au sol (x, z), force. */
@@ -14,16 +16,6 @@ uniform vec3 uBall;
 /** Deux planètes : positions au sol. */
 uniform vec4 uPlanets;
 uniform float uFoam;
-/** x : position de la faille, y : irrégularité, z : éclat. */
-uniform vec3 uSeam;
-uniform vec2 uAxis;
-/** Pénombre au centre, sous les équations. */
-uniform float uShade;
-
-float shade(vec2 ndc) {
-  vec2 q = vec2(ndc.x * min(uAspect, 1.7) / 1.15, ndc.y / 0.42);
-  return 1.0 - uShade * exp(-dot(q, q) * dot(q, q));
-}
 
 float well(vec2 d, float m, float e) {
   return -m / sqrt(dot(d, d) + e * e);
@@ -42,6 +34,19 @@ float fabric(vec2 p) {
   }
   return h;
 }
+`;
+
+const SEAM = /* glsl */ `
+/** x : position de la faille, y : irrégularité, z : éclat. */
+uniform vec3 uSeam;
+uniform vec2 uAxis;
+/** Pénombre au centre, sous les équations. */
+uniform float uShade;
+
+float shade(vec2 ndc) {
+  vec2 q = vec2(ndc.x * min(uAspect, 1.7) / 1.15, ndc.y / 0.42);
+  return 1.0 - uShade * exp(-dot(q, q) * dot(q, q));
+}
 
 // Positif du côté de la relativité, négatif du côté quantique.
 float seamField(vec2 ndc) {
@@ -54,17 +59,10 @@ float seamField(vec2 ndc) {
 }
 `;
 
-export const CONFLICT = /* glsl */ `${HEADER}${COMMON}
-uniform float uPixels;
-uniform vec2 uShiftA;
-uniform vec2 uShiftB;
+/** Rendu du tissu, de son étoile et de ses astres : `relativity(ndc, px)`. À placer après COMMON et FABRIC. */
+export const RELATIVITY = /* glsl */ `
 uniform vec4 uOrbits;
-uniform vec3 uMeasure;
-uniform float uFlash;
-uniform float uBlast;
-uniform float uVoid;
 uniform float uHeat;
-${WORLD}
 
 const int MARCH = 110;
 
@@ -213,6 +211,17 @@ vec3 relativity(vec2 ndc, float px) {
   col += sun * (0.05 / (miss * miss + 0.35) + 0.018 * exp(-miss * 0.7));
   return col;
 }
+`;
+
+export const CONFLICT = /* glsl */ `${HEADER}${COMMON}
+uniform float uPixels;
+uniform vec2 uShiftA;
+uniform vec2 uShiftB;
+uniform vec3 uMeasure;
+uniform float uFlash;
+uniform float uBlast;
+uniform float uVoid;
+${FABRIC}${SEAM}${RELATIVITY}
 
 vec3 quantum(vec2 ndc, float px) {
   vec3 rd = cameraRay(ndc);
@@ -299,7 +308,7 @@ uniform float uBlast;
 uniform float uInfinity;
 uniform float uQuantum;
 ${NOISE}
-${WORLD}
+${FABRIC}${SEAM}
 
 const float TAU = 6.2831853;
 
@@ -445,7 +454,8 @@ void main() {
 }
 `;
 
-const POINTS_FRAGMENT = /* glsl */ `${HEADER}
+/** Point lumineux doux. */
+export const POINTS_FRAGMENT = /* glsl */ `${HEADER}
 in vec3 vColor;
 out vec4 outColor;
 uniform float uWeight;
@@ -460,12 +470,7 @@ const ORBITAL_SCALE = 0.069;
 
 /** Points de l'orbitale d'abord (les premiers servent d'impacts de mesure), mer de points ensuite. */
 export function conflictPoints(cloud: number, sea: number, seed = 20261229): PointsLayer {
-  const random = () => {
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
+  const random = seeded(seed);
   const side = Math.round(Math.sqrt(sea));
   const count = cloud + side * side;
   const data = new Float32Array(count * 12);

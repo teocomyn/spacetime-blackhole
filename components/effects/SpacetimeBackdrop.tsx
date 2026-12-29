@@ -9,7 +9,7 @@ import { useRayTracing } from "@/hooks/useRayTracing";
 const BackdropScene = dynamic(() => import("@/components/blackhole/BackdropScene"), { ssr: false });
 
 // Sections dont le fond est transparent : le trou noir n'est rendu que lorsque l'une d'elles est à l'écran.
-const SEE_THROUGH = ["hero", "timeline", "unknowns", "bibliography", "glossary", "singularity"];
+const SEE_THROUGH = ["hero", "timeline", "singularity-plunge", "footer"];
 
 export default function SpacetimeBackdrop() {
   const { reducedEffects, reducedMotion } = useApp();

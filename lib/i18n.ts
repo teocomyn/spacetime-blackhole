@@ -5,6 +5,8 @@ type Dictionary = {
   skipLink: string;
   navAria: string;
   reduceEffects: string;
+  effectsFull: string;
+  effectsReduced: string;
   langToggle: string;
   hero: {
     credit: string;
@@ -45,59 +47,87 @@ type Dictionary = {
   };
   intuition: {
     staticTitle: string;
-    emergenceLabel: string;
-    text1Title: string;
-    text1Desc: string;
-    text2Title: string;
-    text2Desc: string;
-    text3Title: string;
-    text3Line1: string;
-    text3Line2: string;
+    intro: string;
+    heatLabel: string;
+    heatTitle: string;
+    heatDesc: string;
+    heatHint: string;
+    heatHintTouch: string;
+    cold: string;
+    hot: string;
+    moleculeLabel: string;
+    moleculeTitle: string;
+    moleculeDesc: string;
+    moleculeNote: string;
+    airTemperature: string;
+    speed: string;
+    question: string;
+    linkLabel: string;
+    linkTitle: string;
+    linkDesc: string;
+    linkNote: string;
+    fabricLabel: string;
+    fabricTitle: string;
+    fabricDesc: string;
+    fabricHint: string;
+    fabricHintTouch: string;
+    weavers: string;
+    weaversSub: string;
   };
   simulation: {
-    loading: string;
-    disclaimer: string;
-    panelTitle: string;
-    collapse: string;
-    expand: string;
-    modes: Record<
-      SimMode,
-      { label: string; desc: string; aria: string }
-    >;
+    kicker: string;
+    title: string;
+    modes: Record<SimMode, { label: string; aria: string; question: string; desc: string; note: string }>;
     entanglement: string;
     mass: string;
+    suns: string;
     epr: string;
+    cut: string;
     rebuild: string;
-    links: string;
+    whole: string;
+    torn: string;
+    dust: string;
+    horizon: string;
+    bridgeOpen: string;
+    bridgeThin: string;
+    bridgeBroken: string;
   };
   timeline: {
+    clear: string;
     title: string;
     subtitle: string;
   };
   unknowns: {
-    title: string;
-    subtitle: string;
-  };
-  bibliography: {
-    title: string;
-    subtitle: string;
-  };
-  glossary: {
+    known: string;
+    missing: string;
     title: string;
     subtitle: string;
   };
   finale: {
-    aria: string;
-    label: string;
-    line1: string;
-    line2: string;
-    body: string;
+    opening: string;
+    openingSub: string;
+    surfaceLabel: string;
+    surfaceTitle: string;
+    surfaceDesc: string;
+    surfaceNote: string;
+    throwLabel: string;
+    throwTitle: string;
+    throwDesc: string;
+    throwInput: string;
+    throwGo: string;
+    throwAgain: string;
+    throwRead: string;
+    throwNote: string;
+    you: string;
+    leak: string;
+    leakSub: string;
+    closing: string;
+    closingSub: string;
     cta: string;
     ambientOn: string;
     ambientOff: string;
   };
   footer: {
-    epilogue: string;
     line1: string;
     line1b: string;
     line2: string;
@@ -120,6 +150,8 @@ export const translations: Record<Locale, Dictionary> = {
     skipLink: "Aller au contenu principal",
     navAria: "Navigation des sections",
     reduceEffects: "Réduire les effets",
+    effectsFull: "Effets complets",
+    effectsReduced: "Effets réduits",
     langToggle: "English",
     hero: {
       credit: "Développé par Teo Comyn",
@@ -142,23 +174,23 @@ export const translations: Record<Locale, Dictionary> = {
         "Pour la mécanique quantique, tout est grain et hasard. Avant la mesure, une particule n'a pas de position précise, seulement des probabilités.",
       text3Title: "Mais quand on essaie de les combiner…",
       text3Desc:
-        "C'est pourtant indispensable pour décrire le cœur d'un trou noir ou le Big Bang. Comment quantifier l'acteur qui est aussi la scène ?",
+        "C'est pourtant indispensable pour décrire le cœur d'un trou noir ou le Big Bang. Comment quantifier l'acteur qui est aussi la scène ?",
       explosion: "Les équations explosent.",
       text4: "On obtient des infinis. Incontrôlables.",
       grLabel: "Relativité générale",
       grYear: "1915",
       grSub: "Continu, lisse, déformable",
-      grHint: "Votre curseur a une masse : promenez-la sur le tissu.",
-      grHintTouch: "Glissez le doigt : il a une masse et creuse le tissu.",
-      grNote: "Analogie : la vraie courbure touche l'espace et le temps, pas une nappe.",
+      grHint: "Votre curseur a une masse : promenez-la sur le tissu.",
+      grHintTouch: "Glissez le doigt : il a une masse et creuse le tissu.",
+      grNote: "Analogie : la vraie courbure touche l'espace et le temps, pas une nappe.",
       qmLabel: "Mécanique quantique",
       qmYear: "1926",
       qmSub: "Discret, probabiliste, granulaire",
-      qmNote: "Nuage calculé : où trouver l'électron d'un atome d'hydrogène (état 4f).",
+      qmNote: "Nuage calculé : où trouver l'électron d'un atome d'hydrogène (état 4f).",
       measure: "Mesurer la particule",
       measureHint: "L'onde se réduira à un seul point, tiré au sort.",
-      measureOne: "1 mesure. Recommencez : le point tombera ailleurs.",
-      measureMany: "{n} mesures. Chaque point est dû au hasard ; ensemble, ils redessinent le nuage.",
+      measureOne: "1 mesure. Recommencez : le point tombera ailleurs.",
+      measureMany: "{n} mesures. Chaque point est dû au hasard ; ensemble, ils redessinent le nuage.",
       scales: {
         atom: "un atome",
         proton: "un proton",
@@ -169,91 +201,119 @@ export const translations: Record<Locale, Dictionary> = {
     },
     intuition: {
       staticTitle: "L'émergence de l'espace-temps",
-      emergenceLabel: "[ émergence ]",
-      text1Title: "Et si la question elle-même était mal posée ?",
-      text1Desc:
-        "On cherche à \"marier\" la gravité et la mécanique quantique. Mais c'est comme demander comment marier la température et les atomes.",
-      text2Title: "La température n'est pas fondamentale.",
-      text2Desc:
-        "Elle n'existe pas au niveau microscopique. C'est une illusion statistique qui émerge de l'agitation d'un très grand nombre de molécules.",
-      text3Title: "L'espace-temps est la même chose.",
-      text3Line1: "Pas une scène fixe. Pas un ingrédient fondamental de l'univers.",
-      text3Line2: "Une illusion macroscopique qui émerge de l'information quantique.",
+      intro: "Et si on posait la mauvaise question ?",
+      heatLabel: "L'air, vu par une caméra thermique",
+      heatTitle: "La chaleur",
+      heatDesc: "La température semble lisse, continue, présente partout. On la mesure, on la sent sur la peau. Difficile d'imaginer plus réel. Approchons-nous.",
+      heatHint: "Passez la souris : votre main réchauffe l'air.",
+      heatHintTouch: "Glissez le doigt : votre main réchauffe l'air.",
+      cold: "Froid",
+      hot: "Chaud",
+      moleculeLabel: "Un milliard de fois plus près",
+      moleculeTitle: "L'agitation",
+      moleculeDesc: "La température a disparu. Il ne reste que des molécules qui filent et se croisent. Une molécule seule n'est ni chaude ni froide : elle a une vitesse, c'est tout. La température, c'est l'agitation moyenne de la foule.",
+      moleculeNote: "Tailles et vitesses ne sont pas à l'échelle. Un centimètre cube d'air contient environ 25 milliards de milliards de molécules.",
+      airTemperature: "Température de l'air",
+      speed: "Vitesse moyenne d'une molécule : {ms} m/s, soit {kmh} km/h.",
+      question: "Et si l'espace fonctionnait de la même façon ?",
+      linkLabel: "Intrication quantique",
+      linkTitle: "Les liens",
+      linkDesc: "Remplacez les molécules par des particules quantiques. Certaines sont intriquées : elles partagent un seul et même état, même très loin l'une de l'autre. Ici, il n'y a encore ni haut, ni bas, ni distance. Seulement qui est relié à qui.",
+      linkNote: "L'idée vient de calculs faits dans des univers modèles (Ryu et Takayanagi 2006, Van Raamsdonk 2010). Pour le nôtre, c'est une piste, pas une certitude.",
+      fabricLabel: "Vu de loin",
+      fabricTitle: "L'espace",
+      fabricDesc: "Dépliez ce réseau et un tissu apparaît. Très intriqué voudrait dire proche. Peu intriqué, lointain. La distance ne serait qu'une façon de compter les liens.",
+      fabricHint: "Passez la souris : le tissu plie, comme dans la scène d'Einstein.",
+      fabricHintTouch: "Glissez le doigt : le tissu plie, comme dans la scène d'Einstein.",
+      weavers: "L'espace ne serait pas le décor. Il serait tissé par les acteurs.",
+      weaversSub: "Comme la température : bien réel, mesurable, mais pas fondamental.",
     },
     simulation: {
-      loading: "Chargement de la simulation WebGL…",
-      disclaimer:
-        "Visualisation conceptuelle, métaphore pédagogique, pas une simulation numérique des équations de la physique.",
-      panelTitle: "Tableau de contrôle",
-      collapse: "Masquer les contrôles",
-      expand: "Afficher les contrôles",
+      kicker: "Laboratoire",
+      title: "À vous de déchirer l'espace.",
       modes: {
         entanglement: {
-          label: "Réseau d'intrication",
-          desc: "L'espace-temps émerge des liens d'intrication quantique entre qubits. La distance devient l'inverse de l'intrication.",
-          aria: "Mode réseau d'intrication",
+          label: "Couper les liens",
+          aria: "Tissu de l'espace tenu par des liens d'intrication",
+          question: "Que reste-t-il de l'espace sans intrication ?",
+          desc: "Chaque fil est un lien d'intrication. Retirez-en quelques-uns : le tissu tient bon. Continuez : il se morcelle, et chaque morceau part à la dérive. Entre eux, le mot « distance » n'aurait plus de sens.",
+          note: "Modèle simplifié : un réseau dont on retire des liens au hasard. En 2010, Mark Van Raamsdonk a montré, dans un univers modèle, que retirer l'intrication coupe l'espace en deux.",
         },
         blackhole: {
-          label: "Trou noir (effondrement)",
-          desc: "Quand l'intrication se concentre excessivement, la géométrie s'effondre. Un trou noir se forme et déchire l'espace-temps.",
-          aria: "Mode trou noir",
+          label: "Ajouter de la masse",
+          aria: "Trou noir. Faites glisser pour tourner autour, ou utilisez les flèches du clavier.",
+          question: "Et si on serre trop de matière au même endroit ?",
+          desc: "Tassez assez de matière dans assez peu de place et l'espace se referme sur elle. La frontière s'appelle l'horizon : passé cette limite, même la lumière ne ressort plus. Deux fois plus de masse, horizon deux fois plus grand.",
+          note: "Image calculée : chaque pixel suit un rayon de lumière dévié, pour un trou noir sans rotation vu depuis 1 000 km. Faites glisser pour tourner autour.",
         },
         wormhole: {
-          label: "ER = EPR (Trou de ver)",
-          desc: "Deux régions très intriquées mais éloignées créent un pont d'Einstein-Rosen, un raccourci dans l'espace-temps émergent.",
-          aria: "Mode trou de ver ER=EPR",
-        },
-        decoherence: {
-          label: "Décohérence",
-          desc: "Si l'intrication se brise, l'espace-temps se déconnecte. Sans intrication → pas de géométrie → pas de gravité.",
-          aria: "Mode décohérence",
+          label: "Relier deux régions",
+          aria: "Pont entre deux régions de l'espace. Faites glisser pour tourner autour, ou utilisez les flèches du clavier.",
+          question: "Et si l'intrication creusait un passage ?",
+          desc: "Voici deux régions de l'espace, très intriquées entre elles. En 2013, Juan Maldacena et Leonard Susskind ont proposé que ce lien soit un trou de ver. Baissez l'intrication : le pont s'allonge, s'amincit, puis cède.",
+          note: "ER = EPR est une conjecture, pas un résultat établi. Et ce pont-là ne se traverse pas : il se pince avant que la lumière ait fini de passer.",
         },
       },
-      entanglement: "Intrication globale",
+      entanglement: "Liens encore en place",
       mass: "Masse du trou noir",
-      epr: "Intrication EPR",
-      rebuild: "Reconstruire l'espace-temps",
-      links: "Liens",
+      suns: "{n} soleils",
+      epr: "Intrication entre les deux régions",
+      cut: "Tout couper",
+      rebuild: "Retisser l'espace",
+      whole: "{n} du réseau tient d'un seul bloc : c'est encore un espace.",
+      torn: "Le plus gros morceau ne contient plus que {n} du réseau.",
+      dust: "Il n'y a plus d'espace. Seulement des points sans voisins.",
+      horizon: "Son horizon mesure {km} km de rayon.",
+      bridgeOpen: "Le pont est ouvert.",
+      bridgeThin: "Le pont s'étire et s'amincit.",
+      bridgeBroken: "Le pont a cédé : deux espaces séparés.",
     },
     timeline: {
+      clear: "En clair",
       title: "Un changement de paradigme",
       subtitle: "Cinquante ans d'indices convergents",
     },
     unknowns: {
+      known: "Ce qu'on sait",
+      missing: "Ce qui manque",
       title: "Ce que l'on ne sait pas",
       subtitle:
         "Beaucoup de physiciens pensent que la direction est la bonne. Mais connaître la direction n'est pas la même chose que trouver le chemin.",
     },
-    bibliography: {
-      title: "Pour aller plus loin",
-      subtitle: "Articles fondateurs et lectures recommandées",
-    },
-    glossary: {
-      title: "Glossaire",
-      subtitle: "Termes clés de la physique holographique",
-    },
     finale: {
-      aria: "Singularité, immersion trou noir",
-      label: "[ singularité ]",
-      line1: "Au-delà de l'horizon,",
-      line2: "l'information ne disparaît pas.",
-      body: "Les trous noirs ne sont pas des puits sans fond. Ils encodent tout ce qui tombe en eux sur leur surface, une projection holographique où l'espace-temps émerge de l'intrication.",
-      cta: "Explorer les horizons",
-      ambientOn: "Activer l'ambiance",
-      ambientOff: "Couper l'ambiance",
+      opening: "Que devient ce qui tombe dans un trou noir ?",
+      openingSub: "Suivez la chute jusqu'à l'horizon, la limite sans retour.",
+      surfaceLabel: "La surface",
+      surfaceTitle: "Une peau de bits.",
+      surfaceDesc: "Un carton deux fois plus grand dans chaque sens contient huit fois plus de livres : tout dépend du volume. Pas pour un trou noir. D'après les calculs, ce qu'il peut retenir dépend de sa surface, comme si tout ce qui tombe dedans s'écrivait sur la peau.",
+      surfaceNote: "Pour une masse solaire : environ 1,5 × 10⁷⁷ bits. Vue d'artiste : en vrai, on ne verrait qu'une ombre.",
+      throwLabel: "À vous",
+      throwTitle: "Jetez-y votre nom.",
+      throwDesc: "Écrivez un mot, puis lâchez-le. Ses lettres tombent, se mélangent et se répandent sur tout l'horizon, qui grandit pour leur faire de la place.",
+      throwInput: "Votre prénom, ou un autre mot",
+      throwGo: "Lâcher",
+      throwAgain: "Recommencer",
+      throwRead: "« {word} » pèse {bits} bits. L'horizon devrait gagner au moins {area} m².",
+      throwNote: "À l'écran, la croissance est énormément exagérée. Votre mot ne quitte pas votre navigateur.",
+      you: "Vous",
+      leak: "Puis le trou noir s'évapore.",
+      leakSub: "En 1974, Stephen Hawking montre qu'un trou noir perd peu à peu sa masse en rayonnant. D'après ses calculs, ce rayonnement ne dirait rien de ce qui est tombé. Votre nom serait effacé pour toujours, ce que la physique quantique interdit.",
+      closing: "Rien ne serait perdu. Seulement brouillé.",
+      closingSub: "Depuis 2019, de nouveaux calculs indiquent que l'information ressortirait, dispersée dans le rayonnement. Comme un livre brûlé : en théorie, la fumée et les cendres contiennent encore tout le texte. Comment elle sort, personne ne le sait.",
+      cta: "Le paradoxe, pas à pas",
+      ambientOn: "Activer le son",
+      ambientOff: "Couper le son",
     },
     footer: {
-      epilogue: "[ épilogue ]",
       line1: "L'espace-temps n'est pas",
       line1b: "le contenant.",
       line2: "C'est le contenu.",
       quote: "Et peut-être qu'un jour, les trous noirs éclaireront nos chemins.",
-      replaySim: "Rejouer la simulation",
+      replaySim: "Revenir au laboratoire",
       backTop: "Remonter au début",
-      credits:
-        "BASÉ SUR LES TRAVAUX DE: MALDACENA, PENROSE, HAWKING, RYU, TAKAYANAGI, VERLINDE, SUSSKIND",
+      credits: "D'après les travaux de Maldacena, Penrose, Hawking, Ryu, Takayanagi, Verlinde, Susskind et bien d'autres.",
       madeByPrefix: "Réalisé par",
-      source: "CODE SOURCE",
+      source: "Code source",
     },
     error: {
       title: "Une erreur est survenue",
@@ -265,6 +325,8 @@ export const translations: Record<Locale, Dictionary> = {
     skipLink: "Skip to main content",
     navAria: "Section navigation",
     reduceEffects: "Reduce effects",
+    effectsFull: "Full effects",
+    effectsReduced: "Reduced effects",
     langToggle: "Français",
     hero: {
       credit: "Built by Teo Comyn",
@@ -314,91 +376,119 @@ export const translations: Record<Locale, Dictionary> = {
     },
     intuition: {
       staticTitle: "Emergent spacetime",
-      emergenceLabel: "[ emergence ]",
-      text1Title: "What if the question itself is wrong?",
-      text1Desc:
-        "We try to \"marry\" gravity and quantum mechanics. But that's like asking how to marry temperature and atoms.",
-      text2Title: "Temperature is not fundamental.",
-      text2Desc:
-        "It does not exist at the microscopic level. It is a statistical illusion that emerges from the motion of countless molecules.",
-      text3Title: "Spacetime is the same.",
-      text3Line1: "Not a fixed stage. Not a fundamental ingredient of the universe.",
-      text3Line2: "A macroscopic illusion emerging from quantum information.",
+      intro: "What if we were asking the wrong question?",
+      heatLabel: "Air, seen by a thermal camera",
+      heatTitle: "Heat",
+      heatDesc: "Temperature looks smooth, continuous, present everywhere. We measure it, we feel it on our skin. It is hard to imagine anything more real. Let's get closer.",
+      heatHint: "Move your mouse: your hand warms the air.",
+      heatHintTouch: "Drag your finger: your hand warms the air.",
+      cold: "Cold",
+      hot: "Hot",
+      moleculeLabel: "A billion times closer",
+      moleculeTitle: "Motion",
+      moleculeDesc: "Temperature is gone. All that is left are molecules racing past each other. A single molecule is neither hot nor cold: it has a speed, nothing more. Temperature is the average agitation of the crowd.",
+      moleculeNote: "Sizes and speeds are not to scale. One cubic centimetre of air holds about 25 billion billion molecules.",
+      airTemperature: "Air temperature",
+      speed: "Average speed of a molecule: {ms} m/s, or {kmh} km/h.",
+      question: "What if space worked the same way?",
+      linkLabel: "Quantum entanglement",
+      linkTitle: "Links",
+      linkDesc: "Replace the molecules with quantum particles. Some of them are entangled: they share one single state, even when far apart. Here there is no up, no down and no distance yet. Only who is linked to whom.",
+      linkNote: "The idea comes from calculations in model universes (Ryu and Takayanagi 2006, Van Raamsdonk 2010). For ours, it is a lead, not a certainty.",
+      fabricLabel: "Seen from afar",
+      fabricTitle: "Space",
+      fabricDesc: "Unfold this network and a fabric appears. Strongly entangled would mean close. Weakly entangled, far away. Distance would only be a way of counting links.",
+      fabricHint: "Move your mouse: the fabric bends, as in Einstein's scene.",
+      fabricHintTouch: "Drag your finger: the fabric bends, as in Einstein's scene.",
+      weavers: "Space would not be the stage. It would be woven by the actors.",
+      weaversSub: "Like temperature: real, measurable, but not fundamental.",
     },
     simulation: {
-      loading: "Loading WebGL simulation…",
-      disclaimer:
-        "Conceptual visualization, a pedagogical metaphor, not a numerical simulation of physics equations.",
-      panelTitle: "Control panel",
-      collapse: "Hide controls",
-      expand: "Show controls",
+      kicker: "Laboratory",
+      title: "Your turn to tear space apart.",
       modes: {
         entanglement: {
-          label: "Entanglement network",
-          desc: "Spacetime emerges from quantum entanglement links between qubits. Distance becomes the inverse of entanglement.",
-          aria: "Entanglement network mode",
+          label: "Cut the links",
+          aria: "Fabric of space held by entanglement links",
+          question: "What is left of space without entanglement?",
+          desc: "Every thread is an entanglement link. Remove a few: the fabric holds. Keep going: it falls to pieces, and each piece drifts away. Between them, the word “distance” would no longer mean anything.",
+          note: "Simplified model: a network with links removed at random. In 2010, Mark Van Raamsdonk showed, in a model universe, that removing entanglement cuts space in two.",
         },
         blackhole: {
-          label: "Black hole (collapse)",
-          desc: "When entanglement concentrates too much, geometry collapses. A black hole forms and tears spacetime apart.",
-          aria: "Black hole mode",
+          label: "Add mass",
+          aria: "Black hole. Drag to orbit around it, or use the arrow keys.",
+          question: "What if we squeeze too much matter into one place?",
+          desc: "Pack enough matter into a small enough place and space closes around it. The boundary is called the horizon: past that limit, not even light gets out. Twice the mass, a horizon twice as large.",
+          note: "Computed image: each pixel follows a bent ray of light, for a non-rotating black hole seen from 1,000 km. Drag to orbit around it.",
         },
         wormhole: {
-          label: "ER = EPR (Wormhole)",
-          desc: "Two highly entangled but distant regions create an Einstein-Rosen bridge, a shortcut in emergent spacetime.",
-          aria: "ER=EPR wormhole mode",
-        },
-        decoherence: {
-          label: "Decoherence",
-          desc: "If entanglement breaks, spacetime disconnects. No entanglement → no geometry → no gravity.",
-          aria: "Decoherence mode",
+          label: "Link two regions",
+          aria: "Bridge between two regions of space. Drag to orbit around it, or use the arrow keys.",
+          question: "What if entanglement opened a passage?",
+          desc: "Here are two regions of space, strongly entangled with each other. In 2013, Juan Maldacena and Leonard Susskind proposed that this link is a wormhole. Lower the entanglement: the bridge gets longer, thinner, then gives way.",
+          note: "ER = EPR is a conjecture, not an established result. And this bridge cannot be crossed: it pinches off before light can get through.",
         },
       },
-      entanglement: "Global entanglement",
+      entanglement: "Links still in place",
       mass: "Black hole mass",
-      epr: "EPR entanglement",
-      rebuild: "Rebuild spacetime",
-      links: "Links",
+      suns: "{n} suns",
+      epr: "Entanglement between the two regions",
+      cut: "Cut everything",
+      rebuild: "Weave space again",
+      whole: "{n} of the network holds in one piece: this is still a space.",
+      torn: "The largest piece now holds only {n} of the network.",
+      dust: "There is no space left. Only points without neighbours.",
+      horizon: "Its horizon is {km} km in radius.",
+      bridgeOpen: "The bridge is open.",
+      bridgeThin: "The bridge stretches and thins out.",
+      bridgeBroken: "The bridge has given way: two separate spaces.",
     },
     timeline: {
+      clear: "In plain words",
       title: "A paradigm shift",
       subtitle: "Fifty years of converging clues",
     },
     unknowns: {
+      known: "What we know",
+      missing: "What is missing",
       title: "What we don't know",
       subtitle:
         "Many physicists believe the direction is right. But knowing the direction is not the same as finding the path.",
     },
-    bibliography: {
-      title: "Further reading",
-      subtitle: "Foundational papers and recommended sources",
-    },
-    glossary: {
-      title: "Glossary",
-      subtitle: "Key terms in holographic physics",
-    },
     finale: {
-      aria: "Singularity, black hole immersion",
-      label: "[ singularity ]",
-      line1: "Beyond the horizon,",
-      line2: "information is not lost.",
-      body: "Black holes are not bottomless pits. They encode everything that falls in on their surface, a holographic projection where spacetime emerges from entanglement.",
-      cta: "Explore the horizons",
-      ambientOn: "Enable ambience",
-      ambientOff: "Disable ambience",
+      opening: "What happens to whatever falls into a black hole?",
+      openingSub: "Follow the fall to the horizon, the point of no return.",
+      surfaceLabel: "The surface",
+      surfaceTitle: "A skin of bits.",
+      surfaceDesc: "A box twice as large in every direction holds eight times as many books: it all depends on volume. Not for a black hole. According to the calculations, what it can hold depends on its surface, as if everything that falls in were written on its skin.",
+      surfaceNote: "For one solar mass: about 1.5 × 10⁷⁷ bits. Artist's view: in reality, you would only see a shadow.",
+      throwLabel: "Your turn",
+      throwTitle: "Throw your name in.",
+      throwDesc: "Write a word, then let it go. Its letters fall, mix together and spread over the whole horizon, which grows to make room for them.",
+      throwInput: "Your first name, or any other word",
+      throwGo: "Let go",
+      throwAgain: "Start again",
+      throwRead: "“{word}” weighs {bits} bits. The horizon should gain at least {area} m².",
+      throwNote: "The growth on screen is hugely exaggerated. Your word never leaves your browser.",
+      you: "You",
+      leak: "Then the black hole evaporates.",
+      leakSub: "In 1974, Stephen Hawking shows that a black hole slowly loses its mass by radiating. According to his calculations, that radiation would say nothing about what fell in. Your name would be erased forever, which quantum physics forbids.",
+      closing: "Nothing would be lost. Only scrambled.",
+      closingSub: "Since 2019, new calculations indicate that the information would come back out, scattered in the radiation. Like a burnt book: in theory, the smoke and ashes still hold the whole text. How it gets out, nobody knows.",
+      cta: "The paradox, step by step",
+      ambientOn: "Turn sound on",
+      ambientOff: "Turn sound off",
     },
     footer: {
-      epilogue: "[ epilogue ]",
       line1: "Spacetime is not",
       line1b: "the container.",
       line2: "It is the content.",
       quote: "And perhaps one day, black holes will light our way.",
-      replaySim: "Replay simulation",
+      replaySim: "Back to the lab",
       backTop: "Back to top",
-      credits:
-        "BASED ON WORK BY: MALDACENA, PENROSE, HAWKING, RYU, TAKAYANAGI, VERLINDE, SUSSKIND",
+      credits: "Based on the work of Maldacena, Penrose, Hawking, Ryu, Takayanagi, Verlinde, Susskind and many others.",
       madeByPrefix: "Built by",
-      source: "SOURCE CODE",
+      source: "Source code",
     },
     error: {
       title: "Something went wrong",
