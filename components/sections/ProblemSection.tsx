@@ -317,7 +317,7 @@ export default function ProblemSection() {
 
             <p
               data-cue="explosion"
-              className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/80 via-black/50 to-transparent px-6 pb-24 pt-[calc(13vh+2.5rem)] text-center font-sans text-[clamp(2.1rem,min(6.4vw,11vh),6rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
+              className="invisible absolute inset-x-0 -top-10 bg-gradient-to-b from-black/80 via-black/50 to-transparent px-6 pb-24 pt-[calc(13vh+2.5rem)] text-balance text-center font-sans text-[clamp(2.1rem,min(6.4vw,11vh),6rem)] font-semibold leading-[0.98] tracking-[-0.035em]"
             >
               {t.explosion}
             </p>
