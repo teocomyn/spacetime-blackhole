@@ -2,7 +2,7 @@
 
 Updated: 2026-12-29
 Agent/tool: Claude Code
-Branch: feat/conflict-cinematic (locale, partie de main à 0e8d578 ; pas encore poussée, en attente de l'accord de Teo)
+Branch: main (feat/conflict-cinematic poussée en avance rapide le 2026-12-29, avec l'accord de Teo)
 
 ## Completed
 
@@ -34,5 +34,4 @@ Branch: feat/conflict-cinematic (locale, partie de main à 0e8d578 ; pas encore 
 
 ## Next concrete action
 
-- Obtenir l'accord de Teo puis pousser `feat/conflict-cinematic` sur `main` (déploie en production).
 - Valider le site dans Search Console et y envoyer le sitemap, puis publier les textes de `docs/diffusion.md`.
